@@ -20,7 +20,12 @@
     <link rel="stylesheet" href="backend.css?v=20260626-2">
     <link rel="stylesheet" href="spaces.css?v=20260714-1">
     <link rel="stylesheet" href="product-matrix.css?v=20260714-5">
+    <link rel="stylesheet" href="cases-showcase.css?v=20260714-1">
+    <link rel="stylesheet" href="aftercare.css?v=20260714-1">
+    <link rel="stylesheet" href="logo-cloud.css?v=20260714-1">
     <script type="module" src="grainient.js"></script>
+    <script defer src="aftercare.js?v=20260714-1"></script>
+    <script defer src="logo-cloud.js?v=20260714-2"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -565,20 +570,6 @@
         .scene-panel { display: none; animation: fade 0.5s; }
         .scene-panel.active { display: grid; }
         @keyframes fade { from { opacity: 0; transform: translateY(14px); } }
-
-        /* ---------- logo cloud (two-row marquee) ---------- */
-        .lc-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-        .lc-track { display: flex; align-items: center; gap: 64px; width: max-content; }
-        .lc-track.right { animation: lc-right 50s linear infinite; }
-        .lc-track.left { animation: lc-left 50s linear infinite; }
-        .lc-row:hover .lc-track { animation-play-state: paused; }
-        @keyframes lc-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-        @keyframes lc-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .lc-logo {
-            height: 38px; width: auto; max-width: 160px; object-fit: contain; flex-shrink: 0;
-            opacity: 0.7; transition: opacity 0.3s, transform 0.3s; user-select: none;
-        }
-        .lc-logo:hover { opacity: 1; transform: scale(1.06); }
 
         /* ---------- floating contact ---------- */
         .fab { position: fixed; right: 26px; bottom: 26px; z-index: 60; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
@@ -3939,7 +3930,7 @@
                     <div class="pm-content">
                         <div class="pm-c-type">Omni-channel Online</div>
                         <h3 class="pm-c-name">线上数字客服</h3>
-                        <p class="pm-c-desc">把同一套 Agent 超级大脑与超写实 3D 形象，无缝移植到网页、H5、微信小程序、公众号与 APP。突破物理硬件的边界，覆盖用户到店前的查询种草与离店后的持续服务——线上线下共享同一套知识库与幻真 CMS，数据互通、体验一致。</p>
+                        <p class="pm-c-desc">把同一套 Agent 超级大脑与写实 3D/2D 形象，无缝移植到网页、H5、微信小程序、公众号与 APP。突破物理硬件的边界，覆盖用户到店前的查询种草与离店后的持续服务——线上线下共享同一套知识库与幻真 CMS，数据互通、体验一致。</p>
                         <div class="pm-values">
                             <span class="pm-tag">全旅程覆盖</span>
                             <span class="pm-tag">线上线下同源</span>
@@ -3958,12 +3949,290 @@
                         </div>
                     </div>
                     <div class="pm-visual">
-                        <div class="pm-online-figure"><img src="assets/avatar-1.png" alt="虚拟人形象"></div>
+                        <div class="pm-online-scene" aria-label="线上数字客服多端接入示意">
+                            <div class="pm-online-glow" aria-hidden="true"></div>
+                            <div class="pm-online-grid" aria-hidden="true"></div>
+                            <div class="pm-online-figure"><img src="assets/avatar-1_half-clean.png" alt="线上数字客服虚拟人形象"></div>
+                            <div class="pm-channel-card pm-channel-web">
+                                <span class="pm-channel-ic"><i data-lucide="monitor" class="w-4 h-4"></i></span>
+                                <strong>Web</strong>
+                                <small>官网 / H5</small>
+                                <span class="pm-channel-line"></span>
+                            </div>
+                            <div class="pm-channel-card pm-channel-mini">
+                                <span class="pm-channel-ic"><i data-lucide="scan-line" class="w-4 h-4"></i></span>
+                                <strong>小程序</strong>
+                                <small>微信入口</small>
+                                <span class="pm-channel-dots"><i></i><i></i><i></i></span>
+                            </div>
+                            <div class="pm-channel-card pm-channel-app">
+                                <span class="pm-channel-ic"><i data-lucide="smartphone" class="w-4 h-4"></i></span>
+                                <strong>APP</strong>
+                                <small>移动端客服</small>
+                                <span class="pm-phone-pill"></span>
+                            </div>
+                            <div class="pm-channel-card pm-channel-cms">
+                                <span class="pm-channel-ic"><i data-lucide="refresh-cw" class="w-4 h-4"></i></span>
+                                <strong>CMS 同步</strong>
+                                <small>一套知识库</small>
+                                <span class="pm-sync-ring"></span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
             </div>
 
+        </div>
+    </section>
+
+    <!-- Proven landing cases -->
+    <section id="cases" class="has-grainient" data-clickspark-theme="dark">
+        <div class="grainient-bg" data-grainient="dark"></div>
+        <div class="cs-wrap">
+            <header class="cs-head">
+                <span class="cs-eyebrow">Proven Success</span>
+                <h2 class="cs-title">AI 虚拟员工，已经在真实服务现场上岗</h2>
+                <p class="cs-intro">不谈概念，只谈落地。从商业综合体到公共教育基地，从文博展馆到景区游客中心，2077.AI 正在把分散的咨询、导览、讲解和推荐，重构为一套可持续运营的现场服务入口。</p>
+                <a href="cases.html" class="cs-all">
+                    查看全部案例
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </header>
+
+            <div class="cs-stack">
+                <article class="cs-card" style="--cs-index: 0;">
+                    <div class="cs-media">
+                        <img src="assets/space-retail.webp" alt="商业综合体服务空间" loading="lazy">
+                        <span class="cs-scenario">商业综合体</span>
+                    </div>
+                    <div class="cs-content">
+                        <div class="cs-client">SINO GROUP · 信和集团</div>
+                        <h3 class="cs-card-title">让中港城的咨询、导览与活动信息统一开口</h3>
+                        <div class="cs-story">
+                            <div class="cs-node">
+                                <span class="cs-node-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="7" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>
+                                <div><h4>现场挑战</h4><p>商户、活动、停车和跨楼层路线信息分散，高峰时段重复问询集中涌向服务台；面对粤语、普通话与英语用户，人工服务很难始终保持同样的响应速度与口径。</p></div>
+                            </div>
+                            <div class="cs-node is-solution">
+                                <span class="cs-node-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                <div><h4>落地方案</h4><p>以幻真 Pro 承接主动迎宾和多语言问询，接入商户、活动与空间导览知识库；路线、楼层和推荐内容在大屏同步呈现，并支持扫码把结果带到手机继续使用。</p></div>
+                            </div>
+                        </div>
+                        <div class="cs-result">
+                            <div class="cs-metrics">
+                                <div class="cs-metric"><strong>3<span>语种</span></strong><small>粤语 / 普通话 / 英语统一接待</small></div>
+                                <div class="cs-metric"><strong>7×24<span>h</span></strong><small>高峰与非营业时段持续响应</small></div>
+                            </div>
+                            <a href="case-sino.html" class="cs-detail">查看案例详情<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cs-card" style="--cs-index: 1;">
+                    <div class="cs-media">
+                        <img src="assets/space-public.webp" alt="公共教育服务空间" loading="lazy">
+                        <span class="cs-scenario">公共教育基地</span>
+                    </div>
+                    <div class="cs-content">
+                        <div class="cs-client">TIANJIN · 消防教育基地</div>
+                        <h3 class="cs-card-title">把标准科普讲解变成可追问、可移动的现场服务</h3>
+                        <div class="cs-story">
+                            <div class="cs-node">
+                                <span class="cs-node-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="7" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>
+                                <div><h4>现场挑战</h4><p>团队参观节奏不同，固定讲解难以照顾临时追问；高频消防知识需要统一表达，讲解员还要兼顾带队、控场和路线衔接，服务压力集中。</p></div>
+                            </div>
+                            <div class="cs-node is-solution">
+                                <span class="cs-node-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                <div><h4>落地方案</h4><p>移动式幻真 Robo 按预设路线巡游，到达展项后自动触发标准讲解与多媒体内容；参观者可以随时打断追问，后台统一更新知识与讲解口径。</p></div>
+                            </div>
+                        </div>
+                        <div class="cs-result">
+                            <div class="cs-metrics">
+                                <div class="cs-metric"><strong>统一<span>口径</span></strong><small>知识、讲解与安全提示集中维护</small></div>
+                                <div class="cs-metric"><strong>随时<span>追问</span></strong><small>从单向播放升级为双向科普</small></div>
+                            </div>
+                            <a href="case-fire-education.html" class="cs-detail">查看案例详情<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cs-card" style="--cs-index: 2;">
+                    <div class="cs-media">
+                        <img src="assets/space-culture.webp" alt="博物馆与展馆空间" loading="lazy">
+                        <span class="cs-scenario">文博与展陈</span>
+                    </div>
+                    <div class="cs-content">
+                        <div class="cs-client">MUSEUM · 博物馆 / 展馆</div>
+                        <h3 class="cs-card-title">让每一件展品，都拥有一位随时可追问的讲解员</h3>
+                        <div class="cs-story">
+                            <div class="cs-node">
+                                <span class="cs-node-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="7" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>
+                                <div><h4>现场挑战</h4><p>静态说明牌只能承载有限信息，语音导览无法回应游客的发散问题；旺季讲解资源紧张，多语言游客也难以获得同等深度的内容体验。</p></div>
+                            </div>
+                            <div class="cs-node is-solution">
+                                <span class="cs-node-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                <div><h4>落地方案</h4><p>以场馆主题 IP 接入展品知识、人物关系与参观路线，结合大屏图文、视频和网页内容边聊边讲；游客可以从任意兴趣点继续追问，获得个性化讲解路径。</p></div>
+                            </div>
+                        </div>
+                        <div class="cs-result">
+                            <div class="cs-metrics">
+                                <div class="cs-metric"><strong>主题<span>IP</span></strong><small>形象、声音与场馆叙事保持一致</small></div>
+                                <div class="cs-metric"><strong>多媒体<span>联动</span></strong><small>图文、视频与展项内容同步呈现</small></div>
+                            </div>
+                            <a href="case-museum-exhibit.html" class="cs-detail">查看案例详情<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cs-card" style="--cs-index: 3;">
+                    <div class="cs-media">
+                        <img src="assets/space-transport.webp" alt="景区游客中心服务空间" loading="lazy">
+                        <span class="cs-scenario">文旅景区</span>
+                    </div>
+                    <div class="cs-content">
+                        <div class="cs-client">SCENIC CENTER · 景区游客中心</div>
+                        <h3 class="cs-card-title">把票务、路线、演出与周边推荐收进同一个入口</h3>
+                        <div class="cs-story">
+                            <div class="cs-node">
+                                <span class="cs-node-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="7" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>
+                                <div><h4>现场挑战</h4><p>票务、演出、交通、餐饮与路线信息分散在不同窗口和页面，高峰期同类问题反复出现；游客得到答案后，仍需要自己拼接下一步行动。</p></div>
+                            </div>
+                            <div class="cs-node is-solution">
+                                <span class="cs-node-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                                <div><h4>落地方案</h4><p>AI 虚拟员工统一接入实时票务、开放时间、演出安排、游览路线和周边服务，根据游客时间与兴趣给出组合建议，并把导航或预约入口直接带走。</p></div>
+                            </div>
+                        </div>
+                        <div class="cs-result">
+                            <div class="cs-metrics">
+                                <div class="cs-metric"><strong>一站式<span>服务</span></strong><small>从问询到路线与推荐连续完成</small></div>
+                                <div class="cs-metric"><strong>全时段<span>响应</span></strong><small>覆盖早晚与节假日服务空档</small></div>
+                            </div>
+                            <a href="case-scenic-center.html" class="cs-detail">查看案例详情<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- End-to-end delivery and after-sales operations -->
+    <section id="aftercare" class="has-grainient" data-clickspark-theme="light">
+        <div class="grainient-bg" data-grainient="light"></div>
+        <div class="af-wrap">
+            <header class="af-head">
+                <span class="af-eyebrow">Delivery &amp; Operations</span>
+                <h2 class="af-title">从需求梳理到持续运营，全程负责</h2>
+                <p class="af-intro">不只是提供一台设备或一组 API。我们用严谨的工业级落地标准，让 AI 虚拟员工真正融入您的服务现场，稳定上岗，并伴随业务持续进化。</p>
+            </header>
+
+            <div class="af-facts" aria-label="交付与运维保障">
+                <div class="af-fact">
+                    <span class="af-fact-value">一个团队</span>
+                    <span class="af-fact-label">需求、设计、部署与验收全程负责</span>
+                </div>
+                <div class="af-fact">
+                    <span class="af-fact-value">7×24</span>
+                    <span class="af-fact-label">远程监控与异常响应</span>
+                </div>
+                <div class="af-fact">
+                    <span class="af-fact-value">持续迭代</span>
+                    <span class="af-fact-label">知识、内容与服务策略常用常新</span>
+                </div>
+            </div>
+
+            <div class="af-board" data-af-board>
+                <div class="af-rail" aria-hidden="true">
+                    <span class="af-rail-base"></span>
+                    <span class="af-rail-fill"></span>
+                    <div class="af-rail-dots">
+                        <span>01</span><span>02</span><span>03</span>
+                        <span>04</span><span>05</span><span>06</span>
+                    </div>
+                </div>
+
+                <div class="af-grid">
+                    <article class="af-step" data-af-step="1" style="--af-order: 0">
+                        <span class="af-watermark" aria-hidden="true">01</span>
+                        <div class="af-step-head">
+                            <span class="af-icon"><i data-lucide="clipboard-list" aria-hidden="true"></i></span>
+                            <span class="af-step-no">STEP 1</span>
+                        </div>
+                        <h3>场景与需求梳理</h3>
+                        <p>与业务团队明确服务对象、业务目标、部署点位和核心任务，让项目从第一天就对齐真实服务价值。</p>
+                        <span class="af-stage">需求校准</span>
+                    </article>
+
+                    <article class="af-step" data-af-step="2" style="--af-order: 1">
+                        <span class="af-watermark" aria-hidden="true">02</span>
+                        <div class="af-step-head">
+                            <span class="af-icon"><i data-lucide="scan-line" aria-hidden="true"></i></span>
+                            <span class="af-step-no">STEP 2</span>
+                        </div>
+                        <h3>现场勘测与方案设计</h3>
+                        <p>实地评估动线、光线、噪声、拾音、网络和安装条件，形成适配现场的软硬件部署蓝图。</p>
+                        <span class="af-stage">环境建模</span>
+                    </article>
+
+                    <article class="af-step" data-af-step="3" style="--af-order: 2">
+                        <span class="af-watermark" aria-hidden="true">03</span>
+                        <div class="af-step-head">
+                            <span class="af-icon"><i data-lucide="user-round-cog" aria-hidden="true"></i></span>
+                            <span class="af-step-no">STEP 3</span>
+                        </div>
+                        <h3>形象与 AI 深度配置</h3>
+                        <p>完成虚拟形象、私有知识库、多语言和声学模型配置，并把问询、导览与办理流程接入 Agent。</p>
+                        <span class="af-stage">能力装配</span>
+                    </article>
+
+                    <article class="af-step" data-af-step="4" style="--af-order: 3">
+                        <span class="af-watermark" aria-hidden="true">04</span>
+                        <div class="af-step-head">
+                            <span class="af-icon"><i data-lucide="cpu" aria-hidden="true"></i></span>
+                            <span class="af-step-no">STEP 4</span>
+                        </div>
+                        <h3>设备部署与系统联调</h3>
+                        <p>完成硬件安装、业务数据对接和整机联调，并在真实环境中进行压力、声场与连续运行测试。</p>
+                        <span class="af-stage">现场联调</span>
+                    </article>
+
+                    <article class="af-step" data-af-step="5" style="--af-order: 4">
+                        <span class="af-watermark" aria-hidden="true">05</span>
+                        <div class="af-step-head">
+                            <span class="af-icon"><i data-lucide="badge-check" aria-hidden="true"></i></span>
+                            <span class="af-step-no">STEP 5</span>
+                        </div>
+                        <h3>上线培训与交付验收</h3>
+                        <p>移交完整后台权限、运营规范与使用培训，按验收清单逐项确认，让业务团队能够顺畅接手。</p>
+                        <span class="af-stage">正式上岗</span>
+                    </article>
+
+                    <article class="af-step is-active is-operations" data-af-step="6" style="--af-order: 5">
+                        <span class="af-watermark" aria-hidden="true">06</span>
+                        <div class="af-step-head">
+                            <span class="af-icon"><i data-lucide="refresh-cw" aria-hidden="true"></i></span>
+                            <span class="af-step-no">STEP 6</span>
+                        </div>
+                        <h3>持续运营与敏捷迭代</h3>
+                        <p>通过 7×24 远程监控、快速问题处理、交互数据分析与知识库更新，让终端能力随业务持续进化。</p>
+                        <span class="af-stage"><i aria-hidden="true"></i>持续在线</span>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client and ecosystem logo cloud -->
+    <section id="logoCloud" class="has-grainient" data-clickspark-theme="dark">
+        <div class="grainient-bg" data-grainient="dark"></div>
+        <header class="lc-head">
+            <span class="lc-eyebrow">深受行业领导者信赖</span>
+            <h2 class="lc-title">从科技巨头到实体标杆，都在选择 2077.AI</h2>
+        </header>
+        <div class="lc-marquee" aria-label="合作客户与生态伙伴">
+            <div class="lc-row"><div class="lc-track is-left" id="lcRow1"></div></div>
+            <div class="lc-row"><div class="lc-track is-right" id="lcRow2"></div></div>
+            <div class="lc-row"><div class="lc-track is-left is-faster" id="lcRow3"></div></div>
         </div>
     </section>
 
@@ -4116,155 +4385,6 @@
         </div>
     </section>
 
-    <!-- SCENARIOS (interactive tabs) -->
-    <section id="scenarios" class="relative overflow-hidden py-32 px-10 has-grainient">
-        <div class="grainient-bg" data-grainient="light"></div>
-        <div class="deco-orb anim" style="width:360px;height:360px;background:rgba(59,130,246,.08);top:10%;right:-90px;animation-delay:-6s"></div>
-        <div class="deco-orb anim" style="width:280px;height:280px;background:rgba(236,0,250,.07);bottom:-30px;left:-70px;animation-delay:-2s"></div>
-        <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center mb-12 reveal">
-                <h2 class="text-sm font-bold tracking-widest text-purple-600 mb-4 uppercase">应用场景</h2>
-                <h3 class="text-4xl md:text-5xl font-sora font-bold">为不同服务空间，量身定制的虚拟员工</h3>
-            </div>
-
-            <div class="flex flex-wrap justify-center gap-3 mb-10 reveal" id="sceneTabs">
-                <button class="scene-tab active px-6 py-3 rounded-full font-semibold text-sm border border-gray-100 transition-all" data-scene="mall">商业综合体</button>
-                <button class="scene-tab px-6 py-3 rounded-full font-semibold text-sm border border-gray-100 transition-all" data-scene="bank">公共服务</button>
-                <button class="scene-tab px-6 py-3 rounded-full font-semibold text-sm border border-gray-100 transition-all" data-scene="hotel">文旅景区</button>
-                <button class="scene-tab px-6 py-3 rounded-full font-semibold text-sm border border-gray-100 transition-all" data-scene="exhibit">展厅导览</button>
-            </div>
-
-            <div class="scene-panel active grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-white border border-gray-100 rounded-[40px] p-10 md:p-14 shadow-sm" data-panel="mall">
-                <div>
-                    <h3 class="text-3xl font-sora font-bold mb-2">商业综合体</h3>
-                    <p class="text-purple-600 font-semibold mb-5">全知全能的 AI 大使</p>
-                    <p class="text-gray-500 mb-6 leading-relaxed">将传统服务台升级为动态信息与营销互动平台，破解"寻路难、信息过载"，打通从问询到消费的业务闭环。</p>
-                    <ul class="space-y-3 mb-8">
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>智慧迎宾：主动感知客流，打破"等客上门"</li>
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>室内导航：全区域点对点寻路，扫码带走路线</li>
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>动态营销：推送优惠与新店，缩短转化链路</li>
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>品牌 IP 定制：专属形象强化品牌科技记忆</li>
-                    </ul>
-                    <div class="flex gap-8">
-                        <div><b class="font-sora text-2xl gradient-text block">7×24h</b><span class="text-xs text-gray-400">全天候在岗</span></div>
-                        <div><b class="font-sora text-2xl gradient-text block">30%+</b><span class="text-xs text-gray-400">满意度提升</span></div>
-                        <div><b class="font-sora text-2xl gradient-text block">95%+</b><span class="text-xs text-gray-400">多语识别率</span></div>
-                    </div>
-                </div>
-                <div class="relative h-80 rounded-[28px] grid place-items-center bg-gradient-to-br from-purple-50 to-pink-50 overflow-hidden">
-                    <div class="absolute top-6 left-6 bg-white/90 backdrop-blur rounded-xl px-3.5 py-2.5 text-xs font-semibold shadow-sm">🛍️ 智能导购</div>
-                    <span class="text-8xl drop-shadow-lg">🏬</span>
-                    <div class="absolute bottom-6 right-6 bg-white/90 backdrop-blur rounded-xl px-3.5 py-2.5 text-xs font-semibold text-purple-600 shadow-sm">扫码带走导航 →</div>
-                </div>
-            </div>
-
-            <div class="scene-panel grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-white border border-gray-100 rounded-[40px] p-10 md:p-14 shadow-sm" data-panel="bank">
-                <div>
-                    <h3 class="text-3xl font-sora font-bold mb-2">公共服务</h3>
-                    <p class="text-purple-600 font-semibold mb-5">跨越数字鸿沟的便民助手</p>
-                    <p class="text-gray-500 mb-6 leading-relaxed">基于私有化知识库与 RAG，精准解答医保、政务、交通等专业问题，所说即所得；线上线下一体，群众步入大厅即可交互。</p>
-                    <ul class="space-y-3 mb-8">
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>便民助手：医保 / 政务 / 交通专业问答</li>
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>多端覆盖：公众号 + 政务网 + 大屏数字人</li>
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>智能导引员：步入大厅即可交互</li>
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>数据合规：私有化部署、数据隔离</li>
-                    </ul>
-                    <div class="flex gap-8">
-                        <div><b class="font-sora text-2xl gradient-text block">60-70%</b><span class="text-xs text-gray-400">工作时间节省</span></div>
-                        <div><b class="font-sora text-2xl gradient-text block">&lt;1 分钟</b><span class="text-xs text-gray-400">问题解决</span></div>
-                        <div><b class="font-sora text-2xl gradient-text block">本地化</b><span class="text-xs text-gray-400">数据安全可控</span></div>
-                    </div>
-                </div>
-                <div class="relative h-80 rounded-[28px] grid place-items-center bg-gradient-to-br from-blue-50 to-purple-50 overflow-hidden">
-                    <div class="absolute top-6 left-6 bg-white/90 backdrop-blur rounded-xl px-3.5 py-2.5 text-xs font-semibold shadow-sm">🏛️ 智慧政务</div>
-                    <span class="text-8xl drop-shadow-lg">🏛️</span>
-                    <div class="absolute bottom-6 right-6 bg-white/90 backdrop-blur rounded-xl px-3.5 py-2.5 text-xs font-semibold text-purple-600 shadow-sm">便民助手 · 所说即所得</div>
-                </div>
-            </div>
-
-            <div class="scene-panel grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-white border border-gray-100 rounded-[40px] p-10 md:p-14 shadow-sm" data-panel="hotel">
-                <div>
-                    <h3 class="text-3xl font-sora font-bold mb-2">文旅景区</h3>
-                    <p class="text-purple-600 font-semibold mb-5">千人千面的金牌导游</p>
-                    <p class="text-gray-500 mb-6 leading-relaxed">以贴合主题的形象担任景区宣传大使，多模态秒查导航、RAG 增强讲解、随时打断追问，让文化活起来、释放场景增量价值。</p>
-                    <ul class="space-y-3 mb-8">
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>金牌导游：答疑解惑、科普、路线指引</li>
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>多模态秒查：导航 / 讲解一问即得</li>
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>主题形象：贴合景区的专属宣传大使</li>
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>已落地：颐和园、芳华、长安十二时辰</li>
-                    </ul>
-                    <div class="flex gap-8">
-                        <div><b class="font-sora text-2xl gradient-text block">+30%</b><span class="text-xs text-gray-400">游客满意度</span></div>
-                        <div><b class="font-sora text-2xl gradient-text block">7-12 万</b><span class="text-xs text-gray-400">单台年省人力(元)</span></div>
-                        <div><b class="font-sora text-2xl gradient-text block">3-4 名</b><span class="text-xs text-gray-400">等效替代人力</span></div>
-                    </div>
-                </div>
-                <div class="relative h-80 rounded-[28px] grid place-items-center bg-gradient-to-br from-pink-50 to-orange-50 overflow-hidden">
-                    <div class="absolute top-6 left-6 bg-white/90 backdrop-blur rounded-xl px-3.5 py-2.5 text-xs font-semibold shadow-sm">🎭 金牌导游</div>
-                    <span class="text-8xl drop-shadow-lg">🏯</span>
-                    <div class="absolute bottom-6 right-6 bg-white/90 backdrop-blur rounded-xl px-3.5 py-2.5 text-xs font-semibold text-purple-600 shadow-sm">让文化活起来</div>
-                </div>
-            </div>
-
-            <div class="scene-panel grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-white border border-gray-100 rounded-[40px] p-10 md:p-14 shadow-sm" data-panel="exhibit">
-                <div>
-                    <h3 class="text-3xl font-sora font-bold mb-2">展厅导览</h3>
-                    <p class="text-purple-600 font-semibold mb-5">移动的"透明科技解说员"</p>
-                    <p class="text-gray-500 mb-6 leading-relaxed">以可自主移动的机器人硬件为载体，升级传统导览为"主动迎宾、全程陪同讲解"的沉浸式新体验。</p>
-                    <ul class="space-y-3 mb-8">
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>多路线巡航：后台配置导览方案自动前往</li>
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>边走边讲：到站专业讲解 + 多媒体展示</li>
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>随时打断：语音追问，AI 即时答疑</li>
-                        <li class="flex items-start gap-3 text-sm text-gray-600"><span class="mt-1.5 w-2 h-2 rounded-full gradient-bg shrink-0"></span>SLAM 建图：智能避障，安全平稳行驶</li>
-                    </ul>
-                    <div class="flex gap-8">
-                        <div><b class="font-sora text-2xl gradient-text block">55"</b><span class="text-xs text-gray-400">透明 OLED</span></div>
-                        <div><b class="font-sora text-2xl gradient-text block">270°</b><span class="text-xs text-gray-400">激光探测</span></div>
-                        <div><b class="font-sora text-2xl gradient-text block">6h+</b><span class="text-xs text-gray-400">持续续航</span></div>
-                    </div>
-                </div>
-                <div class="relative h-80 rounded-[28px] grid place-items-center bg-gradient-to-br from-emerald-50 to-teal-50 overflow-hidden">
-                    <div class="absolute top-6 left-6 bg-white/90 backdrop-blur rounded-xl px-3.5 py-2.5 text-xs font-semibold shadow-sm">🤖 自主移动</div>
-                    <span class="text-8xl drop-shadow-lg">🖥️</span>
-                    <div class="absolute bottom-6 right-6 bg-white/90 backdrop-blur rounded-xl px-3.5 py-2.5 text-xs font-semibold text-purple-600 shadow-sm">透明全息悬浮</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- METRICS WALL (count-up) -->
-    <section class="py-28 px-10 bg-slate-50 has-grainient">
-        <div class="grainient-bg" data-grainient="light"></div>
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16 reveal">
-                <h2 class="text-sm font-bold tracking-widest text-purple-600 mb-4 uppercase">量化收益</h2>
-                <h3 class="text-4xl md:text-5xl font-sora font-bold">看得见的降本增效</h3>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div class="wall-card bg-white p-9 rounded-[32px] border border-gray-100 text-center card-glow transition-all reveal">
-                    <div class="text-5xl font-sora font-bold gradient-text leading-none"><span data-target="4">0</span></div>
-                    <div class="font-semibold mt-3">等效替代人工</div>
-                    <div class="text-gray-400 text-xs mt-1.5">单台等效替代 3-4 名导诊 / 咨询</div>
-                </div>
-                <div class="wall-card bg-white p-9 rounded-[32px] border border-gray-100 text-center card-glow transition-all reveal delay-100">
-                    <div class="text-5xl font-sora font-bold gradient-text leading-none"><span data-target="12">0</span><span class="text-2xl text-gray-500">万元</span></div>
-                    <div class="font-semibold mt-3">单台年省人力</div>
-                    <div class="text-gray-400 text-xs mt-1.5">约 7-12 万元，规模部署省百万级</div>
-                </div>
-                <div class="wall-card bg-white p-9 rounded-[32px] border border-gray-100 text-center card-glow transition-all reveal delay-200">
-                    <div class="text-5xl font-sora font-bold gradient-text leading-none"><span data-target="1">0</span><span class="text-2xl text-gray-500">分钟</span></div>
-                    <div class="font-semibold mt-3">平均解决耗时</div>
-                    <div class="text-gray-400 text-xs mt-1.5">从 5 分钟以上缩短至 1 分钟内</div>
-                </div>
-                <div class="wall-card bg-white p-9 rounded-[32px] border border-gray-100 text-center card-glow transition-all reveal delay-300">
-                    <div class="text-5xl font-sora font-bold gradient-text leading-none"><span data-target="30">0</span><span class="text-2xl text-gray-500">%+</span></div>
-                    <div class="font-semibold mt-3">满意度提升</div>
-                    <div class="text-gray-400 text-xs mt-1.5">科技体验成为差异化优势</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Testimonials -->
     <section class="py-32 px-10 bg-white has-grainient">
         <div class="grainient-bg" data-grainient="light"></div>
@@ -4318,76 +4438,6 @@
                         <p class="text-sm text-gray-600 leading-relaxed">"从大堂迎宾到客房服务引导，虚拟人帮我们标准化了服务流程，单店每年节省的人力成本相当可观。"</p>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CASES + logo marquee -->
-    <section id="cases" class="relative overflow-hidden py-32 px-10 bg-slate-50 has-grainient">
-        <div class="grainient-bg" data-grainient="light"></div>
-        <div class="deco-orb anim" style="width:320px;height:320px;background:rgba(146,85,254,.09);top:0;right:-70px;animation-delay:-3s"></div>
-        <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center mb-14 reveal">
-                <h2 class="text-sm font-bold tracking-widest text-purple-600 mb-4 uppercase">行业落地</h2>
-                <h3 class="text-4xl md:text-5xl font-sora font-bold mb-6">已深度嵌入真实商业场景</h3>
-                <p class="text-gray-500 max-w-2xl mx-auto">「幻真」已落地商业综合体、公共服务、文旅与展厅等场景，并以香港信和集团·中港城为旗舰标杆，持续标准化复制、扩点。</p>
-            </div>
-            <div class="cases-grid reveal">
-                <a href="case-sino.html" class="case-tile">
-                    <div class="case-visual bg-gradient-to-br from-emerald-100 to-teal-50">🏬</div>
-                    <div class="case-body">
-                        <span class="case-badge">旗舰标杆</span>
-                        <h4>信和集团 · 中港城</h4>
-                        <p>商场数字内容统一入口，AI 接待、智能导览与活动推荐一体化。</p>
-                        <span class="case-more">查看案例 →</span>
-                    </div>
-                </a>
-                <a href="cases.html" class="case-tile">
-                    <div class="case-visual bg-gradient-to-br from-purple-100 to-blue-50">🏯</div>
-                    <div class="case-body">
-                        <h4>北京颐和园</h4>
-                        <p>AI 文旅一体机，承接沉浸式导览、文化讲解与游客互动。</p>
-                        <span class="case-more">查看案例 →</span>
-                    </div>
-                </a>
-                <a href="cases.html" class="case-tile">
-                    <div class="case-visual bg-gradient-to-br from-pink-100 to-orange-50">🏮</div>
-                    <div class="case-body">
-                        <h4>西安 · 长安十二时辰</h4>
-                        <p>主题街区景区宣传大使，沉浸式 IP 形象与游览引导。</p>
-                        <span class="case-more">查看案例 →</span>
-                    </div>
-                </a>
-                <a href="cases.html" class="case-tile">
-                    <div class="case-visual bg-gradient-to-br from-blue-100 to-indigo-50">🏛️</div>
-                    <div class="case-body">
-                        <h4>泰安 · 宁阳政务服务</h4>
-                        <p>智慧政务，线上线下智能导引、办事咨询与窗口分流。</p>
-                        <span class="case-more">查看案例 →</span>
-                    </div>
-                </a>
-                <a href="case-fire-education.html" class="case-tile">
-                    <div class="case-visual bg-gradient-to-br from-orange-100 to-red-50">🚒</div>
-                    <div class="case-body">
-                        <h4>天津 · 消防教育基地</h4>
-                        <p>展厅移动 AI 讲解员，沉浸式科普与高频问答承接。</p>
-                        <span class="case-more">查看案例 →</span>
-                    </div>
-                </a>
-                <a href="cases.html" class="case-tile">
-                    <div class="case-visual bg-gradient-to-br from-purple-100 to-pink-50">🎭</div>
-                    <div class="case-body">
-                        <h4>福建芳华越剧院</h4>
-                        <p>剧院导览与信息服务，文化内容讲解与观演引导。</p>
-                        <span class="case-more">查看案例 →</span>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Logo cloud: two rows scrolling in opposite directions, populated from /logo_cloud at runtime -->
-            <div class="mt-16 space-y-7 reveal" id="logoCloud">
-                <div class="lc-row"><div class="lc-track right" id="lcRow1"></div></div>
-                <div class="lc-row"><div class="lc-track left" id="lcRow2"></div></div>
             </div>
         </div>
     </section>
@@ -4624,8 +4674,7 @@
             para('#moatBg1', 58, '#moat');
             para('#moatBg2', -58, '#moat');
             para('#moat > .max-w-7xl', 18, '#moat');
-            para('#scenarios > .max-w-7xl', -22, '#scenarios');
-            para('#cases > .max-w-7xl', 18, '#cases');
+            // Keep #cases free of transformed ancestors so its sticky stack remains stable.
             para('#contact > .max-w-7xl', -18, '#contact');
 
             // ---- Top scroll-progress bar ----
@@ -4857,21 +4906,6 @@
             }, { threshold: 0.5 });
             document.querySelectorAll('.wall-card').forEach(c => wallObs.observe(c));
         }
-
-        // Scenario tabs
-        const tabActive = ['gradient-bg', 'text-white', '!border-transparent', 'shadow-lg', 'shadow-purple-200'];
-        function setTab(name) {
-            document.querySelectorAll('.scene-tab').forEach(t => {
-                const on = t.dataset.scene === name;
-                t.classList.toggle('active', on);
-                tabActive.forEach(c => t.classList.toggle(c, on));
-                t.classList.toggle('text-gray-600', !on);
-                t.classList.toggle('bg-white', !on);
-            });
-            document.querySelectorAll('.scene-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === name));
-        }
-        document.querySelectorAll('.scene-tab').forEach(tab => tab.addEventListener('click', () => setTab(tab.dataset.scene)));
-        setTab('mall');
 
         // Dynamic floating chips (content cycles like live telemetry)
         (function () {
@@ -5232,50 +5266,6 @@
             });
         })();
 
-        // Logo cloud: auto-load every image in /logo_cloud into two opposite-scrolling rows.
-        // Drop a new image into the folder and it shows up on reload — no code changes needed.
-        (function () {
-            const row1 = document.getElementById('lcRow1'), row2 = document.getElementById('lcRow2');
-            if (!row1 || !row2) return;
-            const IMG_RE = /\.(png|jpe?g|webp|svg|gif)$/i;
-            const makeImg = (file) => {
-                const img = document.createElement('img');
-                img.src = 'logo_cloud/' + encodeURIComponent(file);
-                img.alt = file.replace(/\.[^.]+$/, '');
-                img.className = 'lc-logo';
-                img.loading = 'lazy';
-                img.draggable = false;
-                img.onerror = () => img.remove();
-                return img;
-            };
-            const fill = (track, files) => { [...files, ...files].forEach(f => track.appendChild(makeImg(f))); };
-            const render = (files) => {
-                files = [...new Set(files)].filter(n => IMG_RE.test(n));
-                if (!files.length) { const c = document.getElementById('logoCloud'); if (c) c.style.display = 'none'; return; }
-                fill(row1, files);
-                fill(row2, [...files].reverse());
-            };
-            async function load() {
-                // 1) live directory listing (works with `npx serve` & most dev servers) — always reflects the folder
-                try {
-                    const r = await fetch('logo_cloud/', { cache: 'no-store' });
-                    if (r.ok) {
-                        const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
-                        const files = [...doc.querySelectorAll('a')]
-                            .map(a => (a.getAttribute('title') || a.textContent || '').trim())
-                            .filter(n => IMG_RE.test(n));
-                        if (files.length) return render(files);
-                    }
-                } catch (e) {}
-                // 2) manifest.json fallback (for static hosts without directory listing, e.g. production)
-                try {
-                    const r = await fetch('logo_cloud/manifest.json', { cache: 'no-store' });
-                    if (r.ok) { const arr = await r.json(); if (Array.isArray(arr)) return render(arr); }
-                } catch (e) {}
-                render([]);
-            }
-            load();
-        })();
     </script>
 </body>
 </html>

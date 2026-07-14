@@ -1,0 +1,179 @@
+/* ================= Client logo cloud (#logoCloud) =================
+   Three independent marquee tracks adapted from the supplied demo. */
+
+body > section#logoCloud.has-grainient {
+    --lc-bg: #08090c;
+    --lc-text: #f8f8fa;
+    --lc-muted: #74747d;
+    --lc-brand: #bd00ff;
+    --lc-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: clip;
+    padding: 118px 0 124px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: var(--lc-bg);
+    color: var(--lc-text);
+}
+
+#logoCloud .lc-head {
+    position: relative;
+    z-index: 1;
+    max-width: 1760px;
+    margin: 0 auto 68px;
+    padding: 0 40px;
+    text-align: center;
+}
+
+#logoCloud .lc-eyebrow {
+    display: block;
+    margin-bottom: 17px;
+    color: var(--lc-brand);
+    font-family: Sora, var(--font-main), sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#logoCloud .lc-title {
+    width: max-content;
+    max-width: none;
+    margin: 0 auto;
+    color: var(--lc-text);
+    font-size: min(48px, calc((100vw - 40px) / 20));
+    font-weight: 680;
+    line-height: 1.24;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+html[data-lang="en"] #logoCloud .lc-title {
+    width: auto;
+    max-width: 980px;
+    font-size: clamp(32px, 3.2vw, 48px);
+    white-space: normal;
+    text-wrap: balance;
+}
+
+#logoCloud .lc-marquee {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 38px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+#logoCloud .lc-row {
+    width: 100%;
+    min-height: 66px;
+    overflow: hidden;
+}
+
+#logoCloud .lc-track {
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+    align-items: center;
+    opacity: 0;
+    will-change: transform;
+    transition: opacity 0.7s ease;
+}
+
+#logoCloud .lc-track.is-ready { opacity: 1; }
+#logoCloud .lc-track.is-left { animation: lc-cloud-left var(--lc-duration, 48s) linear infinite; }
+#logoCloud .lc-track.is-right { animation: lc-cloud-right var(--lc-duration, 54s) linear infinite; }
+#logoCloud .lc-track.is-faster { --lc-duration: 44s; }
+#logoCloud .lc-row:hover .lc-track { animation-play-state: paused; }
+
+#logoCloud .lc-group {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: clamp(52px, 5.2vw, 88px);
+    padding-right: clamp(52px, 5.2vw, 88px);
+}
+
+#logoCloud .lc-item {
+    position: relative;
+    display: grid;
+    min-width: 116px;
+    height: 66px;
+    flex: 0 0 auto;
+    place-items: center;
+    isolation: isolate;
+}
+
+#logoCloud .lc-item::before {
+    content: '';
+    position: absolute;
+    inset: 0 -14px;
+    z-index: -1;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.35s var(--lc-ease), transform 0.45s var(--lc-ease);
+}
+
+#logoCloud .lc-logo {
+    display: block;
+    width: auto;
+    max-width: 180px;
+    height: 42px;
+    object-fit: contain;
+    filter: grayscale(1) invert(1) contrast(0.82) brightness(1.15);
+    opacity: 0.72;
+    transform: scale(0.96);
+    user-select: none;
+    transition: filter 0.35s ease, opacity 0.35s ease, transform 0.45s var(--lc-ease);
+}
+
+#logoCloud .lc-item:hover::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+#logoCloud .lc-item:hover .lc-logo {
+    filter: none;
+    opacity: 1;
+    transform: scale(1.04);
+}
+
+@keyframes lc-cloud-left {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes lc-cloud-right {
+    from { transform: translate3d(-50%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
+}
+
+@media (max-width: 760px) {
+    body > section#logoCloud.has-grainient { padding: 92px 0 96px; }
+    #logoCloud .lc-head { margin-bottom: 52px; padding: 0 24px; }
+    #logoCloud .lc-marquee {
+        gap: 24px;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    }
+    #logoCloud .lc-group { gap: 44px; padding-right: 44px; }
+    #logoCloud .lc-item { min-width: 98px; height: 54px; }
+    #logoCloud .lc-logo { max-width: 148px; height: 34px; }
+}
+
+@media (max-width: 480px) {
+    #logoCloud .lc-head { padding: 0 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #logoCloud .lc-track { animation-play-state: paused; will-change: auto; }
+    #logoCloud .lc-item::before,
+    #logoCloud .lc-logo { transition: none; }
+}

@@ -1,0 +1,115 @@
+/* ================= Applicable Spaces (#spaces) — 适合什么空间 =================
+   Ported from the user's demo (html-preview.html). Every class is prefixed
+   `as-` and scoped under #spaces so it can't clash with page.css / global
+   classes (e.g. .eyebrow). Design tokens are scoped locally (no global :root
+   pollution). Per project precedent (backend.css): NO backdrop-filter — this
+   section sits over the animated dark Grainient canvas, and per-frame blur
+   would jank the scroll. */
+
+#spaces {
+    --as-brand: #bd00ff;
+    --as-glass-bg: rgba(255, 255, 255, .03);
+    --as-glass-border: rgba(255, 255, 255, .06);
+    --as-text-body: #a1a1a6;
+    --as-text-muted: #6e6e73;
+    --as-radius-md: 16px;
+    --as-radius-lg: 24px;
+    --as-ease: cubic-bezier(.16, 1, .3, 1);
+    position: relative;
+    background: #08090c;
+    color: #fff;
+    padding: 120px 40px;
+    overflow: hidden;
+}
+#spaces .as-wrap { width: 100%; max-width: 1760px; margin: 0 auto; position: relative; z-index: 1; }
+
+/* ---- header ---- */
+#spaces .as-head { margin-bottom: 80px; max-width: 960px; }
+#spaces .as-eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 2px;
+    color: var(--as-brand); text-transform: uppercase; margin-bottom: 20px;
+}
+#spaces .as-title { font-size: clamp(32px, 4vw, 48px); font-weight: 700; letter-spacing: -1px; margin-bottom: 24px; line-height: 1.2; }
+#spaces .as-sub { font-size: 18px; color: var(--as-text-body); line-height: 1.8; }
+
+/* ---- layer 1: four criteria ---- */
+#spaces .as-crit-head {
+    font-size: 20px; font-weight: 600; margin-bottom: 32px;
+    border-bottom: 1px solid var(--as-glass-border); padding-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+}
+#spaces .as-crit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 120px; }
+#spaces .as-crit-card {
+    background: var(--as-glass-bg); border: 1px solid var(--as-glass-border);
+    border-radius: var(--as-radius-md); padding: 32px;
+    transition: transform .4s var(--as-ease), border-color .4s var(--as-ease), background .4s var(--as-ease);
+}
+#spaces .as-crit-card:hover { border-color: rgba(255, 255, 255, .15); background: rgba(255, 255, 255, .05); transform: translateY(-4px); }
+#spaces .as-cr-icon {
+    width: 40px; height: 40px; border-radius: 10px; background: rgba(255, 255, 255, .05);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, .08); transition: .4s;
+}
+#spaces .as-cr-icon svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 1.5; }
+#spaces .as-crit-card:hover .as-cr-icon { background: var(--as-brand); border-color: var(--as-brand); box-shadow: 0 0 16px rgba(189, 0, 255, .4); }
+#spaces .as-cr-title { font-size: 18px; font-weight: 600; margin-bottom: 12px; color: #fff; }
+#spaces .as-cr-desc { font-size: 14px; color: var(--as-text-body); line-height: 1.6; }
+#spaces .as-cr-example {
+    margin-top: 12px; font-size: 13px; color: var(--as-text-muted); display: block;
+    border-top: 1px dashed rgba(255, 255, 255, .1); padding-top: 12px;
+}
+
+/* ---- layer 2: five applicable spaces (architectural bento) ---- */
+#spaces .as-spaces-grid { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 320px; gap: 24px; }
+#spaces .as-sc-1, #spaces .as-sc-2, #spaces .as-sc-3 { grid-column: span 2; }  /* top row: 3 cards */
+#spaces .as-sc-4, #spaces .as-sc-5 { grid-column: span 3; }                    /* bottom row: 2 cards */
+
+#spaces .as-space-card {
+    border-radius: var(--as-radius-lg); border: 1px solid var(--as-glass-border);
+    position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 40px; transition: border-color .5s var(--as-ease); cursor: default;
+}
+#spaces .as-sp-bg {
+    position: absolute; inset: 0; background-size: cover; background-position: center;
+    filter: grayscale(100%) brightness(.3); opacity: .6;
+    transition: transform .8s var(--as-ease), filter .8s var(--as-ease), opacity .8s var(--as-ease); z-index: 0;
+}
+#spaces .as-sp-overlay { position: absolute; inset: 0; background: var(--as-brand); mix-blend-mode: overlay; opacity: 0; transition: opacity .6s var(--as-ease); z-index: 1; }
+#spaces .as-sp-mask { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 9, 12, .95) 0%, rgba(8, 9, 12, .6) 40%, transparent 100%); z-index: 2; transition: .6s; }
+#spaces .as-space-card:hover { border-color: rgba(189, 0, 255, .4); }
+#spaces .as-space-card:hover .as-sp-bg { transform: scale(1.05); filter: grayscale(50%) brightness(.4); opacity: 1; }
+#spaces .as-space-card:hover .as-sp-overlay { opacity: .8; }
+#spaces .as-space-card:hover .as-sp-mask { background: linear-gradient(to top, rgba(8, 9, 12, .98) 0%, rgba(8, 9, 12, .8) 60%, rgba(189, 0, 255, .1) 100%); }
+
+#spaces .as-sp-content { position: relative; z-index: 10; display: flex; flex-direction: column; height: 100%; justify-content: flex-end; }
+#spaces .as-sp-title { font-size: 26px; font-weight: 600; margin-bottom: 8px; color: #fff; transition: transform .5s var(--as-ease); }
+#spaces .as-sp-examples { font-size: 14px; color: var(--as-text-body); margin-bottom: 24px; transition: transform .5s var(--as-ease), color .5s var(--as-ease); }
+#spaces .as-sp-tags {
+    display: flex; flex-wrap: wrap; gap: 8px; opacity: 0; transform: translateY(20px);
+    transition: all .5s var(--as-ease); position: absolute; bottom: 0; left: 0; width: 100%;
+}
+#spaces .as-sp-tag {
+    padding: 6px 12px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 8px; font-size: 12px; font-weight: 500; color: #fff;
+}
+#spaces .as-space-card:hover .as-sp-title { transform: translateY(-40px); }
+#spaces .as-space-card:hover .as-sp-examples { transform: translateY(-40px); color: #fff; }
+#spaces .as-space-card:hover .as-sp-tags { opacity: 1; transform: translateY(0); }
+
+/* ---- responsive ---- */
+@media (max-width: 1200px) {
+    #spaces .as-crit-grid { grid-template-columns: repeat(2, 1fr); }
+    #spaces .as-spaces-grid { grid-template-columns: repeat(2, 1fr); }
+    #spaces .as-sc-1, #spaces .as-sc-2, #spaces .as-sc-3, #spaces .as-sc-4, #spaces .as-sc-5 { grid-column: span 1; }
+    #spaces .as-sc-3, #spaces .as-sc-5 { grid-column: span 2; } /* keep last card of each row full width */
+}
+@media (max-width: 768px) {
+    #spaces { padding: 80px 24px; }
+    #spaces .as-crit-grid { grid-template-columns: 1fr; margin-bottom: 80px; }
+    #spaces .as-spaces-grid { grid-template-columns: 1fr; }
+    #spaces .as-sc-1, #spaces .as-sc-2, #spaces .as-sc-3, #spaces .as-sc-4, #spaces .as-sc-5 { grid-column: span 1; }
+    #spaces .as-space-card { padding: 24px; }
+    /* mobile: tags always visible (no hover) */
+    #spaces .as-sp-tags { position: relative; opacity: 1; transform: none; margin-top: 16px; }
+    #spaces .as-space-card:hover .as-sp-title, #spaces .as-space-card:hover .as-sp-examples { transform: none; }
+}

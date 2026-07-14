@@ -82,6 +82,52 @@
 
 ## 交接记录（倒序，最新在上）
 
+### 2026-07-14 · Claude：产品矩阵（#products）整段换成深色 Z-Pattern 交错版（4 终端）
+
+用户给了原型 `D:/Downloads/html-preview (1).html`，要求**删掉原来的产品矩阵，把这个 demo 融合进来，并把每个产品的介绍再充实一下（适当发挥）**。
+
+- **删除旧 #products**：原 `#products` 是浅色 3 卡片网格（Nano/Pro/Robo）+ GSAP pinned scroll-story（`.product-story-card` / `.product-story-copy`）。整段 DOM 已替换。**旧的 scroll-story JS（约 index.html 4578 行 `gsap.utils.toArray('#products .product-story-card')`）有 `if(productCards.length)` 守卫，新段没有这些类→自动空跑，无报错、无 pin**；旧的内联 CSS `#products.scroll-story` / `.product-story-card`（约 88–124 行）现在是孤儿（需要那些类才生效，新段没有），保留未删，可日后清理。
+- **新文件 `product-matrix.css`**：demo 样式全部**类名加 `pm-` 前缀 + scope 到 `#products`**（demo 用了裸 `.eyebrow`/`.main-title`/`.hw-row`/`.c-name`/`.visual-area` 等会撞 page.css/Tailwind）。`:root` token 收进 `#products{--pm-*}`。**keyframes 改名 `pulse/scan/lidarScan → pmPulse/pmScan/pmLidar`**（`pulse`/`scan` 太通用，防撞）。**全段移除 backdrop-filter**（demo 在 `.hw-row`/`.m-robo-screen`/`.m-browser` 上有 blur，本段坐在暗色 Grainient 上会每帧卡顿——同 backend/spaces 的坑）。
+- **`index.html`**：`#products` 改成 `has-grainient` + `data-grainient="dark"` + `data-clickspark-theme="dark"`（暗色，接在 #spaces 后，nav 经过自动透明白 logo）。结构 = 引言 + 4 行 Z 字交错卡（奇数行文字左/图右，偶数行反转）+ 收束文案。每行含：英文 c-type + 产品名 + 充实后的描述 + 4 个 value 标签 + 参数基座(2 个 spec + 「了解详情」按钮) + 右侧**纯 CSS 硬件模型**（Pro 大屏+全息脉冲、Nano 一体机+扫描、Robo 透明屏+底座雷达扫描、线上=浏览器窗+手机叠放）。`<head>` 引入 `product-matrix.css?v=20260714-1`。
+- **4 个产品 & 详情页链接**：幻真 Pro→`product-pro.html`、幻真 Nano→`product-nano.html`、幻真 Robo→`product-robo.html`、**线上数字客服（新增第 4 项，demo 带的）→`product-huanzhen.html`**（幻真软件即线上大脑，暂指到这；无独立「线上客服」子页，若要另建再说）。
+- **文案「适当发挥」**：每个产品的描述都在 demo 基础上扩写得更有业务价值感、更具体（如 Pro 加「十米开外识别来客/数字人与大屏信息同屏」、Nano 加「单点跑通→标准化复制」、Robo 加「让虚拟人走进展厅」、线上加「到店前种草+离店后服务全旅程」）；value 标签从 3 个补到 **4 个/产品**。规格数值沿用 demo。
+- **`i18n.js`**：末尾追加 zh-HK + en（产品名 `幻真 Pro/Nano/Robo`、`了解详情` 字典里已有，未重复）。**坑记录**：有几个 spec-val/tag 在简繁下字形完全相同（`75寸 4K 超清大屏`/`55寸 透明 OLED + SLAM`/`智能避障安全`/`Web / H5 / 小程序 / APP`），zh-HK 可省（tr 回退原文即正确），但**en 必须全给**——第一遍漏了前 3 个，导致英文模式残留中文，已补齐。验收时用 TreeWalker 扫 `#products` 在 en 下的残留 CJK=0 才算过。
+
+**验证（浏览器实测）**：4 行 Z 字交错（flexDirection 依次 row/row-reverse/row/row-reverse）；链接 4 个正确；旧 `.product-story-card`=0；暗色 grainient；1440 桌面 `overflowPx=-15`、390 移动 `0`（无横向溢出）；无 console error；zh-CN/zh-HK/en 三语标题·描述·标签·规格·按钮·收束全部正确切换、**en 下无残留中文**；Pro 全息脉冲 / 线上浏览器+手机等纯 CSS 硬件模型均渲染正常；移动端单列堆叠、参数与按钮竖排。~~未提交~~。
+
+**追加（用户反馈，同日）三处改动**：① **改亮色主题**——`product-matrix.css` 重写为浅色（section bg `#f6f5fb`、`data-grainient="dark"→light`、`data-clickspark-theme="dark"→light`、卡片改浅色玻璃 `rgba(255,255,255,.72)`+浅边框浅阴影、文字转深色、标签用深紫 `#7a00c8` on 浅底、按钮浅底深字 hover 紫填充）；仍无 backdrop-filter。② **删掉结尾整段** `.pm-closing`（连 CSS + i18n 两条 key 一起删）。③ **纯 CSS 硬件模型全部换成真实图**——Pro/Nano/Robo 用 `assets/product-pro/nano/robo.png`（`.pm-shot`：contain + 紫色径向光晕 + drop-shadow，hover 上浮）；**线上数字客服用虚拟人半身虚化**（`.pm-online-figure`：`assets/avatar-1.png`，`height:170%` 顶对齐让下半身溢出、`mask` 上下淡出只留上半身、`filter:blur(3px)`+降透明度+紫光晕，hover 略清晰）。原来的硬件模型 CSS/keyframes(`pmPulse/pmScan/pmLidar`)已随重写删除。验证：亮色生效（section bg 246,245,251、title 深色）、4 张图全部加载、结尾已无、`overflowPx` 桌面 -15/移动 0、无 console error、三语切换 en 下无残留中文。
+
+**再追加（用户反馈「图片太大、内容区很空」）——图片尺寸修复**：根因是图片**在文档流里 + 用百分比高度**造成**循环撑高**（Pro/Nano/Robo 用 `.pm-shot img{max-height:82%}`、线上用 `img{height:170%}` 在流内），把行撑到 776/1557/910/1130 各不相同，文字列被拉高留大片空白。改法：① `.pm-shot img` 改**固定像素上限** `max-height:340px; max-width:72%`（切断循环），行高回归由文字决定→四行统一到 ~565–594；② `.pm-online-figure` 改 `position:absolute; inset:0`、内部 `img` 也 `position:absolute`（不占流高度，避免撑高），保留 `height:132%` 顶对齐 + 上下 mask 淡出的半身虚化。**坑**：`.pm-online-figure` 一开始用 `height:100%`，桌面靠 `align-items:stretch` 有定高能撑起，但**移动端 column 布局下父级无定高→figure 塌成 0px、虚拟人不可见**；改成 `absolute inset:0` 后 figure 拿到 `.pm-visual` 的定高（桌面 stretch=内容高、移动=min-height），桌面移动都正常。`.pm-visual` min-height 540→480。验证：桌面四行 594/565/565/565（原 776/1557/910/1130）、移动 figureH 339/img 447 可见、桌面 -15/移动 0 无溢出、无 console error。**未提交（等用户真机确认再 commit）。**
+
+### 2026-07-14 · Claude：首页新增「适合什么空间」段（#spaces，接在 #backend 后）
+
+用户给了原型 `D:/Downloads/html-preview.html`（「适用空间展示」），要求把这段放到首页**幻真 CMS 后台（`#backend`）之后**。已按项目惯例集成（照抄 `backend.css` 的隔离套路）：
+
+- **新文件 `spaces.css`**：原型的样式全部**类名加 `as-` 前缀并 scope 到 `#spaces`**，避免撞 `page.css` 全局类（原型用了裸 `.eyebrow`/`.section-header`/`.criterion-card`/`.space-card`/`.sp-*` 等会撞车）。原型的 `:root` 设计 token 也 scope 成 `#spaces { --as-* }`，不污染全局品牌色。**关键：全段没有 backdrop-filter**——这段坐在动态暗色 Grainient canvas 上，照搬原型的 `backdrop-filter: blur` 会每帧重采样卡顿（同 `#pain`/`#backend` 踩过的坑），已改成纯半透明面板。
+- **`index.html`**：在 `#backend` 的 `</section>` 之后、`#products` 之前插入 `<section id="spaces" class="has-grainient" data-clickspark-theme="dark">` + `<div class="grainient-bg" data-grainient="dark">`（和 `#backend` 一样暗色 grainient，视觉连贯；nav 经过时自动透明白 logo）。结构 = 引言(eyebrow「Applicable Spaces」+ 标题 + 副文) + 第一层「四大判断标准」卡片(4 列) + 第二层「五大适用空间」bento(上 3 下 2，`repeat(6,1fr)` + `span 2/2/2/3/3`，每张=灰度建筑摄影背景 + hover 紫光点亮 + 标签浮现 + 标题上移) + 收束文案。`<head>` 引入 `spaces.css?v=20260714-1`。**纯 CSS，无 JS**。
+- **`i18n.js`**：末尾追加 zh-HK + en 两个 `Object.assign` 块，覆盖本段全部中文文本节点（标题/副文/4 张标准卡的标题·描述·例子/5 个空间的标题·示例·各 4 个标签/收束两句）。eyebrow「Applicable Spaces」本身是英文无 CJK，不被 walk，三语都保持英文。
+
+**素材（已换成真实本地图，2026-07-14 追加）**：~~Unsplash 外链占位~~ 已全部替换为用户提供的 5 张真实空间摄影图。用户原图放在 `assets/` 且用中文名（商业与消费空间.png 等，每张 2.1–2.9MB PNG）。按 `product_photo/` 先例处理：① 中文原图 5 张**移到 `space_photo/`**（源文件夹，中文名不被 HTML 引用，可作源资产提交）；② 用 PIL 压成 **ASCII 命名的 WebP** 放 `assets/`（q82，共 12.3MB→1.1MB，保留原始 16:9 / 2.7:1 尺寸）：`space-retail.webp`(商业消费) / `space-public.webp`(公共服务) / `space-culture.webp`(文旅展陈) / `space-enterprise.webp`(企业园区) / `space-transport.webp`(交通场馆)。③ `index.html` 五处 `.as-sp-bg` 的 `background-image` 从 Unsplash 改为这 5 个本地 WebP。实测 5 张均加载成功、灰度压暗 + hover 点亮观感正常、移动端单列显示正确。**为什么不直接引用中文名**：HANDOFF 早有记录「中文文件名引用会出问题」，且照片转 WebP 体积省 90%。
+
+**验证（浏览器实测）**：段落插在 `#backend` 与 `#products` 之间（section 顺序确认）；1440 桌面 crit 4 列 / bento 6 列、1000 平板 2 列（卡3/卡5 满行）、390 移动全单列且标签常驻可见——三档均无横向溢出；hover 点亮 + 标签浮现正常；zh-CN/zh-HK/en 三语标题·标准·空间·标签·收束全部正确切换、无残留简体；5 张背景图均加载成功；无 console error。**未提交（等用户真机确认 + 换真实素材后再 commit）。**
+
+**追加（用户反馈，同日）**：① 把开头副标题 `.as-sub` 的文案换成原结尾那句「AI 虚拟员工适合的不仅是某一个特定的行业…被引导完成的空间。」（保留 `.as-sub` 朴素 18px 灰样式，不用结尾的大号紫色高亮）；② **删除底部结尾段** `.as-closing`（内容已上移，避免重复）——`spaces.css` 里 `.as-closing*` 规则一并删除。i18n：原结尾是两段 text node（两个 key），上移后合成**单个 text node**，故把那两个 key 合并成一条完整句 key（zh-HK/en 都改），并删掉不再使用的旧副标题 key（「2077.AI 不是只适用于商业综合体…」两语）。实测三语 `.as-sub` 均正确翻译、`.as-closing` 已不存在、无横向溢出、`node --check i18n.js` 通过。**五大场景图片比例**：卡片高固定 320px、`cover` 裁切，上排 3 张(商业/公共/文旅)展示比 ≈16:9(1.78:1)、下排 2 张(企业/交通)≈2.7:1 宽幅；建议源图上排 ≥1600×900、下排 ≥1920×720，横图、主体居中（会灰度压暗，重纹理不重色）。
+
+### 2026-07-14 · Claude：修复 Why Us 第2点「一家交付」串联三点的连线失控
+
+用户反馈首页 `#moat` Why Us 第 2 张卡片（`.why-card-flow`「一家交付，责任不分段」）左侧串联 Plan→Deploy→Operate 三个点的竖线「完全失控」——线不贴着圆点、上下都溢出。
+
+- **根因**：连线原来画在 `.why-delivery::before/::after` 上，用**容器百分比定位**（`top:20%` / `bottom:18%`，动画 `whyDeliveryLine` 让 `::after` 高度 `0→62%`）。但三个步骤点是 `justify-content:center` **flex 居中**在一个高度可变的卡片里。两套定位系统不一致 → 卡片越高，线越是上溢下溢、脱离圆点。英文/繁体标签换行时行高不均（实测 19.5px vs 39px 两行），container-% 更对不上。
+- **改法**（`index.html` 内联 CSS，`#moat` 段）：把连线从「整段容器」挪到「每个 step」上，画成**逐段 dot→next-dot 的线**，几何自适应：
+  - 删除 `.why-delivery::before` / `.why-delivery::after` 两条旧规则 + `@keyframes whyDeliveryLine`。
+  - 新增 `.why-step:not(:last-child)::before`（灰色轨道）/ `::after`（紫色进度填充），`top:9px`（圆点中心，圆点 18px、顶对齐）、`height: calc(100% + 19px)`（本行高 + flex gap = 正好够到下一个圆点中心）。
+  - **关键**：把 `.why-step` 的 `align-items` 从 `center` 改成 `start`，让圆点在每行都固定顶对齐——这样「本圆点→下一圆点」的距离恒等于 `本行高 + gap`，**与下一行是否换行成 2 行无关**，`calc(100% + 19px)` 在中英文/单双行下都精确命中（实测 segEnd 与下一圆点中心误差 = 0）。
+  - 紫色填充用 `whyStepConnect`（`scaleY 0→1`，`transform-origin:top`）**逐段顺序生长**：`animation-delay: calc(1.3s + var(--step)*.48s)`，紧跟每段源圆点 `whyStepCheck` 打勾之后，表达「责任沿 Plan→Deploy→Operate 一段段接续」。纯 transform，无 layout 重排。
+  - reduced-motion（用户环境常开）：补 `.why-card-flow.is-playing .why-step:not(:last-child)::after { transform: scaleY(1); }`，静态显示已连好的整条线（否则填充动画被全局 `animation:none` 压掉会看不到紫线）。
+- **注意**：`#moat` 的卡片只有一份 DOM（bento 靠断点 reflow，不是 `#pain` 那种桌面/移动两份拷贝），改一处即可。圆点的脉冲环 `.why-step-dot::after`（`whyStepFlow`）未动。
+
+**验证（浏览器实测）**：`.why-delivery` 旧伪元素 `content:none`（旧溢出线彻底消失）；两段连线 segEnd 与下一圆点中心误差均为 `0`（386px 英文换行 + 1440px 中文单行两种都测）；最后一个点下方无残留线段；填充动画播完 `scaleY(1)` 连成整条；`whyDeliveryLine` 引用数 = 0；无 console error；无横向溢出。**未提交（等用户真机确认视觉后再 commit）。**
+
 ### 2026-06-26 · Codex：删除旧闭环/旧能力矩阵并收敛滚动性能
 
 用户追加两个删除任务，并反馈页面滚动仍有卡顿。本轮处理：

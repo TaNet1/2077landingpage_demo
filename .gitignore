@@ -23,3 +23,6 @@ font/Raleway/Raleway-Italic-VariableFont_wght.ttf
 StartRoom_Post.*.png
 TakePhotos*.png
 20240923-181914.png
+
+# Space photo source originals (large PNGs; web-optimized .webp copies live in assets/)
+space_photo/

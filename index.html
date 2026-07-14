@@ -18,6 +18,8 @@
     <link rel="stylesheet" href="grainient.css">
     <link rel="stylesheet" href="capabilities.css?v=20260625-3">
     <link rel="stylesheet" href="backend.css?v=20260626-2">
+    <link rel="stylesheet" href="spaces.css?v=20260714-1">
+    <link rel="stylesheet" href="product-matrix.css?v=20260714-5">
     <script type="module" src="grainient.js"></script>
     <script>
         tailwind.config = {
@@ -1903,30 +1905,31 @@
             height: 100%;
             padding: 12px 4px 0;
         }
-        .why-delivery::before {
-            content: '';
-            position: absolute;
-            left: 9px;
-            top: 20%;
-            bottom: 18%;
-            width: 1px;
-            background: #d7d7db;
-        }
-        .why-delivery::after {
+        /* Connector segments live on each step (not the whole box) so the line
+           always spans dot-center -> next-dot-center, regardless of card height
+           or text wrapping. `100% + gap` = this row height + the 19px flex gap. */
+        .why-step:not(:last-child)::before,
+        .why-step:not(:last-child)::after {
             content: '';
             position: absolute;
             left: 8px;
-            top: 20%;
-            width: 3px;
-            height: 0;
-            border-radius: 9px;
-            background: linear-gradient(#242429, #bd00ff);
+            top: 9px;               /* dot center (dot is top-aligned, 18px tall) */
+            width: 2px;
+            height: calc(100% + 19px); /* this row height + flex gap = reach next dot center */
+            border-radius: 2px;
+            z-index: 0;
+        }
+        .why-step:not(:last-child)::before { background: #dcdce0; }
+        .why-step:not(:last-child)::after {
+            background: linear-gradient(#7000ff, #bd00ff);
+            transform-origin: top center;
+            transform: scaleY(0);
         }
         .why-step {
             position: relative;
             display: grid;
             grid-template-columns: 20px minmax(0,1fr) auto;
-            align-items: center;
+            align-items: start;
             gap: 12px;
             color: #77777f;
             font-size: 13px;
@@ -1951,7 +1954,11 @@
             pointer-events: none;
         }
         .why-step em { color: #aaaab0; font-size: 10px; font-style: normal; }
-        .why-card.is-playing .why-delivery::after { animation: whyDeliveryLine 5.8s cubic-bezier(.2,.8,.2,1) both; }
+        /* Purple fill grows down each segment in sequence, right after its source dot checks. */
+        .why-card.is-playing .why-step:not(:last-child)::after {
+            animation: whyStepConnect 5.8s ease both;
+            animation-delay: calc(1.3s + var(--step) * .48s);
+        }
         .why-card.is-playing .why-step { animation: whyStepOn 5.8s ease both; animation-delay: calc(var(--step) * .48s); }
         .why-card.is-playing .why-step-dot { animation: whyStepCheck 5.8s ease both; animation-delay: calc(var(--step) * .48s); }
         /* Looping pulse that travels Plan -> Deploy -> Operate to express the flow. */
@@ -2282,7 +2289,7 @@
             100% { transform: rotate(360deg); opacity: 0; }
         }
         @keyframes whyStatusValue { 0%, 24%, 88%,100% { opacity: .45; } 34%,78% { opacity: 1; color: #7c14b5; } }
-        @keyframes whyDeliveryLine { 0%,10% { height: 0; } 52%,100% { height: 62%; } }
+        @keyframes whyStepConnect { 0% { transform: scaleY(0); } 14%,100% { transform: scaleY(1); } }
         @keyframes whyStepOn { 0%,8% { opacity: .38; color: #77777f; } 23%,86% { opacity: 1; color: #242429; } 100% { opacity: .6; } }
         @keyframes whyStepCheck { 0%,8% { border-color: #c9c9ce; background: var(--why-surface); } 23%,86% { border-color: #222227; background: #222227; box-shadow: inset 0 0 0 4px #222227, inset 0 0 0 6px #fff; } 100% { opacity: .7; } }
         @keyframes whyChaosJitter { from { transform: scaleY(.55); } to { transform: scaleY(1.45); } }
@@ -2382,6 +2389,8 @@
             /* streaming-transcription typewriter reveal must run under reduced-motion too */
             .why-card-lang.is-playing .why-asr-line.active { animation: whyAsrType 1.4s steps(24, end) !important; }
             .why-card-flow.is-playing .why-step-dot::after { animation: whyStepFlow 3.6s ease-out infinite !important; animation-delay: calc(var(--step) * .6s) !important; }
+            /* reduced-motion: show the connector line fully joined (no growth animation) */
+            .why-card-flow.is-playing .why-step:not(:last-child)::after { transform: scaleY(1); }
             .why-card-audio.is-playing .why-acoustic-state { animation: whyStateReveal 12s cubic-bezier(.25,1,.5,1) infinite !important; }
             /* idle-state ambient noise must keep jittering + sound ripples under reduced-motion */
             .why-card-audio.is-playing .why-chaos i { animation: whyChaosJitter .55s ease-in-out infinite alternate !important; animation-delay: var(--chaos-delay) !important; }
@@ -3689,69 +3698,272 @@
         </div>
     </section>
 
+    <!-- Applicable Spaces · 适合什么空间 (dark, follows #backend) -->
+    <section id="spaces" class="has-grainient" data-clickspark-theme="dark">
+        <div class="grainient-bg" data-grainient="dark"></div>
+        <div class="as-wrap">
+
+            <header class="as-head">
+                <span class="as-eyebrow">Applicable Spaces</span>
+                <h2 class="as-title">有服务发生的空间，都需要一位 AI 虚拟员工</h2>
+                <p class="as-sub">AI 虚拟员工适合的不仅是某一个特定的行业，而是一类空间的共性需求：用户需要即时服务、现场信息需要被讲清楚、服务流程需要被引导完成的空间。</p>
+            </header>
+
+            <!-- Layer 1: judging criteria -->
+            <div class="as-crit-head">
+                <svg style="width:20px;height:20px;fill:none;stroke:var(--as-text-body);stroke-width:2;" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                什么样的空间需要被智能重构？
+            </div>
+            <div class="as-crit-grid">
+                <div class="as-crit-card">
+                    <div class="as-cr-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+                    <h3 class="as-cr-title">用户会在现场产生问题</h3>
+                    <p class="as-cr-desc">顾客到达现场后，即时产生大量碎片化的问询需求。</p>
+                    <span class="as-cr-example">如：问路线、问流程、问业务、问产品、问活动</span>
+                </div>
+                <div class="as-crit-card">
+                    <div class="as-cr-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></div>
+                    <h3 class="as-cr-title">复杂信息需被解释清楚</h3>
+                    <p class="as-cr-desc">信息量庞大且专业，依靠传统立牌或海报无法讲透。</p>
+                    <span class="as-cr-example">如：科室分布、展品渊源、服务流程、产品参数</span>
+                </div>
+                <div class="as-crit-card">
+                    <div class="as-cr-icon"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+                    <h3 class="as-cr-title">需要把人引导到下一步</h3>
+                    <p class="as-cr-desc">除了回答问题，更需要推动用户完成特定的业务动线。</p>
+                    <span class="as-cr-example">如：去哪个窗口、点哪个功能、办理什么材料</span>
+                </div>
+                <div class="as-crit-card">
+                    <div class="as-cr-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+                    <h3 class="as-cr-title">人力服务遭遇时效瓶颈</h3>
+                    <p class="as-cr-desc">人力成本高昂，难以覆盖全天候、多语种或突发性峰值。</p>
+                    <span class="as-cr-example">如：高峰期排队、夜间无人值守、多国语言接待</span>
+                </div>
+            </div>
+
+            <!-- Layer 2: applicable space types -->
+            <div class="as-crit-head" style="border-color: transparent;">
+                我们正在赋能的五大场景矩阵
+            </div>
+            <div class="as-spaces-grid">
+
+                <!-- 01 商业消费 -->
+                <div class="as-space-card as-sc-1">
+                    <div class="as-sp-bg" style="background-image: url('assets/space-retail.webp');"></div>
+                    <div class="as-sp-overlay"></div><div class="as-sp-mask"></div>
+                    <div class="as-sp-content">
+                        <div style="position:relative; width:100%; height:100%;">
+                            <div style="position:absolute; bottom:0; left:0; width:100%;">
+                                <h3 class="as-sp-title">商业与消费空间</h3>
+                                <p class="as-sp-examples">商场、城市综合体、品牌旗舰店、汽车展厅</p>
+                                <div class="as-sp-tags">
+                                    <div class="as-sp-tag">主动迎宾</div><div class="as-sp-tag">店铺查询</div><div class="as-sp-tag">活动推荐</div><div class="as-sp-tag">营销转化</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 02 公共服务 -->
+                <div class="as-space-card as-sc-2">
+                    <div class="as-sp-bg" style="background-image: url('assets/space-public.webp');"></div>
+                    <div class="as-sp-overlay"></div><div class="as-sp-mask"></div>
+                    <div class="as-sp-content">
+                        <div style="position:relative; width:100%; height:100%;">
+                            <div style="position:absolute; bottom:0; left:0; width:100%;">
+                                <h3 class="as-sp-title">公共服务空间</h3>
+                                <p class="as-sp-examples">政务大厅、三甲医院、高校、市民办事中心</p>
+                                <div class="as-sp-tags">
+                                    <div class="as-sp-tag">业务咨询</div><div class="as-sp-tag">流程指引</div><div class="as-sp-tag">窗口分流</div><div class="as-sp-tag">自助办理辅助</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 03 文旅展陈 -->
+                <div class="as-space-card as-sc-3">
+                    <div class="as-sp-bg" style="background-image: url('assets/space-culture.webp');"></div>
+                    <div class="as-sp-overlay"></div><div class="as-sp-mask"></div>
+                    <div class="as-sp-content">
+                        <div style="position:relative; width:100%; height:100%;">
+                            <div style="position:absolute; bottom:0; left:0; width:100%;">
+                                <h3 class="as-sp-title">文旅与展陈空间</h3>
+                                <p class="as-sp-examples">博物馆、展览馆、景区、文化馆、科技馆</p>
+                                <div class="as-sp-tags">
+                                    <div class="as-sp-tag">展品讲解</div><div class="as-sp-tag">路线导览</div><div class="as-sp-tag">多语言接待</div><div class="as-sp-tag">互动问答</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 04 企业园区 -->
+                <div class="as-space-card as-sc-4">
+                    <div class="as-sp-bg" style="background-image: url('assets/space-enterprise.webp'); background-position: center bottom;"></div>
+                    <div class="as-sp-overlay"></div><div class="as-sp-mask"></div>
+                    <div class="as-sp-content">
+                        <div style="position:relative; width:100%; height:100%;">
+                            <div style="position:absolute; bottom:0; left:0; width:100%;">
+                                <h3 class="as-sp-title">企业与园区空间</h3>
+                                <p class="as-sp-examples">企业总部大堂、产业园、办公园区、企业数字展厅</p>
+                                <div class="as-sp-tags">
+                                    <div class="as-sp-tag">VIP 访客接待</div><div class="as-sp-tag">企业实力介绍</div><div class="as-sp-tag">会议引导</div><div class="as-sp-tag">品牌数字展示</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 05 交通场馆 -->
+                <div class="as-space-card as-sc-5">
+                    <div class="as-sp-bg" style="background-image: url('assets/space-transport.webp');"></div>
+                    <div class="as-sp-overlay"></div><div class="as-sp-mask"></div>
+                    <div class="as-sp-content">
+                        <div style="position:relative; width:100%; height:100%;">
+                            <div style="position:absolute; bottom:0; left:0; width:100%;">
+                                <h3 class="as-sp-title">交通与大型场馆</h3>
+                                <p class="as-sp-examples">国际机场、高铁站、大型会展中心、体育赛事场馆</p>
+                                <div class="as-sp-tags">
+                                    <div class="as-sp-tag">航班/班次查询</div><div class="as-sp-tag">票务问询</div><div class="as-sp-tag">客流分流</div><div class="as-sp-tag">全天候双语服务</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
     <!-- Products -->
-    <section id="products" class="relative overflow-hidden py-32 px-10 bg-white scroll-story has-grainient">
+    <section id="products" class="has-grainient" data-clickspark-theme="light">
         <div class="grainient-bg" data-grainient="light"></div>
-        <div class="deco-orb anim" style="width:340px;height:340px;background:rgba(146,85,254,.10);top:-60px;left:-80px"></div>
-        <div class="deco-orb anim" style="width:300px;height:300px;background:rgba(236,0,250,.08);bottom:-40px;right:-60px;animation-delay:-4s"></div>
-        <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center mb-20 product-story-copy">
-                <h2 class="text-sm font-bold tracking-widest text-purple-600 mb-4 uppercase">产品矩阵</h2>
-                <h3 class="text-4xl md:text-5xl font-sora font-bold mb-6">一套软件，三款硬件形态</h3>
-                <p class="text-gray-500 max-w-2xl mx-auto">「幻真」按场景选形态，软件能力与表现完全一致 —— 三款硬件共享同一套 AGENT 内核与 CMS 后台。</p>
+        <div class="pm-wrap">
+
+            <header class="pm-head">
+                <span class="pm-eyebrow">Product Matrix</span>
+                <h2 class="pm-title">一套 AI 能力，多种服务终端</h2>
+                <p class="pm-sub">同一套 Agent 内核、超写实虚拟人形象与幻真 CMS 后台，可无缝部署于不同形态的硬件与线上载体。从轻量级咨询点位到旗舰级迎宾空间，灵活适配不同预算、动线与展示强度的需求。</p>
+            </header>
+
+            <div class="pm-list">
+
+                <!-- 01. 幻真 Pro (文字在左，图片在右) -->
+                <div class="pm-row">
+                    <div class="pm-content">
+                        <div class="pm-c-type">Flagship Kiosk</div>
+                        <h3 class="pm-c-name">幻真 Pro</h3>
+                        <p class="pm-c-desc">75 寸 4K 旗舰大屏终端，带来全息级的视觉冲击与远场可见度。专为大堂、商场主入口、政企接待中心等核心「门面」位置打造——十米开外即可识别来客、主动开口迎宾；超写实数字人与大屏信息同屏呈现，把品牌第一印象与深度交互一次做足。</p>
+                        <div class="pm-values">
+                            <span class="pm-tag">超大屏视觉冲击</span>
+                            <span class="pm-tag">品牌门面担当</span>
+                            <span class="pm-tag">远场主动迎宾</span>
+                            <span class="pm-tag">大屏信息同屏</span>
+                        </div>
+                        <div class="pm-baseline">
+                            <div class="pm-spec-group">
+                                <div class="pm-spec-item"><span class="pm-spec-label">屏幕规格</span><span class="pm-spec-val">75寸 4K 超清大屏</span></div>
+                                <div class="pm-spec-item"><span class="pm-spec-label">整机尺寸</span><span class="pm-spec-val">1040 × 230 × 1996 mm</span></div>
+                            </div>
+                            <a href="product-pro.html" class="pm-btn">
+                                了解详情
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"></line><polyline points="9 5 19 5 19 15"></polyline></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="pm-visual">
+                        <div class="pm-shot"><img src="assets/product-pro.png" alt="幻真 Pro"></div>
+                    </div>
+                </div>
+
+                <!-- 02. 幻真 Nano (图片在左，文字在右) -->
+                <div class="pm-row">
+                    <div class="pm-content">
+                        <div class="pm-c-type">Agile Kiosk</div>
+                        <h3 class="pm-c-name">幻真 Nano</h3>
+                        <p class="pm-c-desc">极致轻量的站立式一体终端，占地不足半平米，不阻碍商业动线。可广泛铺设于商场各楼层、电梯厅、门店入口与办事窗口，以最低门槛把 AI 服务入口铺成矩阵——单点跑通即可标准化快速复制，是规模化布点的性价比之选。</p>
+                        <div class="pm-values">
+                            <span class="pm-tag">低门槛部署</span>
+                            <span class="pm-tag">易搬运好维护</span>
+                            <span class="pm-tag">多点矩阵铺设</span>
+                            <span class="pm-tag">快速复制扩点</span>
+                        </div>
+                        <div class="pm-baseline">
+                            <div class="pm-spec-group">
+                                <div class="pm-spec-item"><span class="pm-spec-label">屏幕规格</span><span class="pm-spec-val">24寸 交互触控屏</span></div>
+                                <div class="pm-spec-item"><span class="pm-spec-label">整机尺寸</span><span class="pm-spec-val">450 × 400 × 1720 mm</span></div>
+                            </div>
+                            <a href="product-nano.html" class="pm-btn">
+                                了解详情
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"></line><polyline points="9 5 19 5 19 15"></polyline></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="pm-visual">
+                        <div class="pm-shot"><img src="assets/product-nano.png" alt="幻真 Nano"></div>
+                    </div>
+                </div>
+
+                <!-- 03. 幻真 Robo (文字在左，图片在右) -->
+                <div class="pm-row">
+                    <div class="pm-content">
+                        <div class="pm-c-type">Mobile Robot</div>
+                        <h3 class="pm-c-name">幻真 Robo</h3>
+                        <p class="pm-c-desc">搭载 55 寸透明 OLED 的自主移动机器人。融合 SLAM 空间建图与智能避障，可主动迎宾、全程陪同并沿途讲解，让虚拟人「走」进展厅、文旅与科技园区，成为可自由巡游的沉浸式讲解员与移动服务中枢。</p>
+                        <div class="pm-values">
+                            <span class="pm-tag">透明全息视觉</span>
+                            <span class="pm-tag">自主移动巡游</span>
+                            <span class="pm-tag">全程陪同讲解</span>
+                            <span class="pm-tag">智能避障安全</span>
+                        </div>
+                        <div class="pm-baseline">
+                            <div class="pm-spec-group">
+                                <div class="pm-spec-item"><span class="pm-spec-label">屏幕与导航</span><span class="pm-spec-val">55寸 透明 OLED + SLAM</span></div>
+                                <div class="pm-spec-item"><span class="pm-spec-label">整机尺寸</span><span class="pm-spec-val">828 × 569 × 1862 mm</span></div>
+                            </div>
+                            <a href="product-robo.html" class="pm-btn">
+                                了解详情
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"></line><polyline points="9 5 19 5 19 15"></polyline></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="pm-visual">
+                        <div class="pm-shot"><img src="assets/product-robo.png" alt="幻真 Robo"></div>
+                    </div>
+                </div>
+
+                <!-- 04. 线上数字客服 (图片在左，文字在右) -->
+                <div class="pm-row">
+                    <div class="pm-content">
+                        <div class="pm-c-type">Omni-channel Online</div>
+                        <h3 class="pm-c-name">线上数字客服</h3>
+                        <p class="pm-c-desc">把同一套 Agent 超级大脑与超写实 3D 形象，无缝移植到网页、H5、微信小程序、公众号与 APP。突破物理硬件的边界，覆盖用户到店前的查询种草与离店后的持续服务——线上线下共享同一套知识库与幻真 CMS，数据互通、体验一致。</p>
+                        <div class="pm-values">
+                            <span class="pm-tag">全旅程覆盖</span>
+                            <span class="pm-tag">线上线下同源</span>
+                            <span class="pm-tag">打破物理边界</span>
+                            <span class="pm-tag">数据互通一致</span>
+                        </div>
+                        <div class="pm-baseline">
+                            <div class="pm-spec-group">
+                                <div class="pm-spec-item"><span class="pm-spec-label">部署载体</span><span class="pm-spec-val">Web / H5 / 小程序 / APP</span></div>
+                                <div class="pm-spec-item"><span class="pm-spec-label">数据协同</span><span class="pm-spec-val">与线下硬件打通 CMS</span></div>
+                            </div>
+                            <a href="product-huanzhen.html" class="pm-btn">
+                                了解详情
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"></line><polyline points="9 5 19 5 19 15"></polyline></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="pm-visual">
+                        <div class="pm-online-figure"><img src="assets/avatar-1.png" alt="虚拟人形象"></div>
+                    </div>
+                </div>
+
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8 product-story-grid">
-                <div class="bg-white p-10 rounded-[40px] border border-gray-100 card-glow transition-all product-story-card">
-                    <div class="product-shot"><img src="assets/product-nano.png" alt="幻真 Nano"></div>
-                    <div class="mb-8 w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center text-gray-800"><i data-lucide="tablet-smartphone" class="w-7 h-7"></i></div>
-                    <div class="flex justify-between items-start mb-4">
-                        <h4 class="text-2xl font-bold font-sora">幻真 <span class="gradient-text">Nano</span></h4>
-                        <span class="px-3 py-1 bg-gray-100 text-[10px] font-bold rounded-full">24" 一体机</span>
-                    </div>
-                    <p class="text-gray-500 text-sm mb-8 leading-relaxed">24 寸屏幕整机，占地小、不占商业动线，轻巧易搬运、好维护。低门槛部署的超级 AI 入口，最快上线。</p>
-                    <ul class="space-y-4 mb-10">
-                        <li class="flex items-center gap-3 text-sm text-gray-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> 即配即用，零门槛部署</li>
-                        <li class="flex items-center gap-3 text-sm text-gray-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> 轻巧易搬运、好维护</li>
-                        <li class="flex items-center gap-3 text-sm text-gray-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> 支持免费试点验证</li>
-                    </ul>
-                    <a href="product-nano.html" class="block text-center w-full py-4 rounded-2xl border border-gray-100 font-bold hover:bg-black hover:text-white transition-all">了解详情</a>
-                </div>
-
-                <div class="bg-white p-10 rounded-[40px] border-2 border-purple-500/20 card-glow transition-all relative product-story-card">
-                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 gradient-bg text-white text-[10px] font-bold rounded-full uppercase tracking-widest shadow-lg z-10">旗舰首选</div>
-                    <div class="product-shot"><img src="assets/product-pro.png" alt="幻真 Pro"></div>
-                    <div class="mb-8 w-14 h-14 rounded-2xl bg-purple-50 flex items-center justify-center text-purple-600"><i data-lucide="monitor" class="w-7 h-7"></i></div>
-                    <div class="flex justify-between items-start mb-4">
-                        <h4 class="text-2xl font-bold font-sora">幻真 <span class="gradient-text">Pro</span></h4>
-                        <span class="px-3 py-1 bg-purple-100 text-purple-600 text-[10px] font-bold rounded-full">75" 4K 大屏</span>
-                    </div>
-                    <p class="text-gray-500 text-sm mb-8 leading-relaxed">75 寸 4K 大屏一体机，全息级视觉冲击。搭载高性能渲染引擎，专为大堂、展厅等旗舰点位的主动迎宾与精准交互打造。</p>
-                    <ul class="space-y-4 mb-10">
-                        <li class="flex items-center gap-3 text-sm text-gray-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-purple-500"></i> 75 寸 4K 全息级视觉</li>
-                        <li class="flex items-center gap-3 text-sm text-gray-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-purple-500"></i> 大堂 / 展厅旗舰点位</li>
-                        <li class="flex items-center gap-3 text-sm text-gray-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-purple-500"></i> 高性能本地实时渲染</li>
-                    </ul>
-                    <a href="product-pro.html" class="block text-center w-full py-4 rounded-2xl gradient-bg text-white font-bold shadow-lg shadow-purple-200 hover:scale-[1.02] transition-all">了解详情</a>
-                </div>
-
-                <div class="bg-white p-10 rounded-[40px] border border-gray-100 card-glow transition-all product-story-card">
-                    <div class="product-shot"><img src="assets/product-robo.png" alt="幻真 Robo"></div>
-                    <div class="mb-8 w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center text-gray-800"><i data-lucide="bot" class="w-7 h-7"></i></div>
-                    <div class="flex justify-between items-start mb-4">
-                        <h4 class="text-2xl font-bold font-sora">幻真 <span class="gradient-text">Robo</span></h4>
-                        <span class="px-3 py-1 bg-gray-100 text-[10px] font-bold rounded-full">移动机器人</span>
-                    </div>
-                    <p class="text-gray-500 text-sm mb-8 leading-relaxed">可自主移动机器人，55 寸透明 OLED + SLAM 建图，主动迎宾、全程陪同讲解，智能避障安全行驶，适合展览巡游。</p>
-                    <ul class="space-y-4 mb-10">
-                        <li class="flex items-center gap-3 text-sm text-gray-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> 55" 透明 OLED 悬浮屏</li>
-                        <li class="flex items-center gap-3 text-sm text-gray-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> SLAM 建图自主巡航</li>
-                        <li class="flex items-center gap-3 text-sm text-gray-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> 全程陪同 · 智能避障</li>
-                    </ul>
-                    <a href="product-robo.html" class="block text-center w-full py-4 rounded-2xl border border-gray-100 font-bold hover:bg-black hover:text-white transition-all">了解详情</a>
-                </div>
-            </div>
-            <p class="text-center text-sm text-gray-400 mt-10 reveal">软件能力还可无缝移植到 微信小程序 / 公众号 / H5 / APP，成为不受位置与硬件约束的在线数字客服，线上线下共享同一 Agent 与 CMS。</p>
         </div>
     </section>
 

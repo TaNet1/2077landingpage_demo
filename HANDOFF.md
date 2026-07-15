@@ -1623,3 +1623,59 @@ Start-Process -FilePath 'C:\Users\iKun\.cache\codex-runtimes\codex-primary-runti
 - `logo_cloud/` 新增或替换同名图片后，本地刷新即可生效。
 - 若部署平台不允许浏览器读取目录列表，需要在新增或删除 Logo 时同步更新 `logo_cloud/manifest.json`。
 - `.claude/launch.json` 的本地端口改动、`.agents/`、`.claude/skills/` 与 `skills-lock.json` 属于本机工具配置，不应跟随本次官网代码提交。
+
+## 2026-07-15 Codex：行业与媒体认可、新闻动态及产品命名
+
+### 1. 行业与媒体认可模块
+
+新增文件：`recognition.css`
+
+修改文件：`index.html`、`i18n.js`
+
+- 删除首页旧的“实力与认可”模块，在 Logo Cloud 后新增深色“被行业与主流媒体共同认可”模块。
+- 使用当前官网已有的真实信息，不沿用参考 Demo 中虚构的日期和报道标题：
+  - `40+` 软著与发明专利
+  - `40+` 资质与荣誉奖项
+  - `50+` 主流媒体报道
+  - 国家级高新技术企业
+  - 深圳市“专精特新”中小企业
+- 两项官方资质位于三组量化数据上方，信息顺序为：模块标题 → 官方资质 → 量化数据 → 新闻动态。
+- 卡片圆角、边框、层级和品牌色延续首页当前的深色高级感，并补齐桌面、平板和手机断点。
+- 简体中文、繁体中文和英文文案均已补齐。
+
+### 2. 新闻动态卡片
+
+新增文件：`recognition-news.js`
+
+- “主流媒体持续关注”改名为“新闻动态”，并删除右侧解释文案。
+- 参考 `D:/Downloads/html-preview (5).html`，新闻卡支持以下独立字段：
+  - `source`：媒体来源
+  - `cover`：封面图片
+  - `date`：发布日期
+  - `title`：报道标题
+  - `url`：报道原文链接
+- 整张新闻卡均可点击，包含封面、来源标签、发布日期、标题和外链箭头；桌面端采用循环横向滚动，悬停暂停。
+- 当前尚未收到可核验的真实报道资料，因此日期和标题明确显示为“待补充”，链接临时指向 `news.html`，没有将示例内容伪装为真实报道。
+- 后续拿到真实数据时，只需修改 `recognition-news.js` 顶部的 `newsItems`，无需调整 HTML 或 CSS。
+
+### 3. 首页内容精简与产品命名
+
+- 删除“客户评价 / 客户真实反馈”整段 DOM，并移除其首页专用滚动样式和轨道复制逻辑。
+- 产品矩阵最后一项由“线上数字客服”改名为“幻真Omni”；功能介绍、渠道浮层和多端接入视觉保持不变。
+- “幻真Omni”已补充繁体中文和英文 `Huanzhen Omni` 映射。
+
+### 4. 本轮验证
+
+- `node --check i18n.js`
+- `node --check recognition-news.js`
+- `git diff --check`
+- 浏览器实测桌面端 `1440px` 和手机端 `390px`
+- 新闻区 6 张原始卡片及循环副本均正常渲染，封面资源全部加载成功
+- 手机端无横向页面溢出，数据卡与资质卡正确切换为单列
+- “客户评价”节点数量为 `0`
+- 行业认可模块 DOM 顺序确认：`rc-head → rc-plaques → rc-metrics → rc-media-head → rc-marquee`
+
+### 5. 接手注意事项
+
+- 真实媒体报道上线前，请将每条新闻的准确发布日期、正式标题、封面和原文 URL 一并补入 `recognition-news.js`。
+- `.claude/launch.json`、`.agents/`、`.claude/skills/` 和 `skills-lock.json` 仍是本机配置，本次提交不应包含这些文件。

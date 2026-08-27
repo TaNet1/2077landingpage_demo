@@ -14,8 +14,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="i18n.js"></script>
+    <link rel="stylesheet" href="grainient.css">
     <link rel="stylesheet" href="page.css">
     <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="logo-cloud.css?v=20260714-1">
+    <link rel="stylesheet" href="recognition.css?v=20260715-3">
+    <script type="module" src="grainient.js"></script>
+    <script defer src="logo-cloud.js?v=20260715-2"></script>
     <style>
         /* ===== editorial about page (light, inspired by meetjamie.ai/about) ===== */
         body { background: #fafafa; color: #191919; }
@@ -89,22 +94,6 @@
         .tcard h4 { margin: 0 0 5px; font-family: 'Sora', var(--font-main); font-size: 16px; font-weight: 600; color: #191919; }
         .tcard p { margin: 0; font-size: 13px; line-height: 1.6; color: #777; }
 
-        /* awards row */
-        .award-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-        .award { display: flex; gap: 14px; align-items: flex-start; padding: 22px 24px; border-radius: 16px; background: #fff; border: 1px solid #ececec; }
-        .award .a-ic { flex-shrink: 0; width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; color: #8b5cf6; background: #f1ebff; }
-        .award h4 { margin: 0 0 4px; font-family: 'Sora', var(--font-main); font-size: 16px; font-weight: 600; color: #191919; }
-        .award p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #6a6a6a; }
-
-        /* media coverage / news */
-        .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 42px; }
-        .news-card { display: flex; flex-direction: column; padding: 30px; border-radius: 18px; background: #fff; border: 1px solid #ececec; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-        .news-card:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -38px rgba(40,30,80,.3); border-color: #d9ccff; }
-        .news-tag { display: inline-block; align-self: flex-start; margin-bottom: 16px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 650; color: #8b5cf6; background: #f1ebff; }
-        .news-card h3 { margin: 0 0 10px; font-family: 'Sora', var(--font-main); font-size: 19px; font-weight: 600; line-height: 1.3; color: #191919; }
-        .news-card p { margin: 0 0 18px; font-size: 14.5px; line-height: 1.7; color: #666; flex: 1; }
-        .news-more { font-size: 13px; font-weight: 700; color: #8b5cf6; }
-
         /* dark CTA panel (bridges to footer) */
         .cta-panel { position: relative; overflow: hidden; border-radius: 28px; background: #13151c; color: #fff; padding: clamp(48px, 6vw, 80px); }
         .cta-panel::after { content: ''; position: absolute; top: -120px; right: -80px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(139,92,246,.4), transparent 68%); }
@@ -118,23 +107,15 @@
         .contact-item b { display: block; font-family: 'Sora', var(--font-main); font-size: 15px; color: #fff; }
         .contact-item span { font-size: 12px; color: rgba(255,255,255,.5); }
 
-        /* partner logo wall */
-        .logo-wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 44px; }
-        .lw-cell { height: 84px; display: grid; place-items: center; padding: 14px 18px; border-radius: 14px; background: #fff; border: 1px solid #ededed; }
-        .lw-cell img { max-width: 100%; max-height: 44px; object-fit: contain; filter: grayscale(1); opacity: .6; transition: filter .25s ease, opacity .25s ease; }
-        .lw-cell:hover img { filter: grayscale(0); opacity: 1; }
-        @media (max-width: 1100px) { .logo-wall { grid-template-columns: repeat(5, 1fr); } }
         @media (max-width: 900px) {
-            .logo-wall { grid-template-columns: repeat(3, 1fr); }
             .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 36px 28px; }
-            .story-grid, .pillar-grid, .award-grid, .news-grid { grid-template-columns: 1fr; }
+            .story-grid, .pillar-grid { grid-template-columns: 1fr; }
             .belief { grid-template-columns: 1fr; gap: 10px; }
         }
         @media (max-width: 760px) {
             .about-hero { padding: 0 22px; }
             .about-hero-wrap { padding-top: 128px; }
             .ed { padding-left: 22px; padding-right: 22px; }
-            .logo-wall { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
@@ -241,54 +222,76 @@
         </div>
     </section>
 
-    <!-- RECOGNITION -->
-    <section class="ed">
-        <div class="ed-wrap">
-            <div class="ed-eyebrow">Recognition · 实力与认可</div>
-            <h2 class="ed-h2">自研沉淀为专利壁垒与行业认可</h2>
-            <div class="award-grid" style="margin-top:42px;">
-                <div class="award"><div class="a-ic"><i data-lucide="badge-check" class="w-5 h-5"></i></div><div><h4>多项知识产权</h4><p>累计多项发明专利、软件著作权与注册商标。</p></div></div>
-                <div class="award"><div class="a-ic"><i data-lucide="award" class="w-5 h-5"></i></div><div><h4>华为 VR 开发者大赛</h4><p>获华为 VR 开发者大赛相关奖项与展示机会。</p></div></div>
-                <div class="award"><div class="a-ic"><i data-lucide="cpu" class="w-5 h-5"></i></div><div><h4>NVIDIA 生态展示</h4><p>入选 NVIDIA 相关生态展示与技术合作。</p></div></div>
-                <div class="award"><div class="a-ic"><i data-lucide="trophy" class="w-5 h-5"></i></div><div><h4>洲明「灯云奖」</h4><p>获洲明科技灯云奖等行业奖项认可。</p></div></div>
+    <!-- Industry recognition and media coverage (shared with the homepage) -->
+    <section id="recognition" class="has-grainient" data-clickspark-theme="dark">
+        <div class="grainient-bg" data-grainient="dark"></div>
+        <div class="rc-wrap">
+            <header class="rc-head">
+                <span class="rc-eyebrow">Industry Recognition</span>
+                <h2 class="rc-title">被行业与主流媒体共同认可</h2>
+                <p class="rc-intro">持续的技术研发与真实场景交付，沉淀为知识产权、资质荣誉与行业声誉。2077.AI 已获国家级高新技术企业、深圳市“专精特新”中小企业等官方认定，并获得多家主流媒体关注。</p>
+            </header>
+
+            <div class="rc-plaques" aria-label="官方资质认定">
+                <article class="rc-plaque">
+                    <div class="rc-plaque-copy">
+                        <span class="rc-plaque-label"><i data-lucide="shield-check" aria-hidden="true"></i>官方认定</span>
+                        <h3>国家级高新技术企业</h3>
+                        <p>通过国家高新技术企业认定，核心研发能力、持续创新能力与科技成果转化能力获得官方认可。</p>
+                    </div>
+                    <i class="rc-plaque-mark" data-lucide="shield-check" aria-hidden="true"></i>
+                </article>
+                <article class="rc-plaque">
+                    <div class="rc-plaque-copy">
+                        <span class="rc-plaque-label"><i data-lucide="badge-check" aria-hidden="true"></i>官方认定</span>
+                        <h3>深圳市“专精特新”中小企业</h3>
+                        <p>专业化、精细化、特色化与创新能力获得深圳市官方认可，持续深耕 AI 虚拟人服务场景。</p>
+                    </div>
+                    <i class="rc-plaque-mark" data-lucide="badge-check" aria-hidden="true"></i>
+                </article>
+            </div>
+
+            <div class="rc-metrics">
+                <article class="rc-metric">
+                    <span class="rc-metric-index">01</span>
+                    <strong class="rc-number">40<span>+</span></strong>
+                    <h3>软著与发明专利</h3>
+                    <p>覆盖指令拆解算法、智能问答知识库软件系统等核心技术，构筑持续自研的技术壁垒。</p>
+                </article>
+                <article class="rc-metric">
+                    <span class="rc-metric-index">02</span>
+                    <strong class="rc-number">40<span>+</span></strong>
+                    <h3>资质与荣誉奖项</h3>
+                    <p>包括国家级高新技术企业、深圳市“专精特新”中小企业及多项行业荣誉。</p>
+                </article>
+                <article class="rc-metric">
+                    <span class="rc-metric-index">03</span>
+                    <strong class="rc-number">50<span>+</span></strong>
+                    <h3>主流媒体报道</h3>
+                    <p>央视 CCTV、中国日报、深圳卫视、人民网、新华网、36氪等媒体持续关注。</p>
+                </article>
+            </div>
+
+            <div class="rc-media-head">
+                <h3><span aria-hidden="true"></span>新闻动态</h3>
+            </div>
+            <div class="rc-marquee" id="recognitionNews" aria-label="媒体报道来源">
+                <!-- recognition-news.js renders cover, source, date, title and article URL. -->
             </div>
         </div>
     </section>
 
-    <!-- MEDIA / NEWS -->
-    <section class="ed alt">
-        <div class="ed-wrap">
-            <div class="ed-eyebrow">News · 媒体与动态</div>
-            <h2 class="ed-h2">媒体报道与公司动态</h2>
-            <div class="news-grid">
-                <a href="news.html" class="news-card">
-                    <span class="news-tag">媒体报道</span>
-                    <h3>主流与行业媒体持续关注 2077.AI</h3>
-                    <p>媒体对高度拟人化 AI 虚拟人产品与落地实践的报道与采访。</p>
-                    <span class="news-more">查看动态 →</span>
-                </a>
-                <a href="cases.html" class="news-card">
-                    <span class="news-tag">产品应用</span>
-                    <h3>AI 虚拟员工在真实场景的落地</h3>
-                    <p>在商业综合体、政务大厅、文旅景区与展厅的应用与实践。</p>
-                    <span class="news-more">查看案例 →</span>
-                </a>
-                <a href="news.html" class="news-card">
-                    <span class="news-tag">行业活动</span>
-                    <h3>展会、路演与行业生态活动</h3>
-                    <p>参与行业展会、技术路演与生态合作，与伙伴共建服务生态。</p>
-                    <span class="news-more">查看动态 →</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- PARTNERS -->
-    <section class="ed">
-        <div class="ed-wrap">
-            <div class="ed-eyebrow">Partners · 合作伙伴</div>
-            <h2 class="ed-h2">与众多企业与机构共建服务生态</h2>
-            <div class="logo-wall" id="partnerWall"></div>
+    <!-- Client and ecosystem logo cloud (shared with the homepage) -->
+    <section id="logoCloud" class="has-grainient" data-clickspark-theme="dark">
+        <div class="grainient-bg" data-grainient="dark"></div>
+        <header class="lc-head">
+            <span class="lc-eyebrow">深受行业领导者信赖</span>
+            <h2 class="lc-title">从科技巨头到实体标杆，都在选择 2077.AI</h2>
+        </header>
+        <div class="lc-marquee" aria-label="合作客户与生态伙伴">
+            <div class="lc-row"><div class="lc-track is-left" id="lcRow1"></div></div>
+            <div class="lc-row"><div class="lc-track is-right" id="lcRow2"></div></div>
+            <div class="lc-row"><div class="lc-track is-left is-faster" id="lcRow3"></div></div>
         </div>
     </section>
 
@@ -304,7 +307,7 @@
                     <a href="solutions.html" class="ebtn ebtn-ghost-light">查看解决方案</a>
                 </div>
                 <div class="contact-row">
-                    <div class="contact-item"><i data-lucide="phone" class="w-5 h-5"></i><div><b>186 7638 7250</b><span>电话咨询</span></div></div>
+                    <div class="contact-item"><i data-lucide="phone" class="w-5 h-5"></i><div><b>(+86) 186 7638 7250</b><span>电话咨询</span></div></div>
                     <div class="contact-item"><i data-lucide="mail" class="w-5 h-5"></i><div><b>Molly@2077.ai</b><span>邮件联系</span></div></div>
                     <div class="contact-item"><i data-lucide="map-pin" class="w-5 h-5"></i><div><b>深圳 · 前海深港青年梦工场</b><span>北区 C 栋 202</span></div></div>
                 </div>
@@ -314,37 +317,7 @@
 
     <div id="site-footer"></div>
     <div id="site-fab"></div>
-    <script>
-        // Partner logo wall: auto-load every image in /logo_cloud (dir listing -> manifest fallback)
-        (function () {
-            const wall = document.getElementById('partnerWall');
-            if (!wall) return;
-            const IMG_RE = /\.(png|jpe?g|webp|svg|gif)$/i;
-            const render = (files) => {
-                files = [...new Set(files)].filter(n => IMG_RE.test(n));
-                if (!files.length) { const s = wall.closest('section'); if (s) s.style.display = 'none'; return; }
-                wall.innerHTML = files.map(f =>
-                    `<div class="lw-cell"><img src="logo_cloud/${encodeURIComponent(f)}" alt="${f.replace(/\.[^.]+$/, '')}" loading="lazy" draggable="false" onerror="this.closest('.lw-cell').remove()"></div>`
-                ).join('');
-            };
-            async function load() {
-                try {
-                    const r = await fetch('logo_cloud/', { cache: 'no-store' });
-                    if (r.ok) {
-                        const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
-                        const files = [...doc.querySelectorAll('a')].map(a => (a.getAttribute('title') || a.textContent || '').trim()).filter(n => IMG_RE.test(n));
-                        if (files.length) return render(files);
-                    }
-                } catch (e) {}
-                try {
-                    const r = await fetch('logo_cloud/manifest.json', { cache: 'no-store' });
-                    if (r.ok) { const arr = await r.json(); if (Array.isArray(arr)) return render(arr); }
-                } catch (e) {}
-                render([]);
-            }
-            load();
-        })();
-    </script>
+    <script src="recognition-news.js?v=20260715-2"></script>
     <script src="site.js"></script>
     <script>
         // page parallax (runs after site.js has set up Lenis + ScrollTrigger sync)
@@ -362,12 +335,12 @@
                 g.fromTo(w, { yPercent: i % 2 ? 12 : 14 }, { yPercent: i % 2 ? -12 : -14, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: 1 } });
             });
             // second layer: cards/images drift a bit more for depth
-            g.utils.toArray('.tcard img, .news-card, .pillar').forEach(function (el) {
+            g.utils.toArray('.tcard img, .pillar').forEach(function (el) {
                 g.fromTo(el, { yPercent: 9 }, { yPercent: -9, ease: 'none', scrollTrigger: { trigger: el.closest('.ed'), start: 'top bottom', end: 'bottom top', scrub: 1.25 } });
             });
             // scroll-reveal entrance (skipped only under reduced-motion)
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                g.utils.toArray('.stat, .belief, .pillar, .tcard, .award, .news-card, .lw-cell').forEach(function (el) {
+                g.utils.toArray('.stat, .belief, .pillar, .tcard').forEach(function (el) {
                     g.from(el, { y: 28, opacity: 0, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
                 });
             }

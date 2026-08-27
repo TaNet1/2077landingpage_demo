@@ -20,10 +20,9 @@
             item.className = 'lc-item';
 
             const image = document.createElement('img');
-            image.src = `logo_cloud/${encodeURIComponent(file)}?v=${assetVersion}`;
+            image.src = `assets/logos/${encodeURIComponent(file)}?v=${assetVersion}`;
             image.alt = file.replace(/\.[^.]+$/, '');
             image.className = 'lc-logo';
-            image.loading = 'lazy';
             image.decoding = 'async';
             image.draggable = false;
             image.addEventListener('error', () => item.remove(), { once: true });
@@ -39,7 +38,12 @@
             return group;
         };
 
-        const render = (rawFiles) => {
+        const settle = (image) => (image.complete ? Promise.resolve() : new Promise((resolve) => {
+            image.addEventListener('load', resolve, { once: true });
+            image.addEventListener('error', resolve, { once: true });
+        }));
+
+        const render = async (rawFiles) => {
             const files = [...new Set(rawFiles.map((file) => file.trim()))].filter((file) => IMAGE_PATTERN.test(file));
             if (!files.length) {
                 root.hidden = true;
@@ -49,18 +53,29 @@
             const rows = [[], [], []];
             files.forEach((file, index) => rows[index % rows.length].push(file));
 
-            rows.forEach((rowFiles, index) => {
+            const groups = rows.map((rowFiles, index) => {
                 const track = tracks[index];
                 const sequence = index === 1 ? [...rowFiles].reverse() : rowFiles;
                 const group = makeGroup(sequence);
-                track.replaceChildren(group, group.cloneNode(true));
+                track.replaceChildren(group);
                 track.style.setProperty('--lc-duration', `${Math.max(38, sequence.length * 4.5)}s`);
-                requestAnimationFrame(() => track.classList.add('is-ready'));
+                return group;
+            });
+
+            // A logo sizes its cell only once it decodes, and a failed one drops its cell
+            // entirely. Both change the track width that the -50% loop translates by, so
+            // hold the reveal until every image has settled: the clone then matches the
+            // original exactly and the width stays put for the rest of the animation.
+            await Promise.all(Array.from(root.querySelectorAll('.lc-logo'), settle));
+
+            groups.forEach((group, index) => {
+                tracks[index].appendChild(group.cloneNode(true));
+                tracks[index].classList.add('is-ready');
             });
         };
 
         const readDirectoryListing = async () => {
-            const response = await fetch('logo_cloud/', { cache: 'no-store' });
+            const response = await fetch('assets/logos/', { cache: 'no-store' });
             if (!response.ok) return [];
             const html = await response.text();
             const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -73,27 +88,43 @@
         };
 
         const readManifest = async () => {
-            const response = await fetch('logo_cloud/manifest.json', { cache: 'no-store' });
+            const response = await fetch('assets/logos/manifest.json', { cache: 'no-store' });
             if (!response.ok) return [];
             const files = await response.json();
             return Array.isArray(files) ? files : [];
         };
 
-        (async () => {
+        const build = async () => {
             try {
                 const directoryFiles = await readDirectoryListing();
                 if (directoryFiles.length) {
-                    render(directoryFiles);
+                    await render(directoryFiles);
                     return;
                 }
             } catch (error) {}
 
             try {
-                render(await readManifest());
+                await render(await readManifest());
             } catch (error) {
                 root.hidden = true;
             }
-        })();
+        };
+
+        // The logos are a few MB and this section sits near the foot of the page, so
+        // hold the whole build until it is in reach. Deferring here rather than per
+        // image keeps every logo loading unconditionally once started: an image parked
+        // outside the marquee's clipped edge would never satisfy loading="lazy", and
+        // the reveal above waits on all of them.
+        if (typeof IntersectionObserver === 'function') {
+            const observer = new IntersectionObserver((entries) => {
+                if (!entries.some((entry) => entry.isIntersecting)) return;
+                observer.disconnect();
+                build();
+            }, { rootMargin: '600px 0px' });
+            observer.observe(root);
+        } else {
+            build();
+        }
     }
 
     if (document.readyState === 'loading') {

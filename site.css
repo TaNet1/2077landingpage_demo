@@ -148,6 +148,18 @@ body { font-family: var(--font-main); }
     position: absolute; inset: 0; opacity: .54; background-size: cover; background-position: center right;
     filter: saturate(.9) contrast(1.02);
 }
+/* Product renders are tall cut-outs on transparent ground, not photos: fit them by
+   height against the card's own gradient rather than cropping to cover, and drop the
+   dimming that only exists to keep the copy readable over a photo. A common height
+   lines the three terminals up; 72% keeps the tallest clear of the copy below, which
+   starts at 373px of 460 in Chinese and 406px of 511 in English. */
+.mega-preview-visual.is-product {
+    opacity: 1;
+    background-size: auto 72%;
+    background-repeat: no-repeat;
+    background-position: center 18px;
+    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .45));
+}
 .mega-preview-copy { position: relative; z-index: 1; margin-top: auto; max-width: 300px; }
 .mega-preview-copy h4 { font-size: 17px; font-weight: 800; margin-bottom: 7px; }
 .mega-preview-copy p { color: rgba(255,255,255,.68); font-size: 12px; line-height: 1.55; }
@@ -158,6 +170,7 @@ body { font-family: var(--font-main); }
 .mega-split:has(.mega-option[data-preview="robo"]:hover) .preview-robo,
 .mega-split:has(.mega-option[data-preview="huanzhen"]:hover) .preview-huanzhen,
 .mega-split:has(.mega-option[data-preview="cms"]:hover) .preview-cms,
+.mega-split:has(.mega-option[data-preview="omni"]:hover) .preview-omni,
 .mega-split:has(.mega-option[data-preview="mall"]:hover) .preview-mall,
 .mega-split:has(.mega-option[data-preview="gov"]:hover) .preview-gov,
 .mega-split:has(.mega-option[data-preview="tourism"]:hover) .preview-tourism,
@@ -193,11 +206,44 @@ body { font-family: var(--font-main); }
 
 .site-footer { padding: 80px 40px; background: #0b1220; color: #9ca3af; }
 .site-footer-inner { max-width: 1280px; margin: 0 auto; }
-.site-footer-brand { max-width: 320px; }
-.site-footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px; }
+.site-footer-brand { max-width: 280px; }
+.site-footer-logo { display: block; width: 168px; margin-bottom: 24px; }
+.site-footer-logo img { display: block; width: 100%; height: auto; }
+/* flex:1 so the columns spread across the space left of the brand instead of
+   packing at max-content; align-self overrides the row's items-start, which
+   would otherwise shrink the grid to its content width once it stacks. */
+.site-footer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; flex: 1; align-self: stretch; }
 .site-footer h6 { font-weight: 700; margin-bottom: 24px; color: #fff; }
+.site-footer h6 a { color: inherit; }
+.site-footer h6 a:hover { color: #c084fc; }
 .site-footer a { transition: color .2s ease; }
 .site-footer a:hover { color: #fff; }
+
+.site-footer-contact {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    margin-bottom: 56px;
+    padding-top: 44px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sf-contact { display: flex; align-items: flex-start; gap: 14px; }
+.sf-contact-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #c084fc;
+    transition: border-color .2s ease;
+}
+.sf-contact-icon svg { width: 18px; height: 18px; }
+.sf-contact-label { display: block; margin-bottom: 4px; color: #fff; font-size: 14px; font-weight: 600; }
+/* Value colour is inherited, so the shared a:hover lifts it to #fff on the links. */
+.sf-contact-val { display: block; font-size: 14px; line-height: 1.6; }
+a.sf-contact:hover .sf-contact-icon { border-color: rgba(192, 132, 252, 0.5); }
 
 .fab { position: fixed; right: 26px; bottom: 26px; z-index: 60; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
 .fab-main {
@@ -258,6 +304,9 @@ body { font-family: var(--font-main); }
     .nav-logo-mark { width: 170px; height: 24px; }
     .site-nav-shell .nav-menu { display: none; }
     .site-nav-shell .nav-contact-btn { display: none !important; }
+    /* Two-by-two rather than three, which would leave a lone fourth column. */
+    .site-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+    .site-footer-contact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
 }
 @media (min-width: 1024px) {
     .site-nav-shell .nav-menu { display: flex; }
@@ -267,5 +316,8 @@ body { font-family: var(--font-main); }
 @media (max-width: 640px) {
     .nav-logo-mark { width: 148px; height: 21px; }
     .site-footer { padding: 64px 22px; }
-    .site-footer-grid { grid-template-columns: 1fr; gap: 34px; }
+    .site-footer-logo { width: 148px; }
+    .site-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 24px; }
+    /* Single file: the address needs the full width to stay on two lines. */
+    .site-footer-contact { grid-template-columns: 1fr; gap: 24px; margin-bottom: 44px; padding-top: 36px; }
 }

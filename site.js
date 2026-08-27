@@ -4,6 +4,10 @@
     const contactHref = 'contact.html';
     const navShellMode = isIndex ? '' : ' nav-light';
 
+    // Lucide ships no brand marks, so the WhatsApp glyph is inlined (simple-icons).
+    // It is a filled path, unlike the stroked lucide set around it.
+    const WHATSAPP_SVG = '<svg class="sf-icon-brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>';
+
     const NAV = `
     <nav class="fixed top-0 w-full z-50 transition-all duration-300" id="navbar">
         <div class="site-nav-shell${navShellMode} w-full max-w-none mx-0 flex justify-between items-center gap-5">
@@ -24,17 +28,19 @@
                                 <div class="mega-section-label">软件</div>
                                 <a href="product-huanzhen.html" class="mega-link mega-option" data-preview="huanzhen"><span class="mega-icon"><i data-lucide="sparkles" class="w-5 h-5"></i></span><span><h5>幻真</h5><p>AI 虚拟员工软件，承接问答、导览、讲解和营销转化。</p></span></a>
                                 <a href="product-cms.html" class="mega-link mega-option" data-preview="cms"><span class="mega-icon"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></span><span><h5>幻真CMS</h5><p>统一管理知识库、话术、内容发布、设备和运营数据。</p></span></a>
+                                <a href="index.html#products" class="mega-link mega-option" data-preview="omni"><span class="mega-icon"><i data-lucide="panels-top-left" class="w-5 h-5"></i></span><span><h5>幻真Omni</h5><p>Web / H5 / 小程序 / APP 全渠道覆盖。</p></span></a>
                                 <div class="mega-section-label">硬件</div>
                                 <a href="product-nano.html" class="mega-link mega-option" data-preview="nano"><span class="mega-icon"><i data-lucide="tablet-smartphone" class="w-5 h-5"></i></span><span><h5>幻真 Nano</h5><p>24 寸一体机，小空间快速部署的 AI 接待入口。</p></span></a>
                                 <a href="product-pro.html" class="mega-link mega-option" data-preview="pro"><span class="mega-icon"><i data-lucide="monitor" class="w-5 h-5"></i></span><span><h5>幻真 Pro</h5><p>75 寸 4K 大屏，面向大堂、展厅和旗舰点位。</p></span></a>
                                 <a href="product-robo.html" class="mega-link mega-option" data-preview="robo"><span class="mega-icon"><i data-lucide="bot" class="w-5 h-5"></i></span><span><h5>幻真 Robo</h5><p>透明 OLED 移动机器人，主动巡游讲解与迎宾。</p></span></a>
                             </div>
                             <div class="mega-preview">
-                                <div class="mega-preview-card preview-nano"><div class="mega-preview-visual" style="background-image:url('StartRoom_Post.0180.png')"></div><div class="mega-preview-copy"><h4>轻量试点入口</h4><p>适合服务台、楼层入口和咨询点位，快速上线 AI 接待、问答和导览。</p></div></div>
-                                <div class="mega-preview-card preview-pro"><div class="mega-preview-visual" style="background-image:url('TakePhotos.0772.png')"></div><div class="mega-preview-copy"><h4>旗舰视觉中心</h4><p>75 寸 4K 大屏承接大堂迎宾、展厅讲解和品牌内容展示。</p></div></div>
-                                <div class="mega-preview-card preview-robo"><div class="mega-preview-visual" style="background-image:url('TakePhotos_panda.0080.png')"></div><div class="mega-preview-copy"><h4>移动讲解员</h4><p>透明 OLED + 自主巡航，适合展馆、景区和大型活动的主动服务。</p></div></div>
-                                <div class="mega-preview-card active preview-huanzhen"><div class="mega-preview-visual" style="background-image:url('TakePhotos_Boy.0770.png')"></div><div class="mega-preview-copy"><h4>虚拟员工软件</h4><p>把 Agent、数字人、语音交互和业务流程封装成可复用的软件能力，可部署到硬件和线上渠道。</p></div></div>
-                                <div class="mega-preview-card preview-cms"><div class="mega-preview-visual" style="background-image:url('20240923-181914.png')"></div><div class="mega-preview-copy"><h4>运营管理后台</h4><p>统一维护知识库、导览路线、营销内容、设备状态和服务数据，让虚拟员工可持续运营。</p></div></div>
+                                <div class="mega-preview-card preview-nano"><div class="mega-preview-visual is-product" style="background-image:url('assets/product-nano.png')"></div><div class="mega-preview-copy"><h4>轻量试点入口</h4><p>适合服务台、楼层入口和咨询点位，快速上线 AI 接待、问答和导览。</p></div></div>
+                                <div class="mega-preview-card preview-pro"><div class="mega-preview-visual is-product" style="background-image:url('assets/product-pro.png')"></div><div class="mega-preview-copy"><h4>旗舰视觉中心</h4><p>75 寸 4K 大屏承接大堂迎宾、展厅讲解和品牌内容展示。</p></div></div>
+                                <div class="mega-preview-card preview-robo"><div class="mega-preview-visual is-product" style="background-image:url('assets/product-robo.png')"></div><div class="mega-preview-copy"><h4>移动讲解员</h4><p>透明 OLED + 自主巡航，适合展馆、景区和大型活动的主动服务。</p></div></div>
+                                <div class="mega-preview-card active preview-huanzhen"><div class="mega-preview-visual" style="background-image:url('assets/avatar-1.png')"></div><div class="mega-preview-copy"><h4>虚拟员工软件</h4><p>把 Agent、数字人、语音交互和业务流程封装成可复用的软件能力，可部署到硬件和线上渠道。</p></div></div>
+                                <div class="mega-preview-card preview-cms"><div class="mega-preview-visual" style="background-image:url('assets/avatar-3.png')"></div><div class="mega-preview-copy"><h4>运营管理后台</h4><p>统一维护知识库、导览路线、营销内容、设备状态和服务数据，让虚拟员工可持续运营。</p></div></div>
+                                <div class="mega-preview-card preview-omni"><div class="mega-preview-visual" style="background-image:url('assets/product-omni.png')"></div><div class="mega-preview-copy"><h4>线上数字客服</h4><p>把同一套 Agent 与虚拟人能力部署到网页、小程序和 APP，线上线下共享知识与服务数据。</p></div></div>
                             </div>
                         </div>
                     </div>
@@ -123,9 +129,9 @@
     const FOOTER = `
     <footer class="site-footer">
         <div class="site-footer-inner">
-            <div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
+            <div class="flex flex-col xl:flex-row justify-between items-start gap-12 mb-16">
                 <div class="site-footer-brand">
-                    <div class="font-sora font-extrabold text-2xl tracking-tight text-white mb-6">2077<span class="text-white/30">.</span><span class="gradient-text">AI</span></div>
+                    <a href="index.html" class="site-footer-logo" aria-label="2077.AI"><img src="assets/logo.svg" alt="2077.AI"></a>
                     <p class="text-sm leading-relaxed mb-6">2077.AI 致力于为世界"智"造一亿劳动力，专注高度拟人化 AI 虚拟人的研发与应用。</p>
                     <div class="flex gap-4">
                         <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-purple-400 transition-all"><i data-lucide="globe" class="w-5 h-5"></i></a>
@@ -134,14 +140,33 @@
                     </div>
                 </div>
                 <div class="site-footer-grid">
-                    <div><h6>产品</h6><ul class="space-y-4 text-sm"><li><a href="product-nano.html">硬件：幻真 Nano / Pro / Robo</a></li><li><a href="product-huanzhen.html">软件：幻真</a></li><li><a href="product-cms.html">软件：幻真CMS</a></li><li><a href="products.html">产品矩阵</a></li></ul></div>
-                    <div><h6>场景</h6><ul class="space-y-4 text-sm"><li><a href="solution-mall.html">商业综合体</a></li><li><a href="solution-gov.html">公共服务</a></li><li><a href="solution-tourism.html">文旅景区</a></li><li><a href="solution-exhibit.html">展厅导览</a></li></ul></div>
-                    <div><h6>联系我们</h6><ul class="space-y-4 text-sm"><li><a href="tel:18676387250">186 7638 7250</a></li><li><a href="mailto:Molly@2077.ai">Molly@2077.ai</a></li><li><a href="#">深圳前海深港青年梦工场北区 C 栋 202</a></li></ul></div>
+                    <div><h6><a href="products.html">产品矩阵</a></h6><ul class="space-y-4 text-sm"><li><a href="product-huanzhen.html">幻真</a></li><li><a href="product-cms.html">幻真CMS</a></li><li><a href="product-nano.html">幻真 Nano</a></li><li><a href="product-pro.html">幻真 Pro</a></li><li><a href="product-robo.html">幻真 Robo</a></li></ul></div>
+                    <div><h6><a href="solutions.html">解决方案</a></h6><ul class="space-y-4 text-sm"><li><a href="solution-mall.html">商业综合体</a></li><li><a href="solution-gov.html">政务公共服务</a></li><li><a href="solution-tourism.html">文旅景区</a></li><li><a href="solution-exhibit.html">展厅导览</a></li><li><a href="solution-hotel.html">酒店机场</a></li><li><a href="solution-finance.html">银行金融</a></li></ul></div>
+                    <div><h6><a href="cases.html">落地案例</a></h6><ul class="space-y-4 text-sm"><li><a href="case-sino.html">信和集团 · 中港城</a></li><li><a href="case-fire-education.html">文旅与公共服务</a></li></ul></div>
+                    <div><h6><a href="about.html">关于</a></h6><ul class="space-y-4 text-sm"><li><a href="about-background.html">团队</a></li><li><a href="news.html">新闻动态</a></li><li><a href="${contactHref}">联系我们</a></li></ul></div>
                 </div>
+            </div>
+            <div class="site-footer-contact">
+                <div class="sf-contact">
+                    <span class="sf-contact-icon"><i data-lucide="map-pin"></i></span>
+                    <span class="sf-contact-body"><span class="sf-contact-label">地址</span><span class="sf-contact-val">深圳前海深港青年梦工场北区 C 栋 202</span></span>
+                </div>
+                <a class="sf-contact" href="tel:+8618676387250">
+                    <span class="sf-contact-icon"><i data-lucide="phone"></i></span>
+                    <span class="sf-contact-body"><span class="sf-contact-label">电话</span><span class="sf-contact-val">(+86) 186 7638 7250</span></span>
+                </a>
+                <a class="sf-contact" href="mailto:Molly@2077.ai">
+                    <span class="sf-contact-icon"><i data-lucide="mail"></i></span>
+                    <span class="sf-contact-body"><span class="sf-contact-label">邮箱</span><span class="sf-contact-val">Molly@2077.ai</span></span>
+                </a>
+                <a class="sf-contact" href="https://wa.me/85368618415" target="_blank" rel="noopener">
+                    <span class="sf-contact-icon">${WHATSAPP_SVG}</span>
+                    <span class="sf-contact-body"><span class="sf-contact-label">WhatsApp</span><span class="sf-contact-val">(+853) 6861 8415</span></span>
+                </a>
             </div>
             <div class="flex flex-col md:flex-row justify-between items-center pt-10 border-t border-white/10 text-xs">
                 <p>© 2025 2077.AI · 幻影未来 版权所有</p>
-                <div class="flex gap-8 mt-4 md:mt-0"><a href="#">隐私政策</a><a href="#">服务协议</a><a href="#">粤ICP备20065272号-1</a></div>
+                <div class="flex gap-8 mt-4 md:mt-0"><a href="#">粤ICP备20065272号-1</a></div>
             </div>
         </div>
     </footer>`;
@@ -149,7 +174,7 @@
     const FAB = `
     <div class="fab" id="fab">
         <div class="fab-menu">
-            <a href="tel:18676387250" class="fab-item"><i data-lucide="phone" class="w-4 h-4 text-purple-600"></i><div>电话咨询<br><b>186 7638 7250</b></div></a>
+            <a href="tel:+8618676387250" class="fab-item"><i data-lucide="phone" class="w-4 h-4 text-purple-600"></i><div>电话咨询<br><b>(+86) 186 7638 7250</b></div></a>
             <a href="${contactHref}" class="fab-item"><i data-lucide="calendar-check" class="w-4 h-4 text-purple-600"></i><div>联系商务</div></a>
             <a href="mailto:Molly@2077.ai" class="fab-item"><i data-lucide="mail" class="w-4 h-4 text-purple-600"></i><div>邮件联系</div></a>
         </div>
@@ -341,7 +366,7 @@
                 const p = n.parentElement;
                 if (!p) return NodeFilter.FILTER_REJECT;
                 if (['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(p.nodeName)) return NodeFilter.FILTER_REJECT;
-                if (p.closest('#langSwitch') || p.closest('.float-chip')) return NodeFilter.FILTER_REJECT;
+                if (p.closest('#langSwitch') || p.closest('.float-chip') || p.closest('[data-i18n-skip]')) return NodeFilter.FILTER_REJECT;
                 if (p.classList && p.classList.contains('counter-val')) return NodeFilter.FILTER_REJECT;
                 if (!n.nodeValue || !/[一-鿿]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
                 return NodeFilter.FILTER_ACCEPT;

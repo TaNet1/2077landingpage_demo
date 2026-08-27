@@ -14,19 +14,18 @@
     <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="i18n.js"></script>
+    <script src="i18n.js?v=20260716-2"></script>
     <link rel="stylesheet" href="grainient.css">
-    <link rel="stylesheet" href="capabilities.css?v=20260625-3">
+    <link rel="stylesheet" href="capabilities.css?v=20260716-9">
     <link rel="stylesheet" href="backend.css?v=20260626-2">
     <link rel="stylesheet" href="spaces.css?v=20260714-1">
     <link rel="stylesheet" href="product-matrix.css?v=20260714-5">
     <link rel="stylesheet" href="cases-showcase.css?v=20260714-1">
     <link rel="stylesheet" href="aftercare.css?v=20260714-1">
     <link rel="stylesheet" href="logo-cloud.css?v=20260714-1">
-    <link rel="stylesheet" href="recognition.css?v=20260715-3">
     <script type="module" src="grainient.js"></script>
     <script defer src="aftercare.js?v=20260714-1"></script>
-    <script defer src="logo-cloud.js?v=20260714-2"></script>
+    <script defer src="logo-cloud.js?v=20260715-2"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -3334,182 +3333,494 @@
         <div class="grainient-bg" data-grainient="light"></div>
         <div class="pc-wrap">
             <header class="pc-head">
-                <div>
-                    <div class="pc-eyebrow">Product Capabilities</div>
-                    <h2 class="pc-title">一台设备，<br>就是一个超级服务中枢</h2>
-                </div>
+                <span class="pc-eyebrow">Product Capabilities</span>
+                <h2 class="pc-title">一台设备，<br>就是一个超级服务中枢</h2>
+                <p class="pc-sub">虚拟员工打破了传统大屏“等人点击”的被动限制。依托全栈自研的底层能力，在一个物理终端内，完成从精准问答、主动感知、界面智能调度到数据运营反哺的全链路智能服务。</p>
             </header>
 
-            <div class="pc-list">
-                <article class="pc-row" data-pc-row>
-                    <div class="pc-copy">
-                        <div class="pc-kicker"><span class="pc-num">01</span> Expert Intent</div>
-                        <h3>专家级意图解析<br>与智能问答</h3>
-                        <p>依托 Agentic Workflow 与企业级 RAG 混合架构，系统能够拆解多重、模糊诉求，并严格依据企业知识和业务规则组织专业答案。</p>
+            <div class="pc-grid">
+
+                <!-- 01 Expert Intent · col-8 horizontal -->
+                <article class="pc-card pc-c8 pc-hz" data-pc-card>
+                    <div class="pc-body">
+                        <div class="pc-chead"><span class="pc-num">01</span><span class="pc-en">Expert Intent Routing</span></div>
+                        <h3 class="pc-ctitle">专家级意图解析<br>与智能问答</h3>
+                        <p class="pc-cdesc">依托 Agentic Workflow 与企业级 RAG 混合架构。系统不靠死板的关键词，而是拆解模糊口语、判定业务走向——查实时数据、走知识库，还是反向追问，在严格抑制幻觉的前提下组织专业答案。</p>
                     </div>
-                    <div class="pc-stage">
-                        <div class="pc-tool pc-intent">
-                            <div class="pc-status">正在解析复合诉求</div>
-                            <div class="pc-query">“带小朋友去哪吃饭比较好，顺便问下怎么停车？”<i class="pc-query-scan"></i></div>
-                            <div class="pc-intent-result">
-                                <div class="pc-intent-line"><i></i><b>餐饮推荐</b><span>儿童友好 · 亲子餐椅</span><em>98%</em></div>
-                                <div class="pc-intent-line"><i></i><b>泊车查询</b><span>调取实时车位与优惠</span><em>96%</em></div>
+                    <div class="pc-visual">
+                        <div class="pc-u1" data-pc-intent data-route="0">
+
+                            <!-- node 1 · 顾客原话 -->
+                            <div class="pc-u1-node pc-u1-n1">
+                                <div class="pc-u1-box">
+                                    <svg class="pc-u1-mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                                    <span class="pc-u1-says">
+                                        <span class="pc-u1-say is-on"><span>我等下要看电影，想先吃点东西，</span><em class="pc-u1-hl">有什么餐厅不用排队？</em></span>
+                                        <span class="pc-u1-say"><span>商场的母婴室里</span><em class="pc-u1-hl">有温奶器吗？在几楼？</em></span>
+                                        <span class="pc-u1-say"><span>带父母来逛街，</span><em class="pc-u1-hl">有什么适合他们休息的地方？</em></span>
+                                        <span class="pc-u1-say"><span>帮我找那个卖口红的牌子，</span><em class="pc-u1-hl">名字好像带个 M。</em></span>
+                                        <span class="pc-u1-say"><span>我开车来的，</span><em class="pc-u1-hl">怎么去客服中心开发票？</em></span>
+                                    </span>
+                                    <i class="pc-u1-scan"></i>
+                                </div>
+                            </div>
+
+                            <i class="pc-u1-line pc-u1-line1"><b class="pc-u1-flow"></b></i>
+
+                            <!-- node 2 · 语义解析面板 -->
+                            <div class="pc-u1-node pc-u1-n2">
+                                <div class="pc-u1-dash">
+                                    <div class="pc-u1-dhead">
+                                        <span class="pc-u1-routes">
+                                            <span class="pc-u1-route is-on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>业务指令调度</span>
+                                            <span class="pc-u1-route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>知识检索分析</span>
+                                            <span class="pc-u1-route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>模糊语义泛化</span>
+                                            <span class="pc-u1-route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>意图缺省追踪</span>
+                                            <span class="pc-u1-route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>多步复合调度</span>
+                                        </span>
+                                        <span class="pc-u1-status"><i class="pc-u1-dot"></i>解析中</span>
+                                    </div>
+                                    <div class="pc-u1-fsets">
+                                        <div class="pc-u1-fset is-on">
+                                            <div class="pc-u1-frow"><span class="pc-u1-flabel">主意图</span><span class="pc-u1-fval"><span class="pc-u1-tag pc-u1-tag-key">餐饮检索</span></span></div>
+                                            <div class="pc-u1-frow"><span class="pc-u1-flabel">场景推断</span><span class="pc-u1-fval"><span class="pc-u1-tag">📍 电影院周边 · L4</span></span></div>
+                                            <div class="pc-u1-frow"><span class="pc-u1-flabel">状态过滤</span><span class="pc-u1-fval"><span class="pc-u1-tag">⏱ 排队人数 = 0</span><span class="pc-u1-tag pc-u1-tag-act">调用实时接口</span></span></div>
+                                        </div>
+                                        <div class="pc-u1-fset">
+                                            <div class="pc-u1-frow"><span class="pc-u1-flabel">实体识别</span><span class="pc-u1-fval"><span class="pc-u1-tag pc-u1-tag-key">母婴设施</span><span class="pc-u1-tag">🔌 内部设备</span></span></div>
+                                            <div class="pc-u1-frow pc-u1-frow-top"><span class="pc-u1-flabel">私有库匹配</span><span class="pc-u1-fval pc-u1-fval-col">
+                                                <span class="pc-u1-match"><span class="pc-u1-bar"><i style="--w:96%"></i></span><span class="pc-u1-num">96%</span></span>
+                                                <span class="pc-u1-src">来源：《商场便民设施清单》</span>
+                                            </span></div>
+                                        </div>
+                                        <div class="pc-u1-fset">
+                                            <div class="pc-u1-frow"><span class="pc-u1-flabel">用户画像</span><span class="pc-u1-fval"><span class="pc-u1-tag">👥 长辈 · 家庭出行</span></span></div>
+                                            <div class="pc-u1-frow"><span class="pc-u1-flabel">意图泛化</span><span class="pc-u1-fval"><span class="pc-u1-tag pc-u1-tag-key">舒适度优先</span><span class="pc-u1-tag pc-u1-tag-key">茶饮 · 滋补</span></span></div>
+                                            <div class="pc-u1-frow"><span class="pc-u1-flabel">智能推荐</span><span class="pc-u1-fval"><span class="pc-u1-tag pc-u1-tag-act">提取 L1 休憩专区</span></span></div>
+                                        </div>
+                                        <div class="pc-u1-fset">
+                                            <div class="pc-u1-frow"><span class="pc-u1-flabel">实体识别</span><span class="pc-u1-fval"><span class="pc-u1-tag">💄 业态：美妆护肤</span><span class="pc-u1-tag">🔍 模糊词：M</span></span></div>
+                                            <div class="pc-u1-frow"><span class="pc-u1-flabel">知识库比对</span><span class="pc-u1-fval"><span class="pc-u1-tag pc-u1-tag-warn">⚠ 命中 2 个品牌</span></span></div>
+                                            <div class="pc-u1-frow"><span class="pc-u1-flabel">系统动作</span><span class="pc-u1-fval"><span class="pc-u1-tag pc-u1-tag-act">触发反向澄清 · 不硬猜</span></span></div>
+                                        </div>
+                                        <div class="pc-u1-fset">
+                                            <div class="pc-u1-frow"><span class="pc-u1-flabel">前置条件</span><span class="pc-u1-fval"><span class="pc-u1-tag">🚗 自驾入场</span></span></div>
+                                            <div class="pc-u1-frow"><span class="pc-u1-flabel">主业务流</span><span class="pc-u1-fval"><span class="pc-u1-tag pc-u1-tag-key">开具发票</span><span class="pc-u1-tag pc-u1-tag-key">停车优惠减免</span></span></div>
+                                            <div class="pc-u1-frow"><span class="pc-u1-flabel">终端调度</span><span class="pc-u1-fval"><span class="pc-u1-tag pc-u1-tag-act">推送自助办理入口</span></span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <i class="pc-u1-line pc-u1-line2"><b class="pc-u1-flow"></b></i>
+
+                            <!-- node 3 · 同时给出屏幕内容与口播 -->
+                            <div class="pc-u1-node pc-u1-n3">
+                                <div class="pc-u1-outs">
+                                    <div class="pc-u1-out is-on">
+                                        <span class="pc-u1-cards">
+                                            <span class="pc-u1-card"><i class="pc-u1-card-img">🍔</i><b class="pc-u1-card-t">L4 影院旁简餐</b><em class="pc-u1-card-s">当前无需等位</em></span>
+                                        </span>
+                                        <span class="pc-u1-tts"><svg class="pc-u1-tts-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg><span>为您推荐 L4 影院旁的简餐，现在无需等位，用餐不耽误观影。</span></span>
+                                    </div>
+                                    <div class="pc-u1-out">
+                                        <span class="pc-u1-cards">
+                                            <span class="pc-u1-card"><i class="pc-u1-card-img">🍼</i><b class="pc-u1-card-t">母婴室分布</b><em class="pc-u1-card-s">L2 / L3 层</em></span>
+                                        </span>
+                                        <span class="pc-u1-tts"><svg class="pc-u1-tts-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg><span>母婴室位于 L2 与 L3 层，均配备恒温温奶器、尿布台和独立哺乳间。</span></span>
+                                    </div>
+                                    <div class="pc-u1-out">
+                                        <span class="pc-u1-cards">
+                                            <span class="pc-u1-card"><i class="pc-u1-card-img">🍵</i><b class="pc-u1-card-t">L1 茶饮与滋补区</b><em class="pc-u1-card-s">配长椅休息区</em></span>
+                                        </span>
+                                        <span class="pc-u1-tts"><svg class="pc-u1-tts-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg><span>为您推荐 L1 的茶饮与滋补品区，旁边设有宽敞长椅，很适合长辈休息。</span></span>
+                                    </div>
+                                    <div class="pc-u1-out">
+                                        <span class="pc-u1-cards pc-u1-cards-ask">
+                                            <span class="pc-u1-ask">?</span>
+                                        </span>
+                                        <span class="pc-u1-tts"><svg class="pc-u1-tts-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg><span>商场里 M 开头的美妆品牌有 MAC 和 MAKE UP FOR EVER，请问您找的是哪一家？</span></span>
+                                    </div>
+                                    <div class="pc-u1-out">
+                                        <span class="pc-u1-cards">
+                                            <span class="pc-u1-card"><i class="pc-u1-card-img">🧾</i><b class="pc-u1-card-t">自助开票 · 免停</b><em class="pc-u1-card-s">扫码办理</em></span>
+                                            <span class="pc-u1-card"><i class="pc-u1-card-img">💁</i><b class="pc-u1-card-t">客服中心</b><em class="pc-u1-card-s">G 层中庭</em></span>
+                                        </span>
+                                        <span class="pc-u1-tts"><svg class="pc-u1-tts-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg><span>开发票和停车优惠可以到 G 层客服中心，也可以扫描屏幕上的二维码在手机上自助办理。</span></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 02 Perception · col-4 -->
+                <article class="pc-card pc-c4" data-pc-card>
+                    <div class="pc-body">
+                        <div class="pc-chead"><span class="pc-num">02</span><span class="pc-en">Perception</span></div>
+                        <h3 class="pc-ctitle">主动感知与<br>精准拾音</h3>
+                        <p class="pc-cdesc">视觉传感器主动发现服务对象，十麦克风阵列结合现场降噪、声源定位和热词识别，在复杂声场中提取清晰人声并锁定真实诉求。</p>
+                    </div>
+                    <div class="pc-visual">
+                        <div class="pc-u2">
+                            <div class="pc-u2-phase" aria-hidden="true">
+                                <span class="pc-u2-phase-1">发现潜在服务对象</span>
+                                <span class="pc-u2-phase-2">主动迎宾 · 进入聆听</span>
+                                <span class="pc-u2-phase-3">复杂声场 · 定向拾音</span>
+                                <span class="pc-u2-phase-4">音频处理流水线</span>
+                                <span class="pc-u2-phase-5">ASR final · 锁定文本</span>
+                            </div>
+
+                            <div class="pc-u2-scene">
+                                <div class="pc-u2-terminal" aria-hidden="true">
+                                    <span class="pc-u2-array pc-u2-array-top"><i></i><i></i><i></i><i></i><i></i></span>
+                                    <i class="pc-u2-camera"></i>
+                                    <span class="pc-u2-array pc-u2-array-bottom"><i></i><i></i><i></i><i></i><i></i></span>
+                                </div>
+                                <i class="pc-u2-vision" aria-hidden="true"></i>
+                                <i class="pc-u2-pickup" aria-hidden="true"></i>
+
+                                <span class="pc-u2-person pc-u2-person-target"><i data-lucide="user-round" aria-hidden="true"></i><em>交互用户</em></span>
+                                <span class="pc-u2-person pc-u2-person-pass"><i data-lucide="user-round" aria-hidden="true"></i><em>路过</em></span>
+                                <span class="pc-u2-person pc-u2-person-side"><i data-lucide="user-round" aria-hidden="true"></i><em>旁人交谈</em></span>
+
+                                <div class="pc-u2-intent"><i data-lucide="scan-face" aria-hidden="true"></i><span>连续帧确认 · 迎宾闸门通过</span></div>
+                                <div class="pc-u2-greeting"><b>幻真</b><span>您好，请问有什么能够帮到您</span></div>
+                                <div class="pc-u2-speech"><b>用户</b><span>嗯……请问，那个母婴室……在几楼？</span></div>
+
+                                <div class="pc-u2-ambient pc-u2-ambient-talk"><span>路人交谈</span><i></i><i></i><i></i><i></i></div>
+                                <div class="pc-u2-ambient pc-u2-ambient-pa"><span>环境广播</span><i></i><i></i><i></i><i></i></div>
+                                <div class="pc-u2-target-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                            </div>
+
+                            <div class="pc-u2-pipeline" aria-label="音频处理链路">
+                                <div class="pc-u2-node pc-u2-node-mic">
+                                    <span class="pc-u2-node-head"><i data-lucide="mic" aria-hidden="true"></i><b>十麦阵列</b></span>
+                                    <i class="pc-u2-node-rail" aria-hidden="true"><b></b></i>
+                                    <span class="pc-u2-node-flow">
+                                        <span class="pc-u2-node-step"><i></i>DOA 锁定 32°</span>
+                                        <span class="pc-u2-node-step"><i></i>波束形成</span>
+                                        <span class="pc-u2-node-step"><i></i>侧向抑制 -18 dB</span>
+                                    </span>
+                                </div>
+                                <i class="pc-u2-link pc-u2-link-1" aria-hidden="true"><b></b></i>
+                                <div class="pc-u2-node pc-u2-node-dsp">
+                                    <span class="pc-u2-node-head"><i data-lucide="audio-waveform" aria-hidden="true"></i><b>音频前处理</b></span>
+                                    <i class="pc-u2-node-rail" aria-hidden="true"><b></b></i>
+                                    <span class="pc-u2-node-flow">
+                                        <span class="pc-u2-node-step"><i></i>AEC 回声消除</span>
+                                        <span class="pc-u2-node-step"><i></i>NS / AGC</span>
+                                        <span class="pc-u2-node-step"><i></i>VAD 切分 · 16 kHz</span>
+                                    </span>
+                                </div>
+                                <i class="pc-u2-link pc-u2-link-2" aria-hidden="true"><b></b></i>
+                                <div class="pc-u2-node pc-u2-node-asr">
+                                    <span class="pc-u2-node-head"><i data-lucide="captions" aria-hidden="true"></i><b>ASR 模型</b></span>
+                                    <i class="pc-u2-node-rail" aria-hidden="true"><b></b></i>
+                                    <span class="pc-u2-node-flow">
+                                        <span class="pc-u2-node-step"><i></i>端云路由</span>
+                                        <span class="pc-u2-node-step"><i></i>流式解码</span>
+                                        <span class="pc-u2-node-step"><i></i>置信度 0.96</span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="pc-u2-status" aria-label="处理状态">
+                                <span class="pc-u2-status-row pc-u2-status-1"><span><i></i><b>视觉感知中</b></span><em>连续帧确认</em></span>
+                                <span class="pc-u2-status-row pc-u2-status-2"><span><i></i><b>主动迎宾中</b></span><em>Listening</em></span>
+                                <span class="pc-u2-status-row pc-u2-status-3"><span><i></i><b>十麦阵列处理中</b></span><em>DOA · Beamforming</em></span>
+                                <span class="pc-u2-status-row pc-u2-status-4"><span><i></i><b>音频前处理中</b></span><em>AEC · NS · VAD</em></span>
+                                <span class="pc-u2-status-row pc-u2-status-5"><span><i></i><b>ASR 模型处理中</b></span><em>Streaming partial</em></span>
+                                <span class="pc-u2-status-row pc-u2-status-6"><span><i></i><b>ASR final · 0.96</b></span><strong>“请问母婴室在几楼？”</strong></span>
                             </div>
                         </div>
                     </div>
                 </article>
 
-                <article class="pc-row" data-pc-row>
-                    <div class="pc-copy">
-                        <div class="pc-kicker"><span class="pc-num">02</span> Active Perception</div>
-                        <h3>主动感知与<br>精准拾音</h3>
-                        <p>视觉传感器主动发现服务对象，十麦克风阵列结合现场降噪、声源定位和热词识别，在复杂声场中提取清晰人声并锁定真实诉求。</p>
+                <!-- 03 Multilingual · col-4 -->
+                <article class="pc-card pc-c4" data-pc-card>
+                    <div class="pc-body">
+                        <div class="pc-chead"><span class="pc-num">03</span><span class="pc-en">Multilingual</span></div>
+                        <h3 class="pc-ctitle">多语言一键<br>无缝切换</h3>
+                        <p class="pc-cdesc">普通话、粤语和英语等多语种共享同一套知识库与服务流程，识别、理解和回答同步切换，为不同客群提供一致的服务标准。</p>
                     </div>
-                    <div class="pc-stage">
-                        <div class="pc-perception">
-                            <div class="pc-wave pc-wave-noise">
-                                <i style="--h:28%;--d:-.1s"></i><i style="--h:72%;--d:-.3s"></i><i style="--h:42%;--d:-.5s"></i><i style="--h:92%;--d:-.2s"></i><i style="--h:54%;--d:-.6s"></i>
+                    <div class="pc-visual">
+                        <div class="pc-u3" data-i18n-skip aria-label="Language switching demo">
+                            <div class="pc-u3-head">
+                                <span><i data-lucide="languages" aria-hidden="true"></i>Language runtime</span>
+                                <em><i></i>LIVE</em>
                             </div>
-                            <div class="pc-sensor">
-                                <div class="pc-sensor-core"></div>
-                                <small>Acoustic Shield</small>
+                            <div class="pc-u3-switch">
+                                <i class="pc-u3-thumb" aria-hidden="true"></i>
+                                <span class="pc-u3-option pc-u3-option-cn"><b>普通话</b><em>CN</em></span>
+                                <span class="pc-u3-option pc-u3-option-hk"><b>粤语</b><em>HK</em></span>
+                                <span class="pc-u3-option pc-u3-option-en"><b>English</b><em>EN</em></span>
+                                <i class="pc-u3-pointer" data-lucide="mouse-pointer-2" aria-hidden="true"></i>
                             </div>
-                            <div class="pc-wave pc-wave-clean">
-                                <i style="--h:38%;--d:-.2s"></i><i style="--h:65%;--d:-.6s"></i><i style="--h:94%;--d:-.3s"></i><i style="--h:58%;--d:-.7s"></i><i style="--h:32%;--d:-.4s"></i>
+                            <div class="pc-u3-runtime">
+                                <div class="pc-u3-runtime-row"><span>UI</span><b><i class="pc-u3-v-cn">简体中文</i><i class="pc-u3-v-hk">繁體中文</i><i class="pc-u3-v-en">English</i></b></div>
+                                <div class="pc-u3-runtime-row"><span>ASR</span><b><i class="pc-u3-v-cn">zh-CN · Mandarin</i><i class="pc-u3-v-hk">yue-HK · Cantonese</i><i class="pc-u3-v-en">en-US · English</i></b></div>
+                                <div class="pc-u3-runtime-row"><span>TTS</span><b><i class="pc-u3-v-cn">Xiaoxiao · 普通话</i><i class="pc-u3-v-hk">HiuMaan · 粤语</i><i class="pc-u3-v-en">Jenny · English</i></b></div>
                             </div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="pc-row" data-pc-row>
-                    <div class="pc-copy">
-                        <div class="pc-kicker"><span class="pc-num">03</span> Multilingual</div>
-                        <h3>多语言一键<br>无缝切换</h3>
-                        <p>普通话、粤语和英语等多语种共享同一套知识库与服务流程，识别、理解和回答同步切换，为不同客群提供一致的服务标准。</p>
-                    </div>
-                    <div class="pc-stage">
-                        <div class="pc-tool pc-language">
-                            <div class="pc-lang-tabs"><span>普通话</span><span>粤语</span><span>English</span><i class="pc-lang-indicator"></i></div>
-                            <div class="pc-lang-content">
-                                <div class="pc-lang-phrase">“洗手间在哪个方向？”</div>
-                                <div class="pc-lang-phrase">“洗手間喺邊個方向？”</div>
-                                <div class="pc-lang-phrase">“Where is the restroom?”</div>
+                            <div class="pc-u3-voice">
+                                <span class="pc-u3-avatar"><i></i><b></b></span>
+                                <div class="pc-u3-message">
+                                    <span class="pc-u3-v-cn">语言切换成功，我现在用普通话和您交流。</span>
+                                    <span class="pc-u3-v-hk">語言切換成功，我現在用粵語和您交流。</span>
+                                    <span class="pc-u3-v-en">Language switched. I’ll speak with you in English.</span>
+                                </div>
+                                <span class="pc-u3-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
                             </div>
                         </div>
                     </div>
                 </article>
 
-                <article class="pc-row" data-pc-row>
-                    <div class="pc-copy">
-                        <div class="pc-kicker"><span class="pc-num">04</span> Avatar Engine</div>
-                        <h3>超写实数字人<br>驱动引擎</h3>
-                        <p>基于虚幻引擎实时渲染高精度形象，通过语音驱动唇形、表情与动作，让数字员工在长时间现场服务中保持自然、稳定和有温度的表达。</p>
+                <!-- 04 Avatar Engine · col-4 -->
+                <article class="pc-card pc-c4" data-pc-card>
+                    <div class="pc-body">
+                        <div class="pc-chead"><span class="pc-num">04</span><span class="pc-en">Avatar Engine</span></div>
+                        <h3 class="pc-ctitle">超写实数字人<br>驱动引擎</h3>
+                        <p class="pc-cdesc">基于虚幻引擎实时渲染高精度形象，通过语音驱动唇形、表情与动作，让数字员工在长时间现场服务中保持自然、稳定和有温度的表达。</p>
                     </div>
-                    <div class="pc-stage">
-                        <div class="pc-avatar-engine">
-                            <div class="pc-avatar-head">
-                                <i class="pc-face-points"></i>
-                                <i class="pc-avatar-eye left"></i><i class="pc-avatar-eye right"></i><i class="pc-avatar-mouth"></i>
+                    <div class="pc-visual">
+                        <div class="pc-u4">
+                            <div class="pc-u4-status" aria-label="驱动状态">
+                                <span class="pc-u4-status-row pc-u4-status-1"><i></i><b>TTS 合成中</b><em>Audio + timestamps</em></span>
+                                <span class="pc-u4-status-row pc-u4-status-2"><i></i><b>唇形与行为编排中</b><em>Parallel</em></span>
+                                <span class="pc-u4-status-row pc-u4-status-3"><i></i><b>多通道同步中</b><em>Audio master clock</em></span>
+                                <span class="pc-u4-status-row pc-u4-status-4"><i></i><b>UE 逐帧融合中</b><em>60 FPS</em></span>
+                                <span class="pc-u4-status-row pc-u4-status-5"><i></i><b>实时驱动已就绪</b><em>Synced output</em></span>
                             </div>
-                            <div class="pc-avatar-audio">
-                                <i style="--h:20px;--d:-.1s"></i><i style="--h:34px;--d:-.4s"></i><i style="--h:25px;--d:-.2s"></i><i style="--h:38px;--d:-.6s"></i><i style="--h:18px;--d:-.3s"></i>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="pc-row" data-pc-row>
-                    <div class="pc-copy">
-                        <div class="pc-kicker"><span class="pc-num">05</span> Custom Workspace</div>
-                        <h3>品牌专属工作空间<br>高度定制</h3>
-                        <p>从虚拟人形象、行业制服和场景背景，到人物站位、功能入口和屏幕布局，均可依据品牌 VI 与现场业务进行深度定制。</p>
-                    </div>
-                    <div class="pc-stage">
-                        <div class="pc-tool pc-custom">
-                            <div class="pc-swatches"><i class="pc-swatch" style="--c:#222127"></i><i class="pc-swatch" style="--c:#bd00ff"></i><i class="pc-swatch" style="--c:#19c2e6"></i></div>
-                            <div class="pc-layout-preview"><span></span><span></span><span></span></div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="pc-row" data-pc-row>
-                    <div class="pc-copy">
-                        <div class="pc-kicker"><span class="pc-num">06</span> UI Dispatch</div>
-                        <h3>界面智能调度与<br>协同呈现</h3>
-                        <p>虚拟人在回答的同时，可自动调度大屏内容、网页和业务组件，在画中画、重点放大与全屏模式之间平滑切换，把复杂信息真正讲清楚。</p>
-                    </div>
-                    <div class="pc-stage">
-                        <div class="pc-dispatch"><div class="pc-window pc-window-main"></div><div class="pc-window pc-window-sub"></div></div>
-                    </div>
-                </article>
-
-                <article class="pc-row" data-pc-row>
-                    <div class="pc-copy">
-                        <div class="pc-kicker"><span class="pc-num">07</span> Smart Recommend</div>
-                        <h3>场景化内容矩阵与<br>千人千面推荐</h3>
-                        <p>系统根据用户在对话中表达的偏好，实时筛选网页和业务内容，将固定信息展示升级为面向当前用户的动态推荐。</p>
-                    </div>
-                    <div class="pc-stage">
-                        <div class="pc-tool pc-recommend">
-                            <div class="pc-url">/food<b>?tag=kids</b></div>
-                            <div class="pc-rec-grid"><i class="pc-rec-card"></i><i class="pc-rec-card target"></i><i class="pc-rec-card"></i></div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="pc-row" data-pc-row>
-                    <div class="pc-copy">
-                        <div class="pc-kicker"><span class="pc-num">08</span> Dynamic Navigation</div>
-                        <h3>跨端接力的全域<br>动态导航</h3>
-                        <p>一句话生成室内跨层路线，并将当前位置、关键节点和目的地同步展示；用户还可扫码把路线带到手机端，继续完成离屏导航。</p>
-                    </div>
-                    <div class="pc-stage">
-                        <div class="pc-nav-map">
-                            <div class="pc-floor"></div><div class="pc-floor upper"></div>
-                            <svg class="pc-nav-svg" viewBox="0 0 360 220">
-                                <path class="pc-nav-base" d="M25 188 H108 V128 H198 V68 H330"/>
-                                <path class="pc-nav-flow" d="M25 188 H108 V128 H198 V68 H330"/>
-                                <circle class="pc-nav-dot" cx="330" cy="68" r="8"/>
-                            </svg>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="pc-row" data-pc-row>
-                    <div class="pc-copy">
-                        <div class="pc-kicker"><span class="pc-num">09</span> Open API</div>
-                        <h3>开放 API 与<br>深度指令控制</h3>
-                        <p>标准接口允许企业系统实时调用虚拟人的播报、动作、表情和屏幕界面，将数字员工嵌入现有业务流程，而不是形成新的信息孤岛。</p>
-                    </div>
-                    <div class="pc-stage">
-                        <div class="pc-tool pc-api">
-                            <div class="pc-api-head"><i></i><i></i><i></i></div>
-                            <div class="pc-code"><span>&gt; POST /api/v1/avatar/action</span><span>Status: 200 OK · latency 42ms</span><span>{ action: "guide", ui: "map" }</span></div>
-                            <div class="pc-api-actions"><b>Speech</b><b>Motion</b><b>WebView</b></div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="pc-row" data-pc-row>
-                    <div class="pc-copy">
-                        <div class="pc-kicker"><span class="pc-num">10</span> Data Insights</div>
-                        <h3>交互数据沉淀与<br>AI 敏捷运营</h3>
-                        <p>每次问询都会结构化进入运营后台，持续形成热点需求、内容缺口和服务表现，并由 AI 自动输出可执行的优化建议。</p>
-                    </div>
-                    <div class="pc-stage">
-                        <div class="pc-tool pc-data">
-                            <div class="pc-data-kpis">
-                                <div class="pc-data-kpi"><span>总交互</span><b>12,408</b></div>
-                                <div class="pc-data-kpi"><span>有效回答率</span><b>98.6%</b></div>
-                                <div class="pc-data-kpi"><span>需求增长</span><b>+37%</b></div>
-                            </div>
-                            <div class="pc-data-chart">
-                                <i class="pc-data-bar" style="--h:36%;--d:0s"></i><i class="pc-data-bar" style="--h:52%;--d:.08s"></i><i class="pc-data-bar" style="--h:47%;--d:.16s"></i><i class="pc-data-bar hot" style="--h:92%;--d:.24s"></i><i class="pc-data-bar" style="--h:68%;--d:.32s"></i><i class="pc-data-bar" style="--h:78%;--d:.4s"></i>
-                                <span class="pc-data-tip">发现新增高频需求</span>
+                            <div class="pc-u4-flow">
+                                <div class="pc-u4-node pc-u4-node-tts">
+                                    <span class="pc-u4-node-head"><i data-lucide="audio-lines" aria-hidden="true"></i><b>TTS 语音合成</b><em>Cloud</em></span>
+                                    <span class="pc-u4-tokens"><i>回答文本</i><i>音频</i><i>音素时间戳</i></span>
+                                </div>
+                                <i class="pc-u4-link pc-u4-link-1" aria-hidden="true"><b></b></i>
+                                <div class="pc-u4-parallel">
+                                    <div class="pc-u4-node pc-u4-node-lip">
+                                        <span class="pc-u4-node-head"><i data-lucide="captions" aria-hidden="true"></i><b>唇形 BS 生成</b><em>Lip</em></span>
+                                        <span class="pc-u4-tokens"><i>音素</i><i>Viseme</i><i>嘴型 BS</i></span>
+                                    </div>
+                                    <div class="pc-u4-node pc-u4-node-behavior">
+                                        <span class="pc-u4-node-head"><i data-lucide="workflow" aria-hidden="true"></i><b>行为编排</b><em>Motion</em></span>
+                                        <span class="pc-u4-tokens"><i>Gesture</i><i>Emotion</i><i>Gaze</i></span>
+                                    </div>
+                                </div>
+                                <i class="pc-u4-link pc-u4-link-2" aria-hidden="true"><b></b></i>
+                                <div class="pc-u4-node pc-u4-node-sync">
+                                    <span class="pc-u4-node-head"><i data-lucide="timer" aria-hidden="true"></i><b>多通道同步闸门</b><em>Master clock</em></span>
+                                    <span class="pc-u4-tokens"><i>语音</i><i>唇形</i><i>动作</i><i>表情</i></span>
+                                </div>
+                                <i class="pc-u4-link pc-u4-link-3" aria-hidden="true"><b></b></i>
+                                <div class="pc-u4-node pc-u4-node-ue">
+                                    <span class="pc-u4-node-head"><i data-lucide="box" aria-hidden="true"></i><b>UE 逐帧融合驱动</b><em>60 FPS</em></span>
+                                    <span class="pc-u4-tokens"><i>Base</i><i>Body</i><i>Face</i><i>Lip</i><i>Gaze</i></span>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </article>
+
+                <!-- 05 Workspace · col-4 -->
+                <article class="pc-card pc-c4" data-pc-card>
+                    <div class="pc-body">
+                        <div class="pc-chead"><span class="pc-num">05</span><span class="pc-en">Workspace</span></div>
+                        <h3 class="pc-ctitle">品牌专属工作空间<br>高度定制</h3>
+                        <p class="pc-cdesc">从虚拟人形象、行业制服和场景背景，到人物站位、功能入口和屏幕布局，均可依据品牌 VI 与现场业务进行深度定制。</p>
+                    </div>
+                    <div class="pc-visual">
+                        <div class="pc-u5">
+                            <div class="pc-u5-device" aria-label="9:16 竖屏工作空间实时预览">
+                                <div class="pc-u5-screen">
+                                    <img class="pc-u5-shot pc-u5-shot-base" src="assets/ue_workspace_webp/standby.webp" alt="默认待机工作空间">
+                                    <img class="pc-u5-shot pc-u5-shot-pink" src="assets/ue_workspace_webp/theme-pink.webp" alt="粉色背景工作空间" loading="lazy">
+                                    <img class="pc-u5-shot pc-u5-shot-green" src="assets/ue_workspace_webp/theme-green.webp" alt="绿色背景工作空间" loading="lazy">
+                                    <img class="pc-u5-shot pc-u5-shot-black" src="assets/ue_workspace_webp/theme-black.webp" alt="黑色背景工作空间" loading="lazy">
+                                    <img class="pc-u5-shot pc-u5-shot-center" src="assets/ue_workspace_webp/avatar-center.webp" alt="虚拟人居中工作空间" loading="lazy">
+                                    <img class="pc-u5-shot pc-u5-shot-logo-left" src="assets/ue_workspace_webp/logo-left-bottom.webp" alt="Logo 左下角工作空间" loading="lazy">
+                                    <img class="pc-u5-shot pc-u5-shot-logo-center" src="assets/ue_workspace_webp/logo-center-bottom.webp" alt="Logo 下方居中工作空间" loading="lazy">
+                                    <img class="pc-u5-shot pc-u5-shot-logo-right" src="assets/ue_workspace_webp/logo-right-bottom.webp" alt="Logo 右下角工作空间" loading="lazy">
+                                    <span class="pc-u5-live"><i></i>Live preview</span>
+                                </div>
+                            </div>
+                            <div class="pc-u5-panel">
+                                <div class="pc-u5-panel-head"><span>界面配置</span><em>9:16</em></div>
+                                <div class="pc-u5-option pc-u5-option-theme">
+                                    <span><i data-lucide="palette" aria-hidden="true"></i><b>背景颜色</b></span>
+                                    <em class="pc-u5-swatches"><i></i><i></i><i></i><i></i></em>
+                                </div>
+                                <div class="pc-u5-option pc-u5-option-avatar">
+                                    <span><i data-lucide="move-horizontal" aria-hidden="true"></i><b>虚拟人站位</b></span>
+                                    <em class="pc-u5-positions"><i></i><i></i><i></i></em>
+                                </div>
+                                <div class="pc-u5-option pc-u5-option-logo">
+                                    <span><i data-lucide="scan" aria-hidden="true"></i><b>Logo 位置</b></span>
+                                    <em class="pc-u5-corners"><i></i><i></i><i></i></em>
+                                </div>
+                                <div class="pc-u5-option pc-u5-option-more">
+                                    <span><i data-lucide="sliders-horizontal" aria-hidden="true"></i><b>更多配置</b></span>
+                                    <em class="pc-u5-more">12+</em>
+                                </div>
+                                <div class="pc-u5-preview-status"><i></i><span>配置实时预览</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 06 UI Dispatch · col-5 -->
+                <article class="pc-card pc-c5" data-pc-card>
+                    <div class="pc-body">
+                        <div class="pc-chead"><span class="pc-num">06</span><span class="pc-en">UI Dispatch</span></div>
+                        <h3 class="pc-ctitle">界面智能调度与<br>协同呈现</h3>
+                        <p class="pc-cdesc">虚拟人在回答的同时，可自动调度大屏内容、网页和业务组件，在画中画、重点放大与全屏模式之间平滑切换，把复杂信息真正讲清楚。</p>
+                    </div>
+                    <div class="pc-visual">
+                        <div class="pc-u6">
+                            <div class="pc-u6-tabs" aria-hidden="true">
+                                <span>待机</span><span>营销</span><span>展示</span><span>内容调用</span><i></i>
+                            </div>
+                            <div class="pc-u6-stage">
+                                <div class="pc-u6-layer pc-u6-standby">
+                                    <span class="pc-u6-avatar-zone">虚拟人服务入口</span>
+                                    <span class="pc-u6-voice-zone"><i data-lucide="mic" aria-hidden="true"></i>点击说话</span>
+                                    <b>待机模式</b>
+                                </div>
+                                <div class="pc-u6-layer pc-u6-marketing">
+                                    <span class="pc-u6-avatar-zone">虚拟人区域</span>
+                                    <div class="pc-u6-sign"><b>PPT 立牌</b><i></i><i></i><i></i><em>营销内容轮播</em></div>
+                                    <b>营销模式</b>
+                                </div>
+                                <div class="pc-u6-layer pc-u6-presentation">
+                                    <div class="pc-u6-curtain"><span><i data-lucide="play" aria-hidden="true"></i>视频 / 图片 / PPT</span></div>
+                                    <b>展示模式 · 幕布内容</b>
+                                </div>
+                                <div class="pc-u6-layer pc-u6-content">
+                                    <div class="pc-u6-webview"><span>WebView</span><i></i><i></i><i></i></div>
+                                    <div class="pc-u6-qa"><span>问答展示列表</span><i></i><i></i><i></i></div>
+                                    <b>业务组件按需调起</b>
+                                </div>
+                            </div>
+                            <div class="pc-u6-status"><i></i><span>界面编排引擎正在切换服务模式</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 07 Smart Recommend · col-7 horizontal -->
+                <article class="pc-card pc-c7 pc-hz" data-pc-card>
+                    <div class="pc-body">
+                        <div class="pc-chead"><span class="pc-num">07</span><span class="pc-en">Smart Recommend</span></div>
+                        <h3 class="pc-ctitle">场景化内容矩阵与<br>千人千面推荐</h3>
+                        <p class="pc-cdesc">系统根据用户在对话中表达的偏好，实时筛选网页和业务内容，将固定信息展示升级为面向当前用户的动态推荐。</p>
+                    </div>
+                    <div class="pc-visual">
+                        <div class="pc-u7">
+                            <div class="pc-u7-query">
+                                <i data-lucide="message-circle" aria-hidden="true"></i>
+                                <span class="pc-u7-query-1">附近有没有咖啡店？</span>
+                                <span class="pc-u7-query-2">今天有什么适合孩子的活动？</span>
+                                <span class="pc-u7-query-3">哪里有安静的休息区？</span>
+                            </div>
+                            <div class="pc-u7-ai"><i data-lucide="sparkles" aria-hidden="true"></i><span>理解场景与偏好</span><b>推荐内容已生成</b></div>
+                            <div class="pc-u7-matrix">
+                                <div class="pc-u7-scene pc-u7-scene-1">
+                                    <span class="pc-u7-block pc-u7-block-hero"><i></i><b>首选推荐</b><em></em><em></em></span>
+                                    <span class="pc-u7-block"><i></i><b>人气单品</b><em></em></span>
+                                    <span class="pc-u7-block"><i></i><b>到店路线</b><em></em></span>
+                                </div>
+                                <div class="pc-u7-scene pc-u7-scene-2">
+                                    <span class="pc-u7-block"><i></i><b>亲子活动</b><em></em></span>
+                                    <span class="pc-u7-block"><i></i><b>今日场次</b><em></em></span>
+                                    <span class="pc-u7-block pc-u7-block-wide"><i></i><b>报名与路线</b><em></em></span>
+                                </div>
+                                <div class="pc-u7-scene pc-u7-scene-3">
+                                    <span class="pc-u7-block pc-u7-block-map"><i data-lucide="map-pin" aria-hidden="true"></i><b>休息区分布</b></span>
+                                    <span class="pc-u7-block"><i></i><b>环境安静</b><em></em></span>
+                                    <span class="pc-u7-block"><i></i><b>当前空闲</b><em></em></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 08 Navigation · col-4 -->
+                <article class="pc-card pc-c4" data-pc-card>
+                    <div class="pc-body">
+                        <div class="pc-chead"><span class="pc-num">08</span><span class="pc-en">Navigation</span></div>
+                        <h3 class="pc-ctitle">跨端接力的全域<br>动态导航</h3>
+                        <p class="pc-cdesc">一句话生成室内跨层路线，并将当前位置、关键节点和目的地同步展示；用户还可扫码把路线带到手机端，继续完成离屏导航。</p>
+                    </div>
+                    <div class="pc-visual">
+                        <div class="pc-u8">
+                            <div class="pc-u8-map">
+                                <span class="pc-u8-floor pc-u8-floor-3">L3</span><span class="pc-u8-floor pc-u8-floor-2">L2</span><span class="pc-u8-floor pc-u8-floor-1">L1</span>
+                                <svg class="pc-u8-route" viewBox="0 0 190 132" aria-hidden="true"><path d="M28 106 C52 106 58 84 76 84 L102 84 C116 84 116 61 116 52 C116 37 137 31 163 31"/></svg>
+                                <span class="pc-u8-point pc-u8-start"><i></i><b>起点</b></span>
+                                <span class="pc-u8-point pc-u8-lift"><i data-lucide="gallery-vertical-end" aria-hidden="true"></i><b>电梯 · 连接点</b></span>
+                                <span class="pc-u8-point pc-u8-target"><i></i><b>目的地</b></span>
+                                <div class="pc-u8-qr-bubble"><i class="pc-u8-qr"></i><b>扫码带走路线</b></div>
+                            </div>
+                            <i class="pc-u8-transfer" aria-hidden="true"><b></b></i>
+                            <div class="pc-u8-phone">
+                                <i class="pc-u8-speaker"></i>
+                                <div class="pc-u8-phone-map"><svg viewBox="0 0 58 94" aria-hidden="true"><path d="M12 75 C22 70 19 53 31 49 C43 45 38 25 48 18"/></svg><i class="pc-u8-blue-dot"></i></div>
+                                <span>实时定位中</span>
+                            </div>
+                            <div class="pc-u8-status"><span>跨楼层路线生成中</span><span>路线生成完成 · 等待扫码</span><span>手机端已接力导航</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 09 Open API · col-4 -->
+                <article class="pc-card pc-c4" data-pc-card>
+                    <div class="pc-body">
+                        <div class="pc-chead"><span class="pc-num">09</span><span class="pc-en">Open API</span></div>
+                        <h3 class="pc-ctitle">开放 API 与<br>深度指令控制</h3>
+                        <p class="pc-cdesc">标准接口允许企业系统实时调用虚拟人的播报、动作、表情和屏幕界面，将数字员工嵌入现有业务流程，而不是形成新的信息孤岛。</p>
+                    </div>
+                    <div class="pc-visual">
+                        <div class="pc-u9">
+                            <div class="pc-u9-source">
+                                <b>企业业务系统</b>
+                                <span><i data-lucide="users" aria-hidden="true"></i>会员系统</span>
+                                <span><i data-lucide="list-ordered" aria-hidden="true"></i>排队系统</span>
+                            </div>
+                            <div class="pc-u9-hub"><i data-lucide="workflow" aria-hidden="true"></i><b>统一能力接口</b><em>安全鉴权 · 指令编排</em></div>
+                            <div class="pc-u9-actions">
+                                <span><i data-lucide="volume-2" aria-hidden="true"></i><b>播报通知</b><em>“请 A3 号前往窗口”</em></span>
+                                <span><i data-lucide="move" aria-hidden="true"></i><b>动作指引</b><em>指向右侧通道</em></span>
+                                <span><i data-lucide="panel-top-open" aria-hidden="true"></i><b>调起界面</b><em>展示办理材料</em></span>
+                            </div>
+                            <i class="pc-u9-flow pc-u9-flow-a"><b></b></i><i class="pc-u9-flow pc-u9-flow-b"><b></b></i>
+                            <div class="pc-u9-result"><i></i><span>指令已执行</span><em>128 ms</em></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 10 Data Insights · col-4 -->
+                <article class="pc-card pc-c4" data-pc-card>
+                    <div class="pc-body">
+                        <div class="pc-chead"><span class="pc-num">10</span><span class="pc-en">Data Insights</span></div>
+                        <h3 class="pc-ctitle">交互数据沉淀与<br>AI 敏捷运营</h3>
+                        <p class="pc-cdesc">每次问询都会结构化进入运营后台，持续形成热点需求、内容缺口和服务表现，并由 AI 自动输出可执行的优化建议。</p>
+                    </div>
+                    <div class="pc-visual">
+                        <div class="pc-u10">
+                            <div class="pc-u10-metrics">
+                                <span><em>今日问询</em><b>1,286</b><i>+18.4%</i></span>
+                                <span><em>高频需求</em><b>24</b><i>实时聚类</i></span>
+                                <span><em>服务满意度</em><b>96.4%</b><i>持续提升</i></span>
+                            </div>
+                            <div class="pc-u10-dashboard">
+                                <div class="pc-u10-trend"><span>7 日交互趋势</span><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                                <div class="pc-u10-topics"><span>需求热点</span><div><b>停车服务</b><i style="--w:88%"></i></div><div><b>商铺问询</b><i style="--w:72%"></i></div><div><b>亲子设施</b><i style="--w:54%"></i></div></div>
+                            </div>
+                            <div class="pc-u10-insight"><i data-lucide="sparkles" aria-hidden="true"></i><b>AI 运营建议</b><span class="pc-u10-tip-1">午间停车问询上升，建议前置展示缴费入口</span><span class="pc-u10-tip-2">亲子设施需求增长，建议补充母婴室路线指引</span></div>
+                        </div>
+                    </div>
+                </article>
+
             </div>
         </div>
     </section>
@@ -3939,7 +4250,7 @@
                         <div class="pm-online-scene" aria-label="线上数字客服多端接入示意">
                             <div class="pm-online-glow" aria-hidden="true"></div>
                             <div class="pm-online-grid" aria-hidden="true"></div>
-                            <div class="pm-online-figure"><img src="assets/avatar-1_half-clean.png" alt="线上数字客服虚拟人形象"></div>
+                            <div class="pm-online-figure"><img src="assets/avatar-2_half-clean.png" alt="线上数字客服虚拟人形象"></div>
                             <div class="pm-channel-card pm-channel-web">
                                 <span class="pm-channel-ic"><i data-lucide="monitor" class="w-4 h-4"></i></span>
                                 <strong>Web</strong>
@@ -4223,66 +4534,6 @@
         </div>
     </section>
 
-    <!-- Industry and media recognition -->
-    <section id="recognition" class="has-grainient" data-clickspark-theme="dark">
-        <div class="grainient-bg" data-grainient="dark"></div>
-        <div class="rc-wrap">
-            <header class="rc-head">
-                <span class="rc-eyebrow">Industry Recognition</span>
-                <h2 class="rc-title">被行业与主流媒体共同认可</h2>
-                <p class="rc-intro">持续的技术研发与真实场景交付，沉淀为知识产权、资质荣誉与行业声誉。2077.AI 已获国家级高新技术企业、深圳市“专精特新”中小企业等官方认定，并获得多家主流媒体关注。</p>
-            </header>
-
-            <div class="rc-plaques" aria-label="官方资质认定">
-                <article class="rc-plaque">
-                    <div class="rc-plaque-copy">
-                        <span class="rc-plaque-label"><i data-lucide="shield-check" aria-hidden="true"></i>官方认定</span>
-                        <h3>国家级高新技术企业</h3>
-                        <p>通过国家高新技术企业认定，核心研发能力、持续创新能力与科技成果转化能力获得官方认可。</p>
-                    </div>
-                    <i class="rc-plaque-mark" data-lucide="shield-check" aria-hidden="true"></i>
-                </article>
-                <article class="rc-plaque">
-                    <div class="rc-plaque-copy">
-                        <span class="rc-plaque-label"><i data-lucide="badge-check" aria-hidden="true"></i>官方认定</span>
-                        <h3>深圳市“专精特新”中小企业</h3>
-                        <p>专业化、精细化、特色化与创新能力获得深圳市官方认可，持续深耕 AI 虚拟人服务场景。</p>
-                    </div>
-                    <i class="rc-plaque-mark" data-lucide="badge-check" aria-hidden="true"></i>
-                </article>
-            </div>
-
-            <div class="rc-metrics">
-                <article class="rc-metric">
-                    <span class="rc-metric-index">01</span>
-                    <strong class="rc-number">40<span>+</span></strong>
-                    <h3>软著与发明专利</h3>
-                    <p>覆盖指令拆解算法、智能问答知识库软件系统等核心技术，构筑持续自研的技术壁垒。</p>
-                </article>
-                <article class="rc-metric">
-                    <span class="rc-metric-index">02</span>
-                    <strong class="rc-number">40<span>+</span></strong>
-                    <h3>资质与荣誉奖项</h3>
-                    <p>包括国家级高新技术企业、深圳市“专精特新”中小企业及多项行业荣誉。</p>
-                </article>
-                <article class="rc-metric">
-                    <span class="rc-metric-index">03</span>
-                    <strong class="rc-number">50<span>+</span></strong>
-                    <h3>主流媒体报道</h3>
-                    <p>央视 CCTV、中国日报、深圳卫视、人民网、新华网、36氪等媒体持续关注。</p>
-                </article>
-            </div>
-
-            <div class="rc-media-head">
-                <h3><span aria-hidden="true"></span>新闻动态</h3>
-            </div>
-
-            <div class="rc-marquee" id="recognitionNews" aria-label="媒体报道来源">
-                <!-- recognition-news.js renders cover, source, date, title and article URL. -->
-            </div>
-        </div>
-    </section>
-
     <!-- MOAT (dark, 全自研) -->
     <section id="moat-legacy" hidden aria-hidden="true" class="py-32 px-10 bg-black text-white relative overflow-hidden has-grainient">
         <div class="grainient-bg" data-grainient="dark"></div>
@@ -4443,7 +4694,11 @@
                 <div class="space-y-8">
                     <div class="flex items-center gap-6">
                         <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-purple-600"><i data-lucide="phone" class="w-5 h-5"></i></div>
-                        <div><p class="text-xs text-gray-400 font-bold uppercase">商务直线（Molly）</p><p class="font-bold font-sora">186 7638 7250</p></div>
+                        <div><p class="text-xs text-gray-400 font-bold uppercase">商务直线（Molly）</p><p class="font-bold font-sora">(+86) 186 7638 7250</p></div>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-purple-600"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></div>
+                        <div><p class="text-xs text-gray-400 font-bold uppercase">WhatsApp</p><p class="font-bold font-sora">(+853) 6861 8415</p></div>
                     </div>
                     <div class="flex items-center gap-6">
                         <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-purple-600"><i data-lucide="mail" class="w-5 h-5"></i></div>
@@ -4518,9 +4773,8 @@
     </section>
     <div id="site-footer"></div>
     <div id="site-fab"></div>
-    <script src="recognition-news.js?v=20260715-2"></script>
-    <script src="site.js?v=20260623-navfix1"></script>
-    <script src="capabilities.js?v=20260625-3"></script>
+    <script src="site.js?v=20260716-i18nskip1"></script>
+    <script src="capabilities.js?v=20260716-2"></script>
 
     <script>
         // ===== Hero chat overlay: rotate 3 scenes (10s each); reveal bubbles one-by-one =====

@@ -1,46 +1,34 @@
 # 2077.AI 官网项目交接文档
 
-更新时间：2026-06-18  
-当前本地预览：`http://localhost:4178/`（Codex 的 Python 服务）/ `http://localhost:4181/`（Claude 的 `npx serve`）
+更新时间：2026-08-27
+当前本地预览：`http://localhost:4181/`（`.claude/launch.json` 里的 `static` 配置，`npx serve -l 4181 .`）
 
 > ⚠️ **本文档为交接日志，谁动了项目谁就在「## 交接记录」最上方补一条**，写清：本次改了什么、为什么、还有什么没做、有什么坑。这样下一个接手的人（Claude 或 Codex）能无缝继续。
 
-## 🎯 当前两个待办（状态见下方 2026-06-19 交接记录）
+> 📖 项目结构、技术栈、i18n 机制和改动约定见 **`README.md`**；设计语言与禁止事项见 **`DESIGN_GUIDELINES.md`**。本文件只记「这一轮做了什么、为什么、有什么坑」，不重复那两份。
 
-> 📌 **2026-06-19 进度速览**：任务 B（产品矩阵拆独立子页）已由 Codex 静态验收并提交；任务 A（Lenis 平滑滚动 + 全站景深视差）已由 Codex 接入首页+全部子页。**2026-06-19 Claude 已用浏览器做真实滚动验收：首页 #products pin 段在 Lenis 下不抖动、景深层随滚动正常位移、文字未被光晕遮挡、卡片入场正常、无 console 报错 —— 视差实现可用且手感克制。** 详见最下方「Claude：浏览器验收视差」一条。
+## 🎯 当前待办
 
-### 任务 A：给网页加滚动视差（parallax），效果要对齐这两个参考站
+### 未提交的改动（等用户真机确认视觉）
 
-- 参考站 1：`https://custo.io/`
-- 参考站 2：`https://cayenneblackedition.com/porsche-co/?ref=onepagelove`
-- 用户原话强调：「请你多确认几遍，确保实现出来的效果是和这两个网站一致的。」→ 必须先**真实观察**这两个站的滚动行为，再实现，别凭空猜。
+页脚改版、导航预览图、Logo Cloud 抽搐修复、7 月 16 日 capabilities Bento 改版，以及本轮卡片 02、05-10 能力动画重做均在当前工作区，**尚未 commit**。不要整库盲目 stage，提交前按路径核对 `git diff`。
 
-**⚠️ 当前最大障碍（务必先解决）**：
-- Claude 的内置浏览器（Claude-in-Chrome 扩展）虽然能连上，但 `navigate` 到这两个域名都被策略拦截：报 `Navigation to this domain is not allowed`（custo.io 和 cayenneblackedition.com 都被挡）。
-- WebFetch 拿不到 JS 驱动的滚动行为（它只转 markdown，给的结论是「没用 parallax 库」，不可信）。
-- **所以下一棒要先想办法看到参考站的真实效果**，可选：① 让用户手动滚动这两个站并截几张不同滚动位置的图发过来；② 用户录一段滚动的屏幕录像；③ 用户用文字描述具体效果（哪层动得慢、是否 pin、是否平滑滚动 Lenis 之类）；④ 换一个不被拦截的方式打开（比如用户自己 Chrome 打开后用扩展读取，或换 onepagelove 的介绍页）。
-- 这两个站大体都是「**滚动景深视差**」类：背景图/产品层比前景文字滚得慢，营造层次感，外加偏顺滑的滚动体感。但**具体节奏和是否 pin 必须实测确认**，不要直接拍脑袋实现。
+### 已知问题（按优先级）
 
-**实现建议（确认效果后再动手）**：项目已引入 GSAP + ScrollTrigger（首页 `index.html` 内联脚本里），优先用它做 `scrub` 视差（多层 `data-depth`/不同 `yPercent` 速度）；如需更顺滑可考虑 Lenis 平滑滚动；务必保留 `prefers-reduced-motion` 降级。
+1. **mega menu 预览图引用了被 gitignore 的文件（部署会 404）** —— `幻真`/`幻真CMS` 以及 解决方案/落地案例/关于 三个 mega menu 的预览图仍指向 `TakePhotos*.png`、`StartRoom_Post.*.png`、`20240923-181914.png`，这些都被 `.gitignore` 当「源渲染图」忽略了。本地有文件所以看不出问题，新克隆/部署后全部 404。修法：按 `space_photo`/`logo_cloud` 先例转 WebP 放 `assets/` 并提交。（产品矩阵的 Nano/Pro/Robo 三张已在 2026-07-15 换成 `assets/product-*.png`，顺带修好。）
+2. **两处 `backdrop-filter` 违反了「Grainient 上不用 backdrop-filter」的约定**（2026-07-15 补文档时发现，未修）：
+   - `recognition.css:364` 的 `.rc-media-source`（新闻卡左上角的媒体来源胶囊）—— **最可疑的一个**：`#recognition` 是 `has-grainient` 暗色段，而这些胶囊有 12 个（6 张卡 × 跑马灯复制），且**在横向跑马灯里持续移动**，等于每帧都要重采样背后的动态 canvas。
+   - `product-matrix.css:215-223` 的 `.pm-channel-card`（幻真Omni 周围 4 个渠道浮层）—— 包在 `@supports` 里。**注意该文件第 5 行的文件头注释仍写着「NO backdrop-filter」，已与代码不符**，属自相矛盾，修的时候一并处理。
+   - 两处都是后续轮次加进来的。按 `#pain`/`#backend`/`#spaces` 踩过的坑，这正是滚动卡顿的来源；但**本轮没有实测确认它们真的掉帧**（当前环境截不了图、量不了帧），所以先记录不动手。要修就照 backend/spaces 的做法换成纯半透明底色。
+3. **`recognition-news.js` 的新闻还是占位** —— 6 条新闻的日期/标题/链接均为「待补充」，等真实报道资料。改 `newsItems` 即可，无需动 HTML/CSS。
+4. **`news.html` 缺真实新闻内容。**
+5. **死 CSS 待清理** —— `index.html` / `page.css` 里旧的 `.navbar` / `.footer` / FAB 规则；`index.html` 里 `#products.scroll-story` / `.product-story-card` 等孤儿规则；`#moat-legacy` 整段（已 `hidden`）。
+6. **首屏 `StartRoom_Post.0180.png` 等待换成视频**（规格见文末）。
 
-### 任务 B：产品矩阵「每一项」拆成独立子页面（先搭框架）✅
+### 长期约定
 
-用户原话：「产品矩阵里的内容，我需要每一项都有一个单独的子页面，而不是所有的产品都在同一页里介绍。你先把框架弄好，如果内容不够，需要的素材我后面会给你。」
-
-- 现在 `products.html`（103 行）把**所有产品挤在一页**：软件段 `#huanzhen`（幻真）+ `#cms`（幻真CMS），硬件段 `#nano` / `#pro` / `#robo`。
-- 目标：**每个产品一个独立页面**，例如 `product-nano.html` / `product-pro.html` / `product-robo.html` / `product-huanzhen.html` / `product-cms.html`（命名随意但要统一）。`products.html` 改成「产品总览」，每张卡片点进去到对应子页。
-- 还要同步改 mega menu 和页脚里的产品链接（在 `site.js` 的注入模板里，把 `products.html#nano` 等锚点改成各自独立页 `product-nano.html`）。
-- **每个新产品子页都要复用统一框架**（见下方「## 子页面统一框架模板」），即 `#site-nav` / `#site-footer` / `#site-fab` 占位 + `<head>` 引 fonts/tailwind/lucide/i18n.js/page.css/site.css + body 末 `site.js`。
-- 新页文案 key 记得补进 `i18n.js`（中/繁/英），否则切语言残留简体。
-- 用户说素材不够会后补，所以**先搭好框架和信息架构**，图先用现有 `assets/avatar-*.png` 占位。
-
-### 其余较低优先（沿用之前）
-
-- 浏览器视觉验收 6 个页面；清理 `index.html`/`page.css` 里旧的 `.navbar`/`.footer`/FAB 死 CSS；`news.html` 补真实新闻；首屏 `StartRoom_Post.0180.png` 等用户给视频再换（规格见文末）。
-
-当前本地未提交项：`.claude/launch.json`（Claude 把 preview 端口改成 4181，因 4178 被 Codex 的 python 占着）、`.claude/settings.local.json`。这些是本地配置，按惯例不提交。
-
-交接规则不变：谁继续改项目，谁就在「## 交接记录」最上方补一条，并 commit & push。
+- `.claude/launch.json`、`.claude/settings.local.json`、`.agents/`、`.claude/skills/`、`skills-lock.json` 都是**本机工具配置，不跟随官网代码提交**。
+- 交接规则不变：谁继续改项目，谁就在「## 交接记录」最上方补一条，并 commit & push。
 
 ---
 
@@ -81,6 +69,193 @@
 - 产品 mega menu 当前锚点是 `products.html#nano` / `#pro` / `#robo` / `#huanzhen` / `#cms`（任务 B 拆页后要改成各自独立页）。
 
 ## 交接记录（倒序，最新在上）
+
+### 2026-07-16 · Codex：capabilities 卡片 05-10 业务动画重做 + 卡片 02 传感器定稿
+
+用户继续逐张重做「一台设备，就是一个超级服务中枢」的能力卡片。目标不是堆抽象科技特效，而是让普通用户能看懂产品在现场具体做了什么。本轮保留 Claude 建立的 12 栅格 Bento 和 `.is-live` 激活模型，重做 05-10 的视觉内容，并修正卡片 02 传感器。
+
+- **02 主动感知与精准拾音**（`index.html` + `capabilities.css`）：传感器改成纵向长条，中央是摄像头；摄像头上方、下方分别为一列纵向排列的 5 个麦克风孔，总计 10 孔。桌面和移动端各有独立尺寸，保持「上 5 / 摄像头 / 下 5」结构。
+- **05 品牌专属工作空间高度定制**：不再使用抽象方块模拟，改用 `assets/ue_workspace/` 的真实 9:16 界面。新增 `assets/ue_workspace_webp/`，将 8 张 1080×1920 PNG 转成 540×960 WebP，总体积约 153 KB。18 秒循环依次演示背景颜色（粉/绿/黑）、虚拟人居中、Logo 左/中/右位置；右侧配置面板对应高亮，最后保留静态「更多配置」。
+- **06 界面智能调度与协同呈现**：改成 12 秒、4 状态流转：待机服务入口 → 营销模式（PPT 立牌）→ 展示模式（黑色幕布播放视频/图片/PPT）→ 内容调用（WebView + 问答展示列表）。视觉中不放虚拟人图片，只用清晰标注的界面区块解释调度能力。
+- **07 场景化内容矩阵与千人千面推荐**：改成 12 秒、3 套问询循环（咖啡店 / 亲子活动 / 安静休息区）。每套先显示用户问题和「理解场景与偏好」，随后出现「推荐内容已生成」，右侧内容矩阵根据意图重新组合；已删除旧的 URL 参数和查询串表达。
+- **08 跨端接力的全域动态导航**：10.5 秒循环动态绘制 L1-L3 跨楼层路线，明确起点、电梯连接点、目的地；路线完成后二维码气泡出现，再通过数据传递线进入手机，手机端显示蓝色实时定位点和导航路线。
+- **09 开放 API 与深度指令控制**：删除普通用户难懂的终端/代码界面，改成「企业业务系统（会员/排队）→ 统一能力接口（安全鉴权与指令编排）→ 播报通知 / 动作指引 / 调起界面」的可视化链路。数据包依次流动、动作逐项高亮，最后显示指令执行完成与耗时。
+- **10 交互数据沉淀与 AI 敏捷运营**：补齐今日问询、高频需求、满意度三个指标，7 日互动柱状趋势、高频主题条形图，以及两条轮换的 AI 运营建议。图表、主题进度和建议内容都有独立循环动画，不再是静态装饰面板。
+- **i18n**（`i18n.js`）：为 05-10 新增的模式、问题、路线节点、API 动作、数据指标和运营建议补齐繁中/英文。英文模式 DOM 检查仅卡片 03 的 `data-i18n-skip` 语言切换演示保留中/粤语样例，05-10 无残留中文。
+- **响应式**：05-10 在 ≤768 px 下统一为 300 px 宽的固定视觉舞台；实测各卡 `scrollWidth === clientWidth`。卡片 08 的路线、二维码和手机在窄屏内重新定位；05 的真实界面保持 9:16，不拉伸。
+- **资源版本**：`capabilities.css?v=20260716-9`、`i18n.js?v=20260716-2`。
+- **验证**：`node --check i18n.js`、`site.js`、`capabilities.js` 全部通过；1440×900 和 390×844 浏览器逐卡截图检查完成；桌面/移动端页面均无横向溢出，8 张 WebP 全部加载成功、无 broken image；控制台无运行错误，仅保留项目已有的 Tailwind CDN 生产提示。当前预览为 `http://localhost:4181/`。
+
+**维护注意**：05-10 的新样式位于 `capabilities.css` 中 `/* --- 05-10 capability visual systems (2026-07-16) --- */` 后方，文件前部仍保留一部分旧 05-10 规则，但新 DOM 已不再匹配或被后置规则覆盖。后续如做 CSS 瘦身，可在视觉回归后单独清理，不要在本轮未提交改动中盲删。
+
+**未提交。** 本轮直接修改 `index.html`、`capabilities.css`、`i18n.js`，并新增 `assets/ue_workspace_webp/*.webp`；工作区仍混有此前 Claude/Codex 与用户素材改动，提交时必须逐文件审查。
+
+### 2026-07-16 · Codex：capabilities 卡片 02「主动感知与精准拾音」重做为完整音频链路
+
+用户要求卡片 02 不再重复上方「为真实现场设计」的音浪动画，而是讲清一条完整业务链路：用户走近 → 摄像头判断潜在交互意向 → 虚拟人主动迎宾 → 复杂声场中定向拾音 → 麦克风阵列处理 → 音频前处理 → ASR 流式识别 → 输出干净文本。已在 Claude 当天重做的 12 栅格 Bento 结构内完成，未改其他卡片布局。
+
+- **现场画面**（`index.html` + `capabilities.css`）：14 秒循环分为 5 个阶段，使用正视场景而非旧的俯视声场。交互用户进场后，连续帧确认与迎宾闸门通过，幻真主动说「您好，请问有什么能够帮到您」；随后路人交谈、旁人说话与环境广播同时出现，紫色定向波束只锁定交互用户。
+- **用户原声与最终文本形成对照**：用户气泡跟随交互用户显示「嗯……请问，那个母婴室……在几楼？」，音量波形也放在该用户旁边；最终 ASR 输出仍为去掉语气词后的「请问母婴室在几楼？」。移动端单独向左避让，避免与右下角客服 FAB 重叠。
+- **传感器造型**：删掉像手机的屏幕结构，改成极简白色传感器，中央 1 个摄像头，上下各 5 个麦克风孔（DOM 实测共 10 个）。
+- **三段内部处理状态**：不再只让卡片外框轮流高亮。每个节点增加进度轨与 3 个逐步点亮状态：十麦阵列为 `DOA 锁定 32° / 波束形成 / 侧向抑制 -18 dB`；音频前处理为 `AEC 回声消除 / NS / AGC / VAD 切分 · 16 kHz`；ASR 为 `端云路由 / 流式解码 / 置信度 0.96`。节点间数据包沿连接线继续向后流动。
+- **事实依据**：处理名称来自 `knowledge_source/产品端到端链路.html`，包括 DOA、beamforming、AEC、NS、AGC、VAD、16 kHz 单声道、端云路由、streaming partial/final 与置信度，避免编造身份识别能力。
+- **i18n**（`i18n.js`）：新增口语原声和 9 个内部处理步骤的繁中、英文翻译；英文移动端实测无截断。`capabilities.css` 缓存版本更新为 `20260716-3`。
+- **验证**：`node --check i18n.js`、`node --check capabilities.js` 通过；CSS 花括号 `515/515`；1440 桌面逐秒采样确认顺序为迎宾 → 复杂声场 → mic → DSP → ASR → final；390 移动端 `pageOverflow=0`、9 个步骤无文字溢出；中英文均实测。当前本地预览仍为 `http://localhost:4181/`。
+- **维护注意**：处理步骤的内部动画延时（6.2s、8.65s、10.75s 等）与 `--pc-u2-cycle: 14s` 成套设计。以后若改总时长，必须同步按比例改这些秒数，否则节点外框与内部步骤会错拍。
+
+**未提交。** 本轮直接修改 `index.html`、`capabilities.css`、`i18n.js`、`HANDOFF.md`，工作区还混有此前未提交改动，提交时请按文件和 diff 范围审查。
+
+### 2026-07-16 · Claude：#capabilities 整段替换成 12 栅格 bento（用户原型 html-preview (6)）
+
+用户给了新原型 `D:/Downloads/html-preview (6).html`（「呼吸感 12 栅格高定版」），要求把「一台设备，就是一个超级服务中枢」**整段换成该样式**，内容可适当调整、样式动画可在其基础上优化。**⚠️ 这意味着 2026-07-15 下面两条「第 01 点 / 第 02 点右侧动画重做」的实现已整体退役**——但当时确认的产品事实（多意图一次处理一个、迎宾闸门、十麦阵列）保留进了新视觉。
+
+- **布局**：10 张卡按 12 栅格排 4 行——`8+4 / 4+4+4 / 5+7 / 4+4+4`（01 和 07 是横排卡：左字右图）。`capabilities.css` **整文件重写**（demo 裸类名 `.card/.eyebrow/.main-title/.visual-area` 全部换成 `pc-` 前缀 + scope 到 `#capabilities`，token 收进 `#capabilities{--pc-*}`，keyframes 前缀 `pc`）；`capabilities.js` 重写（旧的行级 GSAP 视差、pointer 跟随、`--pc-scroll-y` 全部退役）。`index.html` 用 node 脚本按 `<section id="capabilities"` → `<!-- BACKEND` 边界整段替换，两个资源版本 bump 到 `20260716-1`。
+- **激活模型（对 demo 最大的改动）**：demo 所有微交互都挂在 `:hover` 上——**触屏设备上完全死**，也违反本站「动画在进入视区时播放」的约定。改成每条状态规则用 `:is(:hover, .is-live)`：`.is-live` 由 `capabilities.js` 的 IntersectionObserver 按可见度 ≥35% 切换（离开视区移除 → 回来重播），hover 对指针用户等效触发。**reduced-motion 下阈值降到 5%** 且所有 transition/animation 关掉、终态直接落位（u7 打字宽度和 u2 波束是 keyframe 驱动，reduced-motion 块里补了显式终态）。
+- **修掉 demo 自带的 bug**：`.u3-item` / `.u7-item` 的高亮用了 `var(--brand-light)`，**但 demo 的 `:root` 里根本没定义这个变量**——原型里这两个高亮其实是失效的。已定义 `--pc-brand-light: rgba(189,0,255,.08)`，实测激活后 `u3_item2Bg = rgba(189,0,255,0.08)` 生效。
+- **其他优化**：② 02 的麦克风孔从 demo 的 5 个改成 **10 个**（十麦阵列）；③ 01 的 JSON 块初始 opacity .25（骨架可见，不是空洞）、03 下拉初始 .35；④ JSON 的引号和 `// ` 注释符**放进 CSS `::before/::after`**——否则文本节点变成 `"餐饮推荐"`/`// 现在处理`，与词典 key（trim 后原文）对不上，英文模式会残留中文（老坑）；⑤ 内层动效延迟错开（u1 json .25s、u3 勾选 .35s、u9 第二行 .55s、u10 报告 .55s），符合规范的错落节奏。
+- **文案与 i18n（收支：+2 / -31）**：10 张卡标题+描述**原样复用旧段落的 key（连 `<br>` 断点都保留——两半各是独立 key）**，i18n 零改动；新增仅 2 条：头部副文案（demo 的，「等人点击」那段）+ `AI 运营建议生成`。demo 里「100% 忠于企业规则」这类超额承诺没有采用（沿用原描述）。**死 key 清理用脚本做的**：从旧段落提取全部 CJK 文本节点（78 个候选）→ grep 全站 html/js（排除 i18n.js/备份/worktrees）→ 31 个不再出现的 key 从两语词典删除（含 07-15 两轮的三拍动画文案、旧 03-10 视觉文案），47 个仍在使用的自动保留。脚本在 scratchpad/sweep-keys.js，思路可复用。
+- **断点**：≤1200 → `c8/c7` 占满 12、`c4/c5` 占 6（横排卡保持左右结构，宽度够）；≤768 → 单列、横排卡转纵向堆叠（字上图下 + 分隔线）、visual 固定 250px、u7 第三张推荐卡隐藏。**注意 `.pc-u1-scan` 在激活终态 `translateX(100%)` 时几何盒越出卡片**——被父级 `.pc-u1-input` 的 `overflow:hidden` 裁掉，视觉无问题；用 getBoundingClientRect 做溢出检测时这是**误报**，别当真去修。
+
+**验证（浏览器实测）**：1440 栅格 `8/4 · 4/4/4 · 5/7 · 4/4/4`（每行合 12）；**强制 `.is-live` 后 10 张卡的激活态全部落位**（u1 json opacity 1、u2 波束 `pcBeamSweep` + 10 孔全紫、u3 下拉展开 + 第 2 项高亮、u4 进度 160px 满、u5 栅格 morph 到 144/72、u6 子窗上位、u7 参数打字到 108px + 第 2 项放大、u8 手机浮现、u9 两行打完 + 光标闪、u10 第 4 根柱满高 + 报告浮现）；真实滚动中 observer 自动切换（视口内 5 张 live）、GSAP 进场后无卡片滞留隐形（13 个 ScrollTrigger）；1100 跨列 `12/6/6/6/6/6/12/6/6/6`、768 单列堆叠、390 无溢出且 u7 第三卡隐藏——**各档 `pageOverflowPx=0`**；zh-HK/en 切换正确、**en 下整段残留 CJK=0**；section 顺序 `hero→pain→moat→capabilities→backend` 不变；旧类名（pc-row/pc-stage/pc-intent/pc-perceive/is-running 等）全站残留 **0**；`node --check` 三文件通过；无 console error。
+
+**未提交（等用户真机确认视觉后再 commit）。**
+
+### 2026-07-15 · Claude：#capabilities 第 02 点「主动感知与精准拾音」右侧动画重做
+
+接着 01 往下做第 02 点。
+
+- **旧版为什么要换**：右侧是「噪声波形 → 圆形传感器(Acoustic Shield) → 干净波形」。① **它是 10 格里最空的一个**（面积仅 **18%**，605×109 塞在 797×458 的舞台里）；② 左侧文案承诺了 5 件事（视觉传感器主动发现服务对象 / 十麦阵列 / 降噪 / 声源定位 / 热词识别），**右侧只演了「噪声进、干净出」**——摄像头没有、人没有、声源定位没有、热词没有，「十麦」还画成了 5 根条；③ `Acoustic Shield` 是个纯装饰的英文标签。
+- **新版：设备前方的俯视场**（8.4s，与 01 同一套 `.pc-steps` 三态状态条与节拍）。素材来自 `knowledge_source/产品端到端链路.html` 的 S1/S2：
+  1. **人脸存在检测**（0–2.8s）：波束宽扫；两个路人**横向漂移**且始终不亮（标 `路过 · 不触发` —— 即**迎宾闸门**用冷却时间过滤路人，这是链路文档里明确写的行为）；中间那位 `停留 1.2 秒` → 圆点亮紫、标签转紫 = 确认。
+  2. **声源定位 · 波束形成**（2.8–5.6s）：波束**转向并收窄**对准停留者（`scaleX(.34)`）；两侧 `背景音乐` / `人群嘈杂` 压到 .2 = 侧向噪声被抑制；十麦圆点按 `--i` 错开 40ms 依次点亮成紫色（涟漪指向说话人）。
+  3. **降噪后提取人声**（5.6–8.4s）：底部 `现场声场`（噪声条持续抖动，**不静音——我们是从噪声里提取，不是让现场安静**）→ `提取出的人声` 干净波形升起 → `热词命中 · 店名`。
+  - 设备底座写着 **`十麦克风阵列 · 只检测人脸存在，不做身份识别`** —— 后半句是链路文档 S1 的原话，属隐私正面事实，值得写在脸上。
+- **⚠️ 波束角度是几何，不是手感（最大的坑）**：波束锁定角 = `atan(dx/dy)`（阵列中心 → 停留者）。
+  - 一开始把停留者放在 `left: 37%`，**dx 随场地宽度变、dy 是固定 px → 角度在同一个断点内部都会漂**。实测 1440 需要 -29.8°、768 只需要 -14.2°，写死必然指偏。
+  - 改法：① 停留者改成**距中心固定像素**（`left:50%; margin-left:-84px`），dx 恒定 → **实测卡片宽从 300 到 540，required 恒为 -27.7°（`stable: true`）**；② 锁定角提成变量 `--pc-lock`，**每个断点单独实测**：桌面 `-30deg`、≤1100 `-28deg`、≤665 `-23.5deg`（三档实测误差均 <1°）。**改 `.pc-person-c` 的偏移或 `.pc-field`/`.pc-beam` 的尺寸，就必须重新量这三个角。**
+- **另一个坑**：`.pc-perception` 的旧移动端规则在 **≤665** 块里，但 768 走的是 **≤1100** 块 —— 第一版把新规则写进 ≤665，导致 768 完全没生效（卡片 422 > 舞台 410、角度用的还是桌面值）。**这两档都要写。**
+- 英文 `路过 · 不触发` 初版译成 `Walking past · no trigger`，标签居中在圆点下方、**窄屏时溢出场地框**，已缩短为 `Passing · ignored` 并把左右路人从 17%/82% 收进到 20%/80%（≤665 为 24%/76%）。
+- 旧的 `.pc-perception` / `.pc-sensor*` / `@keyframes pcSensorLock` / `Acoustic Shield` **已连根删除**（css/html 引用均为 0）。`.pc-wave` / `pcNoise` / `pcCleanVoice` 保留复用，但 `pcCleanVoice` 时长 6.2s→8.4s、起点挪到 60% 之后（干净人声只在第三拍出现）。
+- **i18n**：新增 11 个 key（zh-HK + en）。
+
+**验证（浏览器实测）**：**填充率 18% → 79%**（卡片 683×422 / 舞台 797×458，余 36）；三档均装得下 —— 768 `366×345`(余 65)、390 `312×316`(余 15)；**三档波束实测指向误差 <1°**（1440 需 -29.6/配 -30、768 需 -27.7/配 -28、390 需 -23.5/配 -23.5）；逐帧采样时间轴：1.3s 波束扫到 +22° → 2.5s 停留者锁定(`personLocked: true`) → 3.6s 波束转到 -30° 且噪声降到 .25 → 6.3s 干净波形升起 → 7.3s 热词出现，**`loopCloses: true`**；十麦圆点数 = 10；三语标签无一溢出场地框；en 下本卡残留 CJK = 0；**其余 9 格零溢出**；各档 `pageOverflowPx=0`；无 console error。
+
+**未提交。** 剩下 8 点等用户逐个来。
+
+### 2026-07-15 · Claude：#capabilities 第 01 点「专家级意图解析」右侧动画重做
+
+用户要逐点重做 `#capabilities`（一台设备，就是一个超级服务中枢）的右侧动画，先做第 01 点。
+
+- **旧版为什么要换**：右侧是「问句 + 一道扫光 + 两行结果（`餐饮推荐 98%` / `泊车查询 96%`）」。三个问题：① **98%/96% 是编出来的装饰性数字**，违反 DESIGN_GUIDELINES「数据视觉需要体现业务价值，不能只展示少量装饰性数字」；② 扫光是「AI 正在思考」的通用套路，属于被禁的「没有业务意义的抽象动画」；③ **只演到「贴标签」就停了**——左侧文案承诺的「严格依据企业知识和业务规则组织专业答案」全程没出现，既没有答案也没有企业知识，而这才是护城河。
+- **新版三拍（8.4s 一循环）**，用户确认了真实产品行为是**「多意图时处理第一个并提示逐个进行」**（见 `knowledge_source/产品端到端链路.html` 导航意图那节的规则），所以不是并行解析两个意图：
+  1. **拆解诉求**（0–2.8s）：问句前半句亮起 → `餐饮推荐` 出现并标 `现在处理`；后半句亮起 → `泊车查询` 出现但压到 .5 并标 `排队中`。
+  2. **匹配企业知识**（2.8–5.6s）：`「带小朋友」「比较好」` 原地换成 `亲子场景 · 需儿童餐椅`（模糊 → 精确）；同时**右侧「企业知识库」整片扫过 → 只留 `美食` `设施` 两条亮着**。后半句转灰 = 已挂起。
+  3. **组织答案**（5.6–8.4s）：答案浮现 + **`依据：美食 · 设施`**（把旧版 98% 占的槽位换成「依据」，含义从「我很自信」变成「我有据可查」）→ 「我们一个一个来，停车接着为您查」，同时后半句**重新变紫**、`泊车查询` 升到 .95、**知识库里的 `泊车资讯` 也跟着亮起**，表示排队那件事被接回来、且下一条依据已就位。
+
+**第二轮（用户反馈「还是有点抽象、不明显，右侧显得空空的」）——加「企业知识库」证据板**：
+
+- **先量再改**：用脚本比了 10 格的填充率，**第 01 格其实是最满的一个**（面积 54%，其余 18–41%）。所以「空」不是卡片比别人小，而是舞台 797×458 太大、卡片只有 556 宽、且内容全是文字行没有视觉实体。「抽象」和「空」是同一个病。
+- **改法**：卡片加宽到 `min(94%, 700px)`，内部拆成 `顾客说`（左）+ `企业知识库`（右）两个面板 + 底部答案条。知识库是 8 个 chip 的网格，用的是**中港城实际部署的内容分类**（美食/商铺/设施/泊车资讯/活动资讯/周边交通/平面图/商场服务，见公司介绍 PPT 第 27 页），不是编的。检索时整片扫过（`--i` 错开 45ms 的涟漪）→ 证据判断后只留命中的两条 → 答案的「依据」直接指向它们。**这既是产品真在做的事（向量检索 → 证据判断 → 生成），也终于给这一格补上了视觉重量**。填充率 54% → **80%**。
+- **`animation-name` 用长写不用简写**：`.pc-kb-chip` 用长写设了 `animation-delay: calc(var(--i) * .045s)` 做涟漪，命中的三个 chip 只覆盖 `animation-name`。**若用 `animation` 简写覆盖，会把 delay 重置为 0，涟漪塌成所有 chip 同时闪**。
+- **实现要点**：
+  - **纯 CSS，没加 JS**。沿用既有的 `.pc-row.is-running` 开关（`capabilities.js:116` 的 IntersectionObserver，可见度 ≥28% 才跑，离开即停）。
+  - **三个状态标签共用一个 grid 单元**（`.pc-steps{display:grid}` + `.pc-step{grid-area:1/1}`）：盒子自动取最宽的那个标签，中英文都不裁切、也不用写死宽度（实测中文 59px → 英文 151px 自适应）。
+  - **所有区块常驻、只动 opacity/transform**，卡片高度全程不变 —— `.pc-stage` 是固定高 + `overflow:hidden`，卡片一旦变高就会被裁。
+  - **每条 keyframe 的 100% 都回到 0% 的状态**，否则 8.4s 循环接缝会跳。已实测 `loopDrift: none`。
+  - 旧的 `pcQueryScan` / `pcResultIn` / `.pc-query-scan` 已**连根删除**（css/html 引用数均为 0，不留孤儿）。
+- **i18n**：新增 13 个 key（zh-HK + en）；旧的 `正在解析复合诉求` / `儿童友好 · 亲子餐椅` / `调取实时车位与优惠` 三条已成死 key，**按惯例一并删除**。
+- **⚠️ 断点坑（下次改这卡务必记得）**：
+  - `.pc-stage` 高度随断点变（桌面 470 / ≤1100 420 / ≤665 340），但 `.pc-tool` 同时也变窄 → **文案换行更多、卡片反而更高**。只缩舞台不缩卡片内部，768 档英文实测卡片 449 > 舞台 410，被裁 40px。故两档都补了整套字号/内距收紧规则。
+  - **≤1100 的舞台只有约 391px 宽**（不是桌面的 797，因为 `.pc-row` 在该档变成 `.75fr / 1.25fr`）。两个面板并排会把知识库挤到约 120px，**中文 4 个 chip、英文全部 8 个都被 ellipsis 截断**。故 **≤1100 就要把 `.pc-intent-main` 堆叠**、知识库改 4 列横条（不是等到 ≤665）。
+  - 堆叠后卡片变高（英文 530），**420px 的舞台根本装不下，硬砍要砍掉 150px = 等于把设计削回文字排排坐**。故给这一行**单独加高舞台**：`.pc-row:has(.pc-intent) .pc-stage`，≤1100 用 **580px**、≤665 用 **500px**（其余 9 行仍是 420/340）。各行相隔 94px，没有横向比较问题。`:has()` 站内已在用（site.css 的 mega menu）。
+  - ≤1100 起隐藏 `.pc-kb-note`（「命中 2 条证据」）——亮起的 chip 本身已说明，窄屏下属冗余。
+  - ≤665 原有一条 `.pc-intent-line em { display:none }` —— `em` 现在是 `现在处理/排队中` 标记，是本设计的核心，**已改成保留并缩小**，别再隐藏。
+
+**验证（浏览器实测，三档 × 三语）**：卡片均装得下舞台 —— 1440 `683×429/797×458`（余 29，**填充 80%**）、768 `366×490` 中文·`366×507` 英文 / 舞台 566（余 75/58）、390 `312×426` 中文·`312×441` 英文 / 舞台 488（余 61/46）；**chip 截断数 = 0**（三语）；用 `getAnimations()` 逐帧采样时间轴，三拍全部命中：3.1s 知识库整片扫过（平均透明度 .86）→ 4.2s 只剩 `美食`/`设施` 亮着（降到 .39）+ note 出现 → 6.2s 答案出现 → 7.2s `泊车资讯` 跟着亮（3 条），**`loopCloses: true` 首尾闭合**；`is-running` 滚入自动置位；**其余 9 格舞台仍为 420/340、内容零溢出**（改了 `.pc-intent-line`、`.pc-stage` 等共享规则，已回归验证）；en 下本卡残留 CJK = 0；各档 `pageOverflowPx=0`；无 console error。
+
+**未提交（等用户真机确认视觉后再 commit）。** 剩下 9 点的动画等用户逐个来。
+
+### 2026-07-15 · Claude：导航 mega menu 的 Nano/Pro/Robo 预览图换成产品图
+
+用户要求：产品矩阵 mega menu 里，悬停 `幻真 Nano / Pro / Robo` 时右侧预览图从虚拟人照片换成对应产品图。
+
+- **`site.js`**：三张卡的 `background-image` 改为 `assets/product-nano/pro/robo.png`，并给 `.mega-preview-visual` 加 `is-product` 类。`幻真`/`幻真CMS` 两张未动（用户只点名了三款硬件）。
+- **不能直接换图，必须配套改 CSS**：`.mega-preview-visual` 原本是 `background-size:cover` + `opacity:.54`（为压暗照片、衬托文字）。而产品图是**透明底的极高竖图**（470×1800 / 1009×1800 / 843×1800，colorType 6 带 alpha）。套 `cover` 塞进 **280×460** 的卡片会按宽度放大 → 只露出机器中间一小条；`.54` 又会让产品发灰。
+- **新增 `.mega-preview-visual.is-product`**：`opacity:1` + `background-size:auto 72%` + `background-repeat:no-repeat` + `background-position:center 18px` + `drop-shadow`。透明区域正好露出卡片自带的紫色径向光晕，观感统一。
+  - **72% 是算出来的，不是拍脑袋**：卡片高度随语言变（中文 **460**、英文 **511**，因为它跟着左侧菜单列高度拉伸，`min-height:236` 只是下限），文案 `.mega-preview-copy` 靠 `margin-top:auto` 贴底，顶边在中文 **373** / 英文 **406**。72% 时产品底边 = 18 + 331/368 = 349/386，**留出 24px(中) / 20px(英) 余量不压文字**。**若日后改文案长度或卡片尺寸，这个比例要重算**。
+  - 注意卡片的压暗渐变画在 `.mega-preview-card` 上、在 visual **下面**，产品不透明后会盖住它 —— 所以产品绝不能压到文案区，否则白字直接贴在机器上读不了（这正是限高的原因，不是纯审美）。
+  - 三张统一按高度缩放 → 中文 331 / 英文 368 等高，三款终端在菜单里对齐成一条线；宽度 86/185/155（中文）均在 280-36 内。
+
+**验证（浏览器实测）**：三张图 `loads:true`、`bgSize:auto 72%`、`bgPos:50% 18px`、`opacity:1`；zh/en 两语下三卡 `clearanceToCopy` 分别为 24/20（>0 即不压文字）、`fitsWidth` 全 true；`幻真`/`幻真CMS` 两卡仍为 `cover`/`.54`/`is-product:false`（未受影响）；hover 规则 `[data-preview="nano"]` 仍在（未动 `:has()` 显隐逻辑）；无 console error。
+
+**⚠️ 顺带发现的既有部署 bug（未修，需用户决定）**：mega menu 原先引用的 5 张预览图 —— `StartRoom_Post.0180.png` / `TakePhotos.0772.png` / `TakePhotos_panda.0080.png` / `TakePhotos_Boy.0770.png` / `20240923-181914.png` —— **全部在 `.gitignore` 里**（被 `StartRoom_Post.*.png`、`TakePhotos*.png`、`20240923-181914.png` 三条规则当作「源渲染图」忽略）。本地有文件所以看不出问题，但**新克隆 / 部署到服务器后这些预览图全部 404**。本轮换掉的 3 张已指向已提交的 `assets/product-*.png`（顺带修好）；**剩下的 `幻真`/`幻真CMS` 以及 解决方案/落地案例/关于 三个 mega menu 的预览图仍然指向被忽略的文件**。修法：按 `space_photo`/`logo_cloud` 先例转成 WebP 放 `assets/` 并提交。
+
+### 2026-07-15 · Claude：页脚改版（logo + 四列导航对应 + 底部联系信息条 + 删条款链接）
+
+分两轮。第一轮用户三点要求：① 左侧 `2077.AI` 文字换成 logo；② 右侧改成 **产品矩阵 / 解决方案 / 落地案例 / 关于** 四列、内容与导航栏对应，并把「关于」里的联系我们单独拆成一列；③ 删掉底部 **隐私政策 / 服务协议**。
+
+**第二轮（用户给了参考图）**：把联系我们那一列的内容**下沉成底部整宽的「图标 + 标签 + 值」联系信息条**，并新增 **WhatsApp `(+853) 6861 8415`**。所以最终形态 = 顶部(brand + 四列) + **中部联系条(地址/电话/邮箱/WhatsApp)** + 底部版权条。参考图里 Company 列本身含 Contact、底部另有 Address/Phone/Email 条，故**「联系我们」放回了「关于」列**（也正好与 nav 的 关于 mega menu 完全一致）。页脚模板只存在于 `site.js`（`FOOTER` 注入字符串）+ `site.css`，改这两处即可全站生效。
+
+- **联系条**：`.site-footer-contact`（4 列 grid，顶部 `border-top` 分隔）+ `.sf-contact`（icon 盒 40×40、radius 12、`rgba(255,255,255,.04)` 底 + `.08` 边，按 DESIGN_GUIDELINES 的玻璃规范；icon 色 `#c084fc`）。地址项是 `<div>` 不是 `<a>`（原来是 `href="#"` 的死链，点了会跳顶部）；其余三项是真链接：`tel:` / `mailto:` / `https://wa.me/85368618415`（`target="_blank" rel="noopener"`）。
+- **i18n**：新增 `地址/电话/邮箱` 三个 key（文件末尾追加两个 `Object.assign`，zh-HK `地址/電話/郵箱`、en `Address/Phone/Email`）。`WhatsApp`、号码、邮箱无 CJK 不被 walk。
+
+**第三轮（同日，用户三点）**：① WhatsApp 换成真品牌标志；② 电话号码前加 `(+86)`；③ CTA 也加 WhatsApp + `(+86)`。
+
+- **WhatsApp 标志**：**lucide 不含任何品牌图标**（原先只能用 `message-circle` 顶替），故内联 simple-icons 的 WhatsApp path。`site.js` 里抽成常量 `WHATSAPP_SVG`（页脚用），`index.html` / `contact.html` 的 CTA 各内联一份。**注意它是 `fill="currentColor"` 的填充路径**，与周围 lucide 的描边图标不同；`fill` 会继承 `.sf-contact-icon` 的 `#c084fc`（CTA 里继承 `text-purple-600`）。实测 **lucide `createIcons()` 只处理 `[data-lucide]`，不会吃掉内联 SVG**（跑完后 brand path 仍在）。
+- **`(+86)` 全站统一**：号码在 **5 处**展示，全部加前缀 → 页脚联系条、FAB（`site.js`）、`index.html` #contact CTA、`contact.html` CTA、`about-background.html` 的 `.contact-row`。两个 `tel:` 链接也同步改成 **`tel:+8618676387250`**（国际格式，海外拨号才通）。用户只点名了页脚和 CTA，另两处是**为一致性一并改的**（同一个号码不该有两种写法）。
+- **CTA 新增 WhatsApp 行**：插在「商务直线」之后，label `WhatsApp`（无 CJK，不需要翻译）、值 `(+853) 6861 8415`。**沿用该块的既有形态是纯文本、不是链接**（块内 4 行原本都不可点），只有页脚那个 WhatsApp 可点击。若要 CTA 里也可点，改成 `<a href="https://wa.me/85368618415">` 即可。
+- 号码展示格式 `(+853) 6861 8415` / `(+86) 186 7638 7250` 用半角括号（对齐英文界面与现有 `186 7638 7250` 的 4-4 分组写法），用户原话是全角「（+853）68618415」。
+
+- **logo**：用 `assets/logo.svg`（`.cls-2{fill:#fff}` **白色版**，正好用于深色页脚 `#0b1220`；`logo-dark.svg` 是 `#0f172a` 给亮底的，别拿错）。viewBox `225.52×32.07`，比例 7.03。新增 `.site-footer-logo`（桌面 168px / ≤640 148px，`img` 用 `width:100%;height:auto` 保比例），外面包 `<a href="index.html">`。原 `.font-sora ... 2077<span>.</span><span class="gradient-text">AI</span>` 整块删除。
+- **四列**：逐条对应 nav mega menu——产品矩阵(幻真/幻真CMS/Nano/Pro/Robo，**平铺不分组**) / 解决方案(商综·政务·文旅·展厅·酒店机场·银行金融 6 项) / 落地案例(信和·中港城、文旅与公共服务) / 关于(团队、新闻动态、联系我们)。**四个 h6 表头也做成链接**指向各自总览页，补 `.site-footer h6 a{color:inherit}` + hover `#c084fc`（表头本就是 `#fff`，原 `a:hover{color:#fff}` 等于没有 hover 反馈）。
+  - 曾按 nav mega menu 的样子给产品矩阵列加过「软件 / 硬件」小标题（`.sf-sublabel`），**用户看过后决定不要，已回退**。下次别再自作主张加回来。
+- **链接列 i18n 零改动**：四列文案全部来自导航栏，`zh-HK`/`en` 词典**本来就有**（脚本逐条核对 22 个 key，无 MISSING）。反过来，删掉的隐私政策/服务协议对应的 i18n key（`i18n.js` 224/450 行两语各一条）**按项目惯例一并删除**。`粤ICP备20065272号-1` 保留（en 映射为自身，是法定编号，故 **en 下残留 CJK=1 属预期**）。
+- **断点（坑之一）**：原来是 `md:flex-row`（768）+ 3 列 gap 64。**旧布局在 768–1023 其实早就被挤爆了**——grid 只分到约 320px，3 列每列仅约 64px，只是没人注意。改法：
+  - `md:flex-row` → **`xl:flex-row`（1280）**：≥1280 才是「brand 左 + 四列右」，1024–1279 改为 brand 堆叠、四列吃满整宽。
+  - `.site-footer-grid` = `repeat(4, minmax(0,1fr))` gap 32；brand `max-width` 320→**280**。
+  - ≤1023 → **2 列**（2×2，避免 3 列时第 4 列孤零零换行）；≤640 → 2 列窄 gap，联系条转单列。
+- **`flex:1; align-self:stretch`（坑之二，务必别删）**：`.site-footer-grid` 是 flex item，默认 `flex:0 1 auto` → **按 max-content 收缩、不伸展**。四列的 max-content 只有 569px，而可用 952px → 列全挤在右侧、brand 与列之间空出 **431px 大洞**（违反 DESIGN_GUIDELINES「右侧不能出现明显大片空白」），且与下方整宽联系条右边缘对不齐。**五列版恰好因为 max-content > 可用宽被压缩填满，掩盖了这个问题**。加 `flex:1` 让它铺满；`align-self:stretch` 用来盖掉容器的 `items-start`——否则堆叠(flex-col)时 cross 轴是水平方向，grid 会缩成 569px 而非满宽（1024 档正是此情形）。
+
+**验证（浏览器实测，每档 resize 后重新 navigate 复位）**：桌面 1440 四列 `214×4`、grid 铺满 952、**右边缘 1353 与联系条完全对齐**、brand↔grid 间距正好 48（=gap-12）；1280 `190×4`；1024 `208×4` 且**上下两块列宽一致对齐**（brand 已堆叠、grid 满宽 929）；768 `321×2`；390 顶部 `161×2` + 联系条单列 346。**各档 `pageOverflowPx=0`、`li`/`.sf-contact` 级溢出=0、中英文零换行**。三语：标签 `地址/电话/邮箱` → `地址/電話/郵箱` → `Address/Phone/Email`、表头与地址值均正确切换，**en 下残留 CJK=1（仅 ICP 备案号，预期）**；4 个联系项 icon 均渲染成 svg、href 正确（`tel:` / `mailto:` / `wa.me/85368618415`）；28 个页脚链接目标全部存在（脚本核对，无 404）；logo 加载成功 `168×23.9`；子页 `contact.html` 页脚同样正确；旧文字 logo 与隐私政策/服务协议节点均为 0；`node --check site.js / i18n.js` 通过；无 console error。
+
+**⚠️ 环境坑（记一笔，避免下一棒误判）**：本环境 Browser pane 标签页恒为 `visibilityState=hidden`，且**连续 resize 后模拟视口会错位**——曾出现 `innerWidth=485` 但 `clientWidth=390`，`position:fixed` 的 `.site-nav-shell` 贴着真实窗口 485 → 报出 95px **假**溢出；也出现过 resize 后布局仍按旧宽度计算、量出不自洽的列宽。**每次 resize 后重新 navigate 即可复位**。另注意 `innerWidth - clientWidth = 15px` 是滚动条，属正常，别误判为错位（媒体查询按含滚动条的宽度匹配，故 window 1280 时 `xl:` 会命中而 `clientWidth` 只有 1265）。
+
+**未提交（等用户真机确认视觉后再 commit）。** 待确认几处我拍板的值：① logo 尺寸 168px（原文字 logo 约 97px、nav logo 190px）→ 改 `.site-footer-logo` 的 `width`；② 号码展示用半角括号 + 4-4 分组；③ WhatsApp 品牌标志与周围 lucide 描边图标同为 18px（填充 vs 描边观感可能略重，需真机看；要调就给 `.sf-icon-brand` 单独设尺寸）；④ CTA 里的 WhatsApp 是纯文本不可点。
+
+### 2026-07-15 · Claude：Logo Cloud 图片瘦身（43 张 PNG → WebP，3.88MB → 0.53MB）
+
+按 `space_photo/` → `assets/*.webp` 先例（见 2026-07-14 条）处理 logo：**原 PNG 留作源资产、另出 web 优化副本、站点指向副本**。
+
+- **目录布局**：源图 **`logo_cloud/*.png` 原地不动**（对应 `space_photo/`，仍是 43 张中文名 PNG）；web 副本 **`assets/logos/*.webp`（ASCII 名）**（对应 `assets/space-*.webp`）。**两个集合必须分开放**——`logo-cloud.js` 是读目录列表的，PNG 和 WebP 同处一目录会被列出 86 项、每个 logo 重复一次。
+- **与 space_photo 的唯一偏差**：`space_photo/` 被 `.gitignore` 了，**`logo_cloud/` 不 ignore、继续跟踪**。理由：空间照 12.3MB 且从未入库；logo 只有 4MB **且 34 张早已在 git 里**，ignore 就得 `git rm --cached` 把既有资产从库里删掉，不值当。
+- **⚠️ 有两个消费者，改路径必须两处一起改**：① `logo-cloud.js`（首页 #logoCloud 跑马灯）；② **`about-background.html` 里的内联脚本（合作伙伴墙 #partnerWall）**——同样是「目录列表 → manifest 兜底」的写法，很容易漏。两处的 3 个路径（img src / 目录 / manifest）均已改到 `assets/logos/`。
+- **转换参数**：PIL，**先按 3× DPR 降采样**（`height:42px`/`max-width:180px` → 上限 **540×126**，LANCZOS，只缩不放；移动端 34px×3=102 也覆盖），再 **q82**（同空间照）。**逐张同时编码 lossy q82 与 lossless、取较小者**（logo 是平涂色块，7 张 lossless 反而更小且无损）。体积主要是降采样省下来的：清华大学 3092×1076→362×126（510K→24K）、颐和园 821K→22K。
+- **达成 86.4%（3.88MB→0.53MB），未及 90%**：90% 是**照片**的数（空间照 12.3MB→1.1MB）。logo 是已优化过的平涂图、其中 4 张还是调色板 PNG，本就压不动；剩余体积集中在一堆 10–25K 的小图上。`信和集团`（调色板 PNG 11K）转出来反而 12.1K——试过 q75/alpha_quality 也只省 5–10%，不值得为 3.6pp 牺牲 42px 下的字形清晰度，故维持 q82。
+- **透明度**：43 张源图**全部**是真 alpha（`min=0`），无不透明白底图 → HANDOFF 记过的「白底被 filter 压成实心块」那类 bug 不适用。转换脚本对每张**写盘后回读断言** `mode==RGBA` 且 alpha 仍能取到 0。
+- **`manifest.json` 34→43 的根因不是手抖**：**仓库里本来就有 `gen-logos.mjs`**（一跑就从目录重生成 manifest），只是加完最近 9 张 logo（nreal/rokid/声网/奥比中光/来画/标贝科技/云天畅享/光大宏远/htcvive）后**没人跑**。已把它的 `DIR` 指到 `assets/logos`，跑出 43 条。**以后加 logo：放源图 → 转 webp → `node gen-logos.mjs`**。旧的 `logo_cloud/manifest.json` 已删。
+- **`index.html` 的 `logo-cloud.js?v=` 提到 `20260715-2`**（老缓存的 JS 仍指向 `logo_cloud/`，静态托管下会 manifest 404 → 整段隐藏）。CSS 未动，i18n 未动。
+- **alt 文案变化**：alt 取自文件名，故由中文变为 ASCII slug（`华为Logo`→`huawei`、`颐和园`→`summer-palace`）。slug 规则：**能确认的用真品牌名，拿不准的用文件名拼音**（`biaobei`/`zhouming`/`hangtian-xinxi`…）。**顺带发现**：不少 logo 图上印的英文名与拼音对不上（洲明=Unilumin、航天信息=Aisino、标贝=DataBaker、柯丽尔=CLEAR、衛寶科技=Kelpro、云天畅享=Cloudsky、玛丽医院=Queen Mary Hospital、陕文投=SCG）；但也有一批拼音正好撞对（orbbec/sino-group/nanshan-museum）。**没改**——纯属 identifier，且 `郑州红十字` 文件名与图上「河南省红十字会」互相矛盾，改名等于替用户认定品牌。若要 SEO/无障碍更准，照上面对照表重命名 + 重跑 `gen-logos.mjs` 即可。
+
+**验证（真机 Chrome + Browser pane，1440/390）**：`node --check logo-cloud.js`、`gen-logos.mjs` 均通过；manifest 43 条。**首页**：43 张唯一 src、全部 `assets/logos/*.webp` 且 200、`broken=0`、三轨 `is-ready`、logo 高 40（=42×`scale(.96)`）/ 移动端 33（=34×.96）、1440 与 390 均 `scrollWidth<=innerWidth` 无横向溢出、无 console error。**`about-background.html` 合作伙伴墙**：43 格全部加载（`naturalWidth>0`）。
+
+**顺带把上一条的「未能实测」补上了**：上一条留的 ⚠️ 是「本环境 Browser pane 恒为 `visibilityState=hidden`，IO 回调不触发、截图超时，故 build 之后的链路没验到，请真机确认再 commit」。本次**已在真机 Chrome 实测**：截图确认三轨 logo 正常淡入、深色底 `invert` 后为干净字形（非实心块）；`about-background` 浅色底 `grayscale` 下同样正常。**那条 ⚠️ 可以视为已消除。**（Browser pane 依旧 hidden：`rAF` 实测 0 帧、IO 不触发、截图 30s 超时。**在 pane 里验 #logoCloud 的办法**：`fetch` 到 `logo-cloud.js` 源码，把 `window.IntersectionObserver` 临时置 `undefined` 再 `eval`——脚本会走自己的 else 分支直接 `build()`，跑的仍是真代码，只绕开可见性闸门；布局/`scrollWidth` 在隐藏页里是准的，只有 rAF/IO/绘制不跑。)
+
+**未做 / 坑**：① 本次改动**全在主检出 `E:\Claude_Projects\2077landingpage_demo` 的工作区（`main` 分支）且未 commit**，不在 worktree——因为**最近 9 张源 PNG 是 untracked、只存在于主检出**，worktree 里只有 34 张，根本转不出 43 张。② 主检出工作区**混有用户自己的在途改动**（`index.html`、`HANDOFF.md`、`.claude/launch.json`、被换掉的 `柯丽尔.png`），**commit 前请按路径挑拣**：本次只碰了 `logo-cloud.js`、`about-background.html`、`gen-logos.mjs`、`index.html`(仅 `?v=`)、`assets/logos/`(新增)、`logo_cloud/manifest.json`(删除)。③ 那 9 张源 PNG 仍是 untracked，要不要入库请自行决定。
+
+### 2026-07-15 · Claude：修复 Logo Cloud（#logoCloud）跑马灯「抽搐」
+
+用户反馈三轨 Logo Cloud 会突然抽搐一下，**刚刷新完页面、滚到这一段时最明显**。
+
+- **根因**：`.lc-logo` 是 `height:42px; width:auto` 且 `<img>` 没有 width/height 属性 → **图片解码前 `rectW=0`，格子塌成 `.lc-item` 的 `min-width:116px`；解码后撑到真实宽度（最宽 180px）**。而 `@keyframes lc-cloud-left` 的位移是 `translate3d(-50%)`——**百分比按轨道自身宽度实时解析**。于是每解码一张图，轨道总宽就变一次，`-50%` 的目标值被重算，正在跑的 transform 当场跳一下。实测轨道宽从占位的 `5476.4` → 真实 `6231.9`（1280 视口，row1），这 755px 过去是在动画运行中一点点跳出来的。
+- **为什么「刷新后滚到这里」最明显**：`loading="lazy"` 决定了图片正好在此刻批量进场。更糟的是跑马灯横向移动，**克隆组的图片会被动画推进视口时才触发懒加载**，所以之后每隔一阵还会再抽——不只首次。
+- **同源隐患（一并修掉）**：① `group.cloneNode(true)` **不复制 `error` 监听器**——某张图 404 时原组格子被 `item.remove()` 删掉、克隆组的还在 → 两组宽度不等 → `-50%` 不再等于一组宽 → **每循环一次都错位跳一下**（manifest 需手工同步，静态托管下真会发生）；② `is-ready` 原本靠 `requestAnimationFrame` 添加，**后台标签页不跑 rAF → opacity 永远停在 0**，整段不可见。
+- **改法（`logo-cloud.js`）**：把「宽度还会变」和「已经可见」两个阶段彻底分开——先只渲染**一组**、`await` 全部图片落定（load 或 error，失败的此时已被移除）、**再克隆 + 加 `is-ready`**。克隆因此必然与原组等宽，且 reveal 之后宽度不再变化。`is-ready` 改为 promise 驱动，不再依赖 rAF。
+- **关于 `loading="lazy"`**：**必须去掉**——懒加载与「await 全部落定」死锁：克隆组的图片停在 `overflow:hidden` 裁切区外，永远不满足懒加载的视口条件 → await 不兑现 → 永不 reveal。但直接改 eager 会让 **43 个 logo / 4MB 在每次打开首页时就下载**，而这段在页面 86% 处、多数访客滚不到。故改用 **IntersectionObserver 把整段 build 推迟到接近视口（`rootMargin: '600px 0px'`）**，届时所有图无条件加载 → await 必然兑现。延迟下载的收益保留，不依赖逐图视口判定。
+- `index.html` 的 `logo-cloud.js?v=` 提到 `20260715-1`。CSS 未动，i18n 未动（无新增中文文案）。
+
+**验证（浏览器实测，1280/1440/390）**：`node --check logo-cloud.js` 通过；43 个 logo 全部 200、无 404；三行 **`groupDelta = 0`、`halfTrackVsGroup = 0`**（`-50%` 精确落在一组宽度上，接缝无误差）；`pending=0 / broken=0`；轨道宽 5.7s 内恒定 `6231.9` 不再漂移；`is-ready` 在后台标签页也能添加（旧版此处恒为 false）；首屏静止时 `imgs=0`（确认延迟下载生效）；1440 与 390 `pageOverflowPx=0`；无 console error。
+
+**⚠️ 未能实测的一步**：本环境的 Browser pane 始终 `visibilityState=hidden`，**IO 回调在隐藏标签页不触发**（渲染生命周期被节流），截图工具也超时。因此「滚到附近 → 触发 build → 淡入」这条链路**只验到 build 之前**（IO 之后的 render/settle/clone/reveal 几何已在无 IO 版本下完整实测通过）。**请在真机确认视觉后再 commit。**
 
 ### 2026-07-14 · Claude：产品矩阵（#products）整段换成深色 Z-Pattern 交错版（4 终端）
 

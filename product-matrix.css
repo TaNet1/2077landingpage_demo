@@ -4,8 +4,7 @@
    Every class prefixed `pm-` and scoped under #products (demo used bare .eyebrow /
    .main-title / .hw-row / .c-name ...). Tokens scoped locally. NO backdrop-filter
    (cards sit over the animated light Grainient canvas — per-frame blur would jank
-   the scroll; cards are kept fairly opaque instead). Only the small online-channel
-   chips use light glass blur. The pure-CSS hardware mockups were replaced by real
+   the scroll; cards are kept fairly opaque instead). All cards and chips use crisp translucent fills (no backdrop-filter). The pure-CSS hardware mockups were replaced by real
    product renders, so their CSS/keyframes are gone. */
 
 #products {
@@ -22,7 +21,7 @@
     --pm-gradient: linear-gradient(135deg, #bd00ff 0%, #7000ff 100%);
     --pm-ease: cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
-    background: #f6f5fb;
+    background: transparent;
     color: var(--pm-text-main);
     padding: 120px 40px;
     overflow: hidden;
@@ -30,13 +29,22 @@
 #products .pm-wrap { width: 100%; max-width: 1760px; margin: 0 auto; position: relative; z-index: 1; }
 
 /* ---- header ---- */
-#products .pm-head { margin-bottom: 80px; max-width: 900px; position: relative; z-index: 10; }
+#products .pm-head { margin-bottom: 72px; max-width: 1180px; position: relative; z-index: 10; }
 #products .pm-eyebrow {
     display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 2px;
-    color: var(--pm-brand-ink); text-transform: uppercase; margin-bottom: 20px;
+    color: var(--pm-brand-ink); text-transform: uppercase; margin-bottom: 18px;
 }
-#products .pm-title { font-size: clamp(32px, 4vw, 48px); font-weight: 700; letter-spacing: -1px; margin-bottom: 24px; line-height: 1.2; color: var(--pm-text-main); }
-#products .pm-sub { font-size: 18px; color: var(--pm-text-body); line-height: 1.8; }
+#products .pm-title {
+    max-width: 1180px; font-size: clamp(30px, 3.2vw, 50px); font-weight: 720;
+    letter-spacing: 0; margin-bottom: 20px; line-height: 1.18;
+    text-wrap: balance; overflow-wrap: break-word; word-break: auto-phrase; color: var(--pm-text-main);
+}
+#products .pm-sub {
+    max-width: 980px; word-break: auto-phrase; font-size: clamp(15.5px, 1.15vw, 18px);
+    color: var(--pm-text-body); line-height: 1.78; text-wrap: pretty;
+}
+html[data-lang="en"] #products .pm-title { max-width: 1180px; word-break: normal; font-size: clamp(28px, 2.8vw, 44px); line-height: 1.14; }
+html[data-lang="en"] #products .pm-sub { max-width: 880px; word-break: normal; line-height: 1.68; }
 
 /* ---- Z-Pattern list ---- */
 #products .pm-list { display: flex; flex-direction: column; gap: 40px; margin-bottom: 40px; }
@@ -65,7 +73,7 @@
 /* ---- text content ---- */
 #products .pm-content { padding: 80px 64px; flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 10; }
 #products .pm-c-type { font-size: 13px; font-weight: 700; color: var(--pm-text-muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px; }
-#products .pm-c-name { font-size: 40px; font-weight: 600; color: var(--pm-text-main); letter-spacing: -1px; margin-bottom: 24px; }
+#products .pm-c-name { font-size: 40px; font-weight: 600; color: var(--pm-text-main); letter-spacing: 0; margin-bottom: 24px; }
 #products .pm-c-desc { font-size: 16px; color: var(--pm-text-body); line-height: 1.8; margin-bottom: 32px; max-width: 92%; }
 
 #products .pm-values { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
@@ -212,14 +220,11 @@
     position: relative;
     z-index: 1;
 }
-@supports ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
-    #products .pm-channel-card {
-        background:
-            linear-gradient(135deg, rgba(255,255,255,.58), rgba(255,255,255,.28)),
-            radial-gradient(circle at 0 0, rgba(189,0,255,.18), transparent 58%);
-        backdrop-filter: blur(14px) saturate(1.25);
-        -webkit-backdrop-filter: blur(14px) saturate(1.25);
-    }
+/* Solidified translucent glass fill without backdrop-filter to keep Grainient scrolling at 60fps */
+#products .pm-channel-card {
+    background:
+        linear-gradient(135deg, rgba(255,255,255,.9), rgba(248,245,255,.78)),
+        radial-gradient(circle at 0 0, rgba(189,0,255,.14), transparent 58%);
 }
 #products .pm-channel-ic {
     grid-area: icon;
@@ -430,15 +435,7 @@
     #products .pm-phone-pill { width: 74px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    #products .pm-channel-card,
-    #products .pm-channel-card::before,
-    #products .pm-channel-line::before,
-    #products .pm-channel-line::after,
-    #products .pm-channel-dots i,
-    #products .pm-phone-pill::before,
-    #products .pm-phone-pill::after,
-    #products .pm-sync-ring::after,
-    #products .pm-channel-cms .pm-channel-ic svg {
-        animation: none;
-    }
+    /* Keep product Omni-channel visual motion gentle instead of fully frozen */
+    #products .pm-sync-ring::after { animation-duration: 9s; }
+    #products .pm-channel-cms .pm-channel-ic svg { animation-duration: 9s; }
 }

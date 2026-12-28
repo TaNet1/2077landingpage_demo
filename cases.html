@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="查看 2077.AI 幻影未来的公开落地项目与可复用场景实践。">
+    <meta property="og:title" content="落地案例 - 2077.AI">
+    <meta property="og:description" content="用公开证据、交付范围与场景方法呈现 AI 虚拟员工如何进入真实空间。">
+    <meta property="og:image" content="assets/space-retail.webp">
+    <meta property="og:type" content="website">
     <title>落地案例 - 2077.AI</title>
+    <link rel="preload" as="image" href="assets/space-retail.webp" type="image/webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -16,56 +22,325 @@
     <script src="i18n.js"></script>
     <link rel="stylesheet" href="page.css">
     <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="catalog.css?v=20260827-2">
+    <script defer src="catalog.js?v=20260827-1"></script>
 </head>
-<body>
+<body class="theme-dark catalog-page catalog-cases">
+    <a class="catalog-skip-link" href="#main-content">跳至主要内容</a>
     <div id="site-nav"></div>
 
-    <header class="page-hero">
-        <div class="container">
-            <div class="eyebrow">Cases</div>
-            <h1 class="font-sora">已在真实场景中，<br><span class="gradient-text">承接高频服务触点</span></h1>
-            <p class="lead">从商业综合体到文旅、展厅、公共服务，幻真以标准化产品能力支撑不同场景快速复制。</p>
-        </div>
-    </header>
+    <main id="main-content" class="catalog-main">
+        <header id="hero" class="catalog-hero" data-nav-theme="dark">
+            <div class="catalog-shell catalog-hero-grid">
+                <div class="catalog-hero-copy" data-catalog-reveal>
+                    <p class="catalog-kicker">Cases and field notes</p>
+                    <h1>在真实服务空间，把交付跑通</h1>
+                    <p class="catalog-hero-lead">这里集中呈现合作机构公开报道的商业物业项目、垂直行业实践与可复制场景蓝图，清晰说明迎宾、导览与讲解如何落地成可持续运营的服务。</p>
+                    <div class="catalog-actions">
+                        <a class="catalog-button catalog-button-primary" href="#verified-case">查看旗舰案例</a>
+                        <a class="catalog-button" href="contact.html?topic=pilot">沟通相似场景</a>
+                    </div>
+                </div>
 
-    <section class="section" id="sino">
-        <div class="container grid-2">
-            <div>
-                <div class="eyebrow">Flagship</div>
-                <h2 class="section-title">信和集团 · 中港城</h2>
-                <p class="section-copy">以服务空间数字内容统一入口为目标，承接顾客咨询、商户信息、活动推荐与空间导览，让 AI 虚拟员工成为商场前台与运营触点。</p>
-                <div class="tag-list"><span class="tag">商业综合体</span><span class="tag">主动接待</span><span class="tag">空间导览</span><span class="tag">内容统一入口</span></div>
+                <figure class="catalog-hero-panel" data-catalog-reveal>
+                    <img src="assets/space-culture.webp" alt="AI 虚拟员工服务的展馆空间示意" fetchpriority="high" decoding="async">
+                    <figcaption class="catalog-hero-panel-copy">
+                        <span class="catalog-panel-label">Delivery over display</span>
+                        <h2>从一段演示，走到一套可运营的现场服务</h2>
+                        <ul class="catalog-flow" aria-label="案例评估维度">
+                            <li><span>真实任务</span></li><li><span>明确边界</span></li><li><span>稳定终端</span></li><li><span>持续运营</span></li>
+                        </ul>
+                    </figcaption>
+                </figure>
             </div>
-            <div class="info-card"><h3>适合复制的点位</h3><p>一楼主入口、会员中心、服务台、核心中庭、热门活动展区、停车场连接口。</p></div>
-        </div>
-    </section>
+        </header>
 
-    <section class="section soft" id="tourism">
-        <div class="container">
-            <h2 class="section-title">文旅、教育基地与公共展厅</h2>
-            <p class="section-copy">通过主题形象、知识库问答、多媒体讲解与移动导览，把重复咨询和标准讲解交给数字员工完成。</p>
-            <div class="grid-3">
-                <div class="info-card"><h3>天津 · 消防教育基地</h3><p>移动 AI 讲解员承接科普问答、路线引导和展项讲解。</p></div>
-                <div class="info-card"><h3>博物馆 / 展馆</h3><p>用主题 IP 形象串联展品知识、参观路线和游客追问。</p></div>
-                <div class="info-card"><h3>景区游客中心</h3><p>提供票务、路线、演出、餐饮和周边推荐的统一咨询入口。</p></div>
-            </div>
-        </div>
-    </section>
+        <section id="verified-case" class="catalog-section catalog-section-soft" aria-labelledby="verified-title">
+            <div class="catalog-shell">
+                <header class="catalog-section-head" data-catalog-reveal>
+                    <p class="catalog-kicker">Flagship public project</p>
+                    <h2 id="verified-title" class="catalog-title">旗舰公开项目 · 香港信和集团</h2>
+                    <p class="catalog-section-copy">以下点位与服务范围均摘自前海梦工场公开报道，聚焦商业物业高频访客迎宾、空间导览与咨询场景。</p>
+                </header>
 
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">客户与生态合作</h2>
-            <p class="section-copy">当前首页的 logo cloud 已收录多家客户与合作方。后续如果你提供授权素材，我们可以把这一页升级为带实拍图、数据指标和项目复盘的案例库。</p>
-            <div class="metric-row">
-                <div class="metric"><strong class="gradient-text">10万+</strong><span>日均精准服务触达</span></div>
-                <div class="metric"><strong class="gradient-text">多行业</strong><span>文旅、商业、政企、展厅</span></div>
-                <div class="metric"><strong class="gradient-text">可复制</strong><span>标准化产品 + 场景配置</span></div>
-                <div class="metric"><strong class="gradient-text">可运营</strong><span>数据沉淀反哺策略优化</span></div>
+                <article id="sino" class="catalog-case-feature catalog-case-feature-expanded" data-catalog-reveal>
+                    <figure class="catalog-case-feature-media">
+                        <img src="assets/space-retail.webp" alt="商业物业访客服务场景示意，非客户现场照片" loading="lazy" decoding="async">
+                        <figcaption>商业综合体服务触点示意（配图非客户现场实拍）</figcaption>
+                    </figure>
+                    <div class="catalog-case-feature-copy">
+                        <div class="catalog-case-feature-intro">
+                            <span class="catalog-panel-label">Verified public project · Hong Kong</span>
+                            <h2>信和集团商业物业 AI 数字人服务</h2>
+                            <p>前海梦工场公开报道显示，幻真数身智能体已在中港城与朗壹中心上线，承接访客迎宾、导览与咨询等服务；尖沙咀中心及帝国中心列入后续规划点位。</p>
+                            <div class="catalog-tags"><span>商业物业</span><span>访客接待</span><span>空间导览</span><span>公开来源</span></div>
+                        </div>
+
+                        <section class="catalog-public-facts" aria-labelledby="sino-facts-title">
+                            <div class="catalog-public-facts-head">
+                                <h3 id="sino-facts-title">公开事实记录</h3>
+                                <span>公开报道摘录</span>
+                            </div>
+                            <dl>
+                                <div><dt>已公开上线点位</dt><dd>中港城、朗壹中心</dd></div>
+                                <div><dt>已公开服务任务</dt><dd>访客迎宾、空间导览与咨询</dd></div>
+                                <div><dt>报道时规划点位</dt><dd>尖沙咀中心、帝国中心</dd></div>
+                                <div><dt>事实来源</dt><dd>前海梦工场网站公开报道</dd></div>
+                            </dl>
+                        </section>
+
+                        <div class="catalog-evidence-boundary">
+                            <h3>交付亮点与披露说明</h3>
+                            <p>项目把商场分散的商户、设施与活动信息收敛到一个自然语言入口。本页严守公开报道范围，如需深入了解同类商业体部署方案与运营报告样例，可联系商务顾问预约交流。</p>
+                        </div>
+
+                        <div class="catalog-case-links">
+                            <a class="catalog-link" href="case-sino.html">查看项目详情 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                            <a class="catalog-source-link" href="https://ehub.hk.cn/zh/information_and_activities/infoDetail/297?titleKey=infoDetail" target="_blank" rel="noopener noreferrer">查看前海梦工场公开报道 <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <section id="tourism" class="catalog-section" aria-labelledby="practice-title">
+            <div class="catalog-shell">
+                <header class="catalog-section-head" data-catalog-reveal>
+                    <p class="catalog-kicker">Field practice and patterns</p>
+                    <h2 id="practice-title" class="catalog-title">项目实践与场景方法</h2>
+                    <p class="catalog-section-copy">以下内容展开“为什么做、服务什么、怎样组织、上线后看什么”。每一项都保留证据边界，不用场景示意图暗示客户现场，也不把建议方法写成既有成效。</p>
+                </header>
+
+                <div class="catalog-practice-list">
+                    <article id="fire-practice" class="catalog-practice-dossier" data-catalog-reveal>
+                        <figure class="catalog-practice-media">
+                            <img src="assets/space-public.webp" alt="消防科普讲解场景示意，非项目现场照片" loading="lazy" decoding="async">
+                            <figcaption>项目实践 · 场景示意</figcaption>
+                        </figure>
+                        <div class="catalog-practice-body">
+                            <header>
+                                <span class="catalog-panel-label">Project practice</span>
+                                <h3>天津消防教育基地</h3>
+                                <p class="catalog-practice-summary">消防科普既需要统一口径，也需要回应参观者临场追问。这个项目实践关注的不是代替讲解员，而是让标准知识、参观路线与人工讲解形成连续服务。</p>
+                            </header>
+                            <div class="catalog-project-record">
+                                <div class="catalog-project-brief">
+                                    <div><span>场景背景</span><p>专业内容容错空间小，参观者年龄与知识基础不同，同一问题往往需要不同深度的解释。</p></div>
+                                    <div><span>项目任务</span><p>围绕消防常识、重点展项与参观路径组织问答，让访客在标准讲解之外获得可追问的入口。</p></div>
+                                </div>
+                                <ol class="catalog-project-steps" aria-label="消防教育项目实践工作步骤">
+                                    <li><span>01</span><div><h4>确认可信资料</h4><p>由项目方确认可用于公众讲解的科普资料、术语和内容版本，先建立可回答范围。</p></div></li>
+                                    <li><span>02</span><div><h4>关联展项与路线</h4><p>把常见问题与展项、参观顺序和标准讲解内容对应起来，避免答案脱离观众所在位置。</p></div></li>
+                                    <li><span>03</span><div><h4>设计追问与退出</h4><p>同一知识准备简短说明与深入解释；超出资料范围或涉及现场处置时，清楚提示人工介入。</p></div></li>
+                                    <li><span>04</span><div><h4>留下运营接口</h4><p>为内容审校、未覆盖问题回收、终端状态检查和人工讲解衔接保留明确责任。</p></div></li>
+                                </ol>
+                            </div>
+                            <div class="catalog-practice-boundary"><strong>证据边界</strong><span>现有公开资料不足以确认部署数量、正式上线时间、服务人次与项目结果，本页不作推断。</span></div>
+                            <a class="catalog-link" href="case-fire-education.html">查看项目记录 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+
+                    <article id="museum-pattern" class="catalog-practice-dossier catalog-practice-dossier-reverse" data-catalog-reveal>
+                        <figure class="catalog-practice-media">
+                            <img src="assets/space-culture.webp" alt="博物馆与展馆导览方法场景示意，非客户现场照片" loading="lazy" decoding="async">
+                            <figcaption>场景方法 · 非具名案例</figcaption>
+                        </figure>
+                        <div class="catalog-practice-body">
+                            <header>
+                                <span class="catalog-panel-label">Practice pattern</span>
+                                <h3>博物馆与展馆</h3>
+                                <p class="catalog-practice-summary">展陈知识密度高，观众停留节奏却高度个体化。适合把固定讲解、自由问答、路线建议与多媒体入口组织成一条可选择的参观路径。</p>
+                            </header>
+                            <section class="catalog-visitor-journey" aria-labelledby="museum-journey-title">
+                                <h4 id="museum-journey-title">按观众旅程组织服务，而不是复制一份讲稿</h4>
+                                <ol>
+                                    <li><span>进入展览</span><div><h5>先建立方向感</h5><p>用简短主题介绍、展区关系与建议路线回答“这里讲什么、从哪里开始”。</p></div></li>
+                                    <li><span>停在展品前</span><div><h5>围绕当前位置解释</h5><p>回答展品背景、人物、年代与关键词，并提示与当前问题相关的邻近展项。</p></div></li>
+                                    <li><span>继续追问</span><div><h5>让内容深浅可选</h5><p>同一主题准备摘要、深入解读与更易理解的表达，不强迫每位观众听完同样长度。</p></div></li>
+                                    <li><span>准备离开展区</span><div><h5>给出下一步</h5><p>提供后续路线、公共设施或延伸多媒体入口，让问答回到完整参观体验。</p></div></li>
+                                </ol>
+                            </section>
+                            <dl class="catalog-content-operations">
+                                <div><dt>知识组织</dt><dd>按展览、单元、展品、人物与概念建立关系，而不是把整份展陈文案直接交给模型。</dd></div>
+                                <div><dt>运营关注</dt><dd>临展更换、展品轮换、术语审校、无障碍表达、现场音量与高峰期分流都需要负责人。</dd></div>
+                            </dl>
+                            <div class="catalog-practice-boundary"><strong>证据边界</strong><span>这是面向同类文化空间的实践方法，不对应某个具名客户，也不代表已有项目取得特定参观或传播结果。</span></div>
+                            <a class="catalog-link" href="case-museum-exhibit.html">查看场景方法 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+
+                    <article id="scenic-pattern" class="catalog-practice-dossier" data-catalog-reveal>
+                        <figure class="catalog-practice-media">
+                            <img src="assets/space-transport.webp" alt="景区游客中心服务方法场景示意，非客户现场照片" loading="lazy" decoding="async">
+                            <figcaption>场景方法 · 非具名案例</figcaption>
+                        </figure>
+                        <div class="catalog-practice-body">
+                            <header>
+                                <span class="catalog-panel-label">Practice pattern</span>
+                                <h3>景区游客中心</h3>
+                                <p class="catalog-practice-summary">游客问题常常与时间、位置和当日安排有关。方案重点是区分稳定知识与动态信息，避免用过期内容回答票务、演出、交通或临时闭园问题。</p>
+                            </header>
+                            <section class="catalog-information-model" aria-labelledby="scenic-model-title">
+                                <div class="catalog-information-model-head">
+                                    <h4 id="scenic-model-title">先按时效给信息分层</h4>
+                                    <p>景区问答的难点不是内容多，而是不同信息的有效期不同。每一层都需要不同的来源与发布规则。</p>
+                                </div>
+                                <dl class="catalog-information-layers">
+                                    <div><dt><span>稳定知识</span>可由内容团队维护</dt><dd>景点背景、固定设施、常规路线与服务规则。重点是来源明确、版本可追溯。</dd></div>
+                                    <div><dt><span>排期信息</span>需要定期校准</dt><dd>开放时间、演出安排、季节活动与交通班次。回答时应说明适用日期或查询入口。</dd></div>
+                                    <div><dt><span>即时状态</span>依赖权威接口</dt><dd>余票、排队、临时闭园、突发交通与天气风险。没有可靠数据源时不生成实时结论。</dd></div>
+                                </dl>
+                            </section>
+                            <div class="catalog-scenic-branches">
+                                <div><h4>服务任务</h4><p>先澄清游客所在位置、可用时间与同行需求，再提供路线、设施或权威查询入口。</p></div>
+                                <div><h4>人工接管</h4><p>涉及投诉、紧急事件、特殊票务、无障碍协助或数据源不可用时，给出清晰的人工服务方式。</p></div>
+                                <div><h4>运营关注</h4><p>同步维护排期、临时通知、推荐规则、人工服务时间和异常升级路径，避免线上线下口径分离。</p></div>
+                            </div>
+                            <div class="catalog-practice-boundary"><strong>证据边界</strong><span>这是游客中心的交付参考，不是具名景区成效案例；动态信息能力取决于项目可提供的权威接口与运营流程。</span></div>
+                            <a class="catalog-link" href="case-scenic-center.html">查看场景方法 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="delivery-review" class="catalog-section" aria-labelledby="review-title">
+            <div class="catalog-shell">
+                <header class="catalog-section-head" data-catalog-reveal>
+                    <p class="catalog-kicker">Delivery review</p>
+                    <h2 id="review-title" class="catalog-title">交付复盘，不只看终端有没有亮起来</h2>
+                    <p class="catalog-section-copy">一次完整复盘应回到服务任务、知识证据、现场体验与运营责任。互动次数可以作为观察信号，但不能单独证明问题被解决。</p>
+                </header>
+
+                <div class="catalog-review-framework" data-catalog-reveal>
+                    <article class="catalog-review-item">
+                        <span>01 / Service</span>
+                        <h3>任务与入口</h3>
+                        <p>复核谁会在什么位置发起什么问题，哪些任务适合由虚拟员工承接，哪些应直接交给现场人员。</p>
+                        <dl><div><dt>复盘问题</dt><dd>高频问题是否稳定，入口是否容易被发现，答案之后是否有明确下一步。</dd></div><div><dt>保留材料</dt><dd>任务清单、触点地图、用户问题样本与转人工规则。</dd></div></dl>
+                    </article>
+                    <article class="catalog-review-item">
+                        <span>02 / Knowledge</span>
+                        <h3>知识与边界</h3>
+                        <p>检查每类答案是否有可信来源、更新责任和有效期，对未覆盖或存在风险的问题是否给出稳妥回应。</p>
+                        <dl><div><dt>复盘问题</dt><dd>错误来自资料、理解还是表达，临时信息是否被误写为长期知识。</dd></div><div><dt>保留材料</dt><dd>来源表、版本记录、禁答清单、待确认问题与审校责任人。</dd></div></dl>
+                    </article>
+                    <article class="catalog-review-item">
+                        <span>03 / Experience</span>
+                        <h3>对话与现场</h3>
+                        <p>把识别、等待、打断、追问、噪声和屏幕可读性放回真实空间验证，不以安静会议室里的演示代替现场测试。</p>
+                        <dl><div><dt>复盘问题</dt><dd>用户是否知道怎样开口，回答长度是否合适，失败后能否继续完成任务。</dd></div><div><dt>保留材料</dt><dd>现场走查记录、异常样本、对话脚本版本与终端配置。</dd></div></dl>
+                    </article>
+                    <article class="catalog-review-item">
+                        <span>04 / Operation</span>
+                        <h3>运营与接管</h3>
+                        <p>明确谁更新内容、谁查看未解决问题、谁处理设备异常，以及人工接管后如何把处理结果反馈到知识库。</p>
+                        <dl><div><dt>复盘问题</dt><dd>问题能否被发现并分派，内容变化是否有发布流程，异常是否有升级路径。</dd></div><div><dt>保留材料</dt><dd>运营清单、角色分工、更新节奏、异常工单与阶段复盘结论。</dd></div></dl>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="scale-decision" class="catalog-section catalog-section-soft" aria-labelledby="scale-title">
+            <div class="catalog-shell catalog-method">
+                <div data-catalog-reveal>
+                    <p class="catalog-kicker">Pilot to repeatable service</p>
+                    <h2 id="scale-title" class="catalog-title">从试点到复制，要跨过三道判断</h2>
+                    <p class="catalog-section-copy">复制不是把同一份角色和问答搬到更多屏幕。只有公共能力已经稳定、现场差异可以配置、运营责任能够承接时，扩点才不会同步放大问题。</p>
+                </div>
+                <div class="catalog-method-list catalog-scale-gates" data-catalog-reveal>
+                    <article class="catalog-method-item">
+                        <span>01</span>
+                        <div><h3>试点是否形成稳定任务</h3><p>先确认问题类型、知识来源、回答边界与人工接管已经可重复。如果高频问题仍持续变化，应继续收敛试点，而不是急于增加点位。</p><small>判断输出：保留、调整或退出的任务清单</small></div>
+                    </article>
+                    <article class="catalog-method-item">
+                        <span>02</span>
+                        <div><h3>同一空间是否值得扩点</h3><p>当不同入口承担相同服务任务，且网络、音频、动线和维护条件已经验证，才讨论在同一场所增加终端或补充角色。</p><small>判断输出：点位职责、现场配置与协同规则</small></div>
+                    </article>
+                    <article class="catalog-method-item">
+                        <span>03</span>
+                        <div><h3>跨场所差异是否可配置</h3><p>新场所应复用公共知识结构与运营机制，同时保留地址、营业信息、路线、活动和人工服务方式等本地差异。</p><small>判断输出：公共底座、本地配置与发布责任</small></div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="catalog-shell">
+                <div class="catalog-scale-outcomes" data-catalog-reveal>
+                    <article><span>继续打磨</span><h3>问题还不稳定</h3><p>来源、边界或异常流程仍不清晰时，继续收集真实问题并缩小服务范围。</p></article>
+                    <article><span>增加点位</span><h3>任务稳定，现场可承接</h3><p>同一空间需要更多入口，且设备维护、内容更新和人工协同已有负责人。</p></article>
+                    <article><span>跨场所复制</span><h3>公共能力与本地差异已经拆开</h3><p>共享知识和流程可以复用，本地信息可以独立配置、审校和发布。</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="catalog-section" aria-labelledby="fit-title">
+            <div class="catalog-shell catalog-fit-check" data-catalog-reveal>
+                <div>
+                    <p class="catalog-kicker">Before a workshop</p>
+                    <h2 id="fit-title" class="catalog-title">准备这四类材料，第一次沟通会更具体</h2>
+                    <p class="catalog-section-copy">不需要先写完整需求书。现场信息越真实，我们越能尽早识别不适合自动化的部分。</p>
+                </div>
+                <ul class="catalog-fit-list">
+                    <li><span>01</span><div><h3>现场与动线</h3><p>入口、服务台、候场区、噪声、网络、电源与终端可放置位置。</p></div></li>
+                    <li><span>02</span><div><h3>真实问题样本</h3><p>一线人员经常被问到的问题，以及目前最耗时或最容易口径不一致的环节。</p></div></li>
+                    <li><span>03</span><div><h3>可信资料来源</h3><p>手册、网页、展陈文案、业务规则和动态系统，并注明谁负责确认与更新。</p></div></li>
+                    <li><span>04</span><div><h3>人工协同方式</h3><p>哪些问题必须转人工、人工在哪里、什么时间可响应，以及异常如何升级。</p></div></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="reading-guide" class="catalog-section catalog-section-soft" aria-labelledby="guide-title">
+            <div class="catalog-shell">
+                <header class="catalog-section-head" data-catalog-reveal>
+                    <p class="catalog-kicker">Transparency standard</p>
+                    <h2 id="guide-title" class="catalog-title">我们对案例内容的分类标注说明</h2>
+                    <p class="catalog-section-copy">为了方便项目方准确评估，本页将内容清晰区分为公开项目、项目实践与场景方法三类，所有数字与来源均严守公开授权边界。</p>
+                </header>
+
+                <ol class="catalog-evidence-guide" aria-label="案例证据等级">
+                    <li class="catalog-evidence-level catalog-evidence-level-verified" data-catalog-reveal>
+                        <span class="catalog-evidence-index">01</span>
+                        <div>
+                            <span class="catalog-panel-label">Verified public project</span>
+                            <h3>公开可核验项目</h3>
+                            <p>附合作机构公开报道或可访问链接，清晰呈现项目主体、已上线点位与服务范围。</p>
+                        </div>
+                    </li>
+                    <li class="catalog-evidence-level" data-catalog-reveal>
+                        <span class="catalog-evidence-index">02</span>
+                        <div>
+                            <span class="catalog-panel-label">Project practice</span>
+                            <h3>项目实践</h3>
+                            <p>重点分享真实项目的任务拆分、知识口径与现场协同经验，涉密或未公开指标不作额外披露。</p>
+                        </div>
+                    </li>
+                    <li class="catalog-evidence-level" data-catalog-reveal>
+                        <span class="catalog-evidence-index">03</span>
+                        <div>
+                            <span class="catalog-panel-label">Practice pattern</span>
+                            <h3>场景方法</h3>
+                            <p>沉淀自多行业交付的可复用蓝图，帮助项目方在启动前快速界定试点范围与交付物。</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="catalog-section">
+            <div class="catalog-shell">
+                <div class="catalog-cta" data-catalog-reveal>
+                    <div>
+                        <h2>有相似空间，先一起界定一个能被验证的试点</h2>
+                        <p>把现场动线、真实问题和现有资料发给我们。第一次讨论会围绕任务、边界和运营责任展开。</p>
+                    </div>
+                    <a class="catalog-button catalog-button-primary" href="contact.html?topic=pilot">沟通项目场景</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <div id="site-footer"></div>
     <div id="site-fab"></div>
-    <script src="site.js"></script>
+    <script src="site.js?v=20260827-2"></script>
 </body>
 </html>

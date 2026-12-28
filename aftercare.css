@@ -1,15 +1,15 @@
 /* ================= Delivery & after-sales operations (#aftercare) ================
-   A single connected process board adapted from the supplied six-card demo.
-   Selectors are scoped to avoid collisions with the long-form landing page. */
+   A single connected process board with GPU-accelerated scaleX progress rail
+   and interactive click/keyboard/hover stepping. */
 
-body > section#aftercare.has-grainient {
+body > section#aftercare {
     --af-ink: #17151c;
     --af-body: #625e69;
     --af-muted: #8b8692;
     --af-line: rgba(45, 35, 54, 0.13);
     --af-line-strong: rgba(45, 35, 54, 0.22);
     --af-surface: rgba(255, 255, 255, 0.72);
-    --af-surface-active: rgba(255, 255, 255, 0.9);
+    --af-surface-active: rgba(255, 255, 255, 0.94);
     --af-brand: #a800e5;
     --af-brand-deep: #7000ff;
     --af-gradient: linear-gradient(135deg, #bd00ff 0%, #7000ff 100%);
@@ -18,7 +18,7 @@ body > section#aftercare.has-grainient {
     overflow: clip;
     padding: 124px 40px 142px;
     color: var(--af-ink);
-    background: #f6f2f8;
+    background: transparent;
 }
 
 #aftercare .af-wrap {
@@ -30,7 +30,7 @@ body > section#aftercare.has-grainient {
 }
 
 #aftercare .af-head {
-    max-width: 940px;
+    max-width: 1180px;
     margin-bottom: 56px;
 }
 
@@ -46,23 +46,35 @@ body > section#aftercare.has-grainient {
 }
 
 #aftercare .af-title {
-    max-width: 900px;
-    margin: 0 0 22px;
+    max-width: 1180px;
+    margin: 0 0 20px;
     color: var(--af-ink);
-    font-size: clamp(38px, 4vw, 58px);
+    font-size: clamp(30px, 3.2vw, 50px);
     font-weight: 720;
-    line-height: 1.16;
+    line-height: 1.18;
     letter-spacing: 0;
     text-wrap: balance;
+    overflow-wrap: break-word; word-break: auto-phrase;
 }
 
 #aftercare .af-intro {
-    max-width: 860px;
+    max-width: 980px; word-break: auto-phrase;
     margin: 0;
     color: var(--af-body);
-    font-size: 18px;
-    line-height: 1.8;
+    font-size: clamp(15.5px, 1.15vw, 18px);
+    line-height: 1.78;
     text-wrap: pretty;
+}
+
+html[data-lang="en"] #aftercare .af-title {
+    max-width: 1180px; word-break: normal;
+    font-size: clamp(28px, 2.8vw, 44px);
+    line-height: 1.14;
+}
+
+html[data-lang="en"] #aftercare .af-intro {
+    max-width: 880px; word-break: normal;
+    line-height: 1.68;
 }
 
 #aftercare .af-facts {
@@ -72,7 +84,7 @@ body > section#aftercare.has-grainient {
     overflow: hidden;
     border: 1px solid var(--af-line);
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.48);
+    background: rgba(255, 255, 255, 0.56);
 }
 
 #aftercare .af-fact {
@@ -101,11 +113,11 @@ body > section#aftercare.has-grainient {
 }
 
 #aftercare .af-board {
-    --af-progress: 100%;
+    --af-scale: 0;
     overflow: hidden;
     border: 1px solid var(--af-line);
     border-radius: 18px;
-    background: rgba(250, 248, 252, 0.68);
+    background: rgba(250, 248, 252, 0.72);
     box-shadow: 0 34px 90px rgba(55, 26, 70, 0.1);
 }
 
@@ -121,7 +133,8 @@ body > section#aftercare.has-grainient {
     top: 37px;
     right: 0;
     left: 0;
-    height: 1px;
+    height: 2px;
+    border-radius: 999px;
 }
 
 #aftercare .af-rail-base {
@@ -129,23 +142,11 @@ body > section#aftercare.has-grainient {
 }
 
 #aftercare .af-rail-fill {
-    width: var(--af-progress);
-    right: auto;
     background: var(--af-gradient);
-    box-shadow: 0 0 16px rgba(189, 0, 255, 0.35);
-    transition: width 0.65s var(--af-ease);
-}
-
-#aftercare .af-rail-fill::after {
-    content: '';
-    position: absolute;
-    top: -2px;
-    right: 0;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 0 0 3px rgba(189, 0, 255, 0.28), 0 0 14px #bd00ff;
+    transform-origin: left center;
+    transform: scaleX(var(--af-scale));
+    box-shadow: 0 0 14px rgba(189, 0, 255, 0.35);
+    transition: transform 0.6s var(--af-ease);
 }
 
 #aftercare .af-rail-dots {
@@ -159,23 +160,39 @@ body > section#aftercare.has-grainient {
 #aftercare .af-rail-dots span {
     position: relative;
     display: grid;
-    width: 34px;
-    height: 24px;
+    width: 36px;
+    height: 26px;
     place-items: center;
-    border: 1px solid rgba(88, 71, 98, 0.15);
+    border: 1px solid rgba(88, 71, 98, 0.16);
     border-radius: 999px;
     background: #fbf9fc;
     color: var(--af-muted);
     font-family: Sora, sans-serif;
     font-size: 10px;
     font-weight: 700;
-    transition: color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s var(--af-ease), background-color 0.3s ease;
+}
+
+#aftercare .af-rail-dots span:hover {
+    border-color: rgba(189, 0, 255, 0.42);
+    color: var(--af-brand);
+    transform: translateY(-1px);
 }
 
 #aftercare .af-rail-dots span.is-active {
-    border-color: rgba(189, 0, 255, 0.42);
+    border-color: rgba(189, 0, 255, 0.45);
     color: var(--af-brand);
-    box-shadow: 0 0 0 4px rgba(189, 0, 255, 0.07);
+    box-shadow: 0 0 0 4px rgba(189, 0, 255, 0.08);
+}
+
+#aftercare .af-rail-dots span.is-current {
+    background: var(--af-gradient);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(189, 0, 255, 0.35);
+    transform: scale(1.08);
 }
 
 #aftercare .af-grid {
@@ -185,8 +202,6 @@ body > section#aftercare.has-grainient {
 }
 
 #aftercare .af-step {
-    --af-x: 50%;
-    --af-y: 50%;
     position: relative;
     display: flex;
     min-width: 0;
@@ -195,14 +210,15 @@ body > section#aftercare.has-grainient {
     padding: clamp(30px, 2.8vw, 46px);
     overflow: hidden;
     background: var(--af-surface);
+    cursor: pointer;
     opacity: 0;
     transform: translateY(22px);
     transition:
-        opacity 0.7s var(--af-ease),
-        transform 0.7s var(--af-ease),
-        background-color 0.45s ease,
-        box-shadow 0.45s ease;
-    transition-delay: calc(var(--af-order) * 70ms);
+        opacity 0.65s var(--af-ease),
+        transform 0.65s var(--af-ease),
+        background-color 0.35s ease,
+        box-shadow 0.35s ease;
+    transition-delay: calc(var(--af-order) * 60ms);
 }
 
 #aftercare .af-board.is-visible .af-step {
@@ -215,9 +231,9 @@ body > section#aftercare.has-grainient {
     position: absolute;
     inset: 0;
     z-index: 0;
-    background: radial-gradient(360px circle at var(--af-x) var(--af-y), rgba(189, 0, 255, 0.12), transparent 62%);
+    background: radial-gradient(420px circle at 24% 18%, rgba(189, 0, 255, 0.09), transparent 64%);
     opacity: 0;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.35s ease;
     pointer-events: none;
 }
 
@@ -231,13 +247,15 @@ body > section#aftercare.has-grainient {
 }
 
 #aftercare .af-step:hover,
+#aftercare .af-step:focus-visible,
 #aftercare .af-step.is-active {
     z-index: 1;
     background: var(--af-surface-active);
-    box-shadow: inset 0 0 0 1px rgba(189, 0, 255, 0.16), 0 18px 50px rgba(75, 36, 92, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(189, 0, 255, 0.22), 0 18px 50px rgba(75, 36, 92, 0.1);
 }
 
 #aftercare .af-step:hover::before,
+#aftercare .af-step:focus-visible::before,
 #aftercare .af-step.is-active::before {
     opacity: 1;
 }
@@ -265,9 +283,9 @@ body > section#aftercare.has-grainient {
     place-items: center;
     border: 1px solid var(--af-line);
     border-radius: 11px;
-    background: rgba(255, 255, 255, 0.68);
+    background: rgba(255, 255, 255, 0.72);
     color: #716b77;
-    transition: color 0.4s ease, border-color 0.4s ease, background-color 0.4s ease, transform 0.45s var(--af-ease);
+    transition: color 0.35s ease, border-color 0.35s ease, background-color 0.35s ease, transform 0.4s var(--af-ease);
 }
 
 #aftercare .af-icon svg {
@@ -278,8 +296,8 @@ body > section#aftercare.has-grainient {
 
 #aftercare .af-step:hover .af-icon,
 #aftercare .af-step.is-active .af-icon {
-    border-color: rgba(189, 0, 255, 0.28);
-    background: rgba(189, 0, 255, 0.08);
+    border-color: rgba(189, 0, 255, 0.32);
+    background: rgba(189, 0, 255, 0.09);
     color: var(--af-brand);
     transform: translateY(-2px);
 }
@@ -342,12 +360,12 @@ body > section#aftercare.has-grainient {
     font-weight: 800;
     line-height: 1;
     pointer-events: none;
-    transition: color 0.45s ease, transform 0.55s var(--af-ease);
+    transition: color 0.4s ease, transform 0.5s var(--af-ease);
 }
 
 #aftercare .af-step:hover .af-watermark,
 #aftercare .af-step.is-active .af-watermark {
-    color: rgba(168, 0, 229, 0.055);
+    color: rgba(168, 0, 229, 0.065);
     transform: translateY(-8px);
 }
 
@@ -367,7 +385,7 @@ body > section#aftercare.has-grainient {
 }
 
 @media (max-width: 760px) {
-    body > section#aftercare.has-grainient { padding: 96px 24px 108px; }
+    body > section#aftercare { padding: 96px 24px 108px; }
     #aftercare .af-head { margin-bottom: 44px; }
     #aftercare .af-facts { grid-template-columns: 1fr; }
     #aftercare .af-fact { min-height: 88px; padding: 18px 22px; }
@@ -375,23 +393,16 @@ body > section#aftercare.has-grainient {
 }
 
 @media (max-width: 640px) {
-    body > section#aftercare.has-grainient { padding: 78px 20px 88px; }
-    #aftercare .af-title { font-size: 36px; }
-    #aftercare .af-intro { font-size: 16px; line-height: 1.72; }
+    body > section#aftercare { padding: 78px 20px 88px; }
+    #aftercare .af-title { font-size: clamp(28px, 7.6vw, 34px); }
+    #aftercare .af-intro { font-size: 15.5px; line-height: 1.72; }
     #aftercare .af-board { border-radius: 14px; }
     #aftercare .af-grid { grid-template-columns: 1fr; }
-    #aftercare .af-step { min-height: 280px; padding: 28px 24px; }
+    #aftercare .af-step { min-height: 260px; padding: 28px 24px; }
     #aftercare .af-step:nth-child(even) { border-left: 0; }
     #aftercare .af-step:nth-child(n + 2) { border-top: 1px solid var(--af-line); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #aftercare .af-step,
-    #aftercare .af-icon,
-    #aftercare .af-watermark,
-    #aftercare .af-rail-fill,
-    #aftercare .af-rail-dots span {
-        transition: none;
-    }
-    #aftercare .af-stage > i { animation: none; }
+    #aftercare .af-rail-fill { transition-duration: 0.35s; }
 }

@@ -62,10 +62,6 @@
                 return group;
             });
 
-            // A logo sizes its cell only once it decodes, and a failed one drops its cell
-            // entirely. Both change the track width that the -50% loop translates by, so
-            // hold the reveal until every image has settled: the clone then matches the
-            // original exactly and the width stays put for the rest of the animation.
             await Promise.all(Array.from(root.querySelectorAll('.lc-logo'), settle));
 
             groups.forEach((group, index) => {
@@ -110,19 +106,24 @@
             }
         };
 
-        // The logos are a few MB and this section sits near the foot of the page, so
-        // hold the whole build until it is in reach. Deferring here rather than per
-        // image keeps every logo loading unconditionally once started: an image parked
-        // outside the marquee's clipped edge would never satisfy loading="lazy", and
-        // the reveal above waits on all of them.
         if (typeof IntersectionObserver === 'function') {
-            const observer = new IntersectionObserver((entries) => {
-                if (!entries.some((entry) => entry.isIntersecting)) return;
-                observer.disconnect();
-                build();
+            let built = false;
+            const loadObserver = new IntersectionObserver((entries) => {
+                if (!built && entries.some((entry) => entry.isIntersecting)) {
+                    built = true;
+                    loadObserver.disconnect();
+                    build();
+                }
             }, { rootMargin: '600px 0px' });
-            observer.observe(root);
+            loadObserver.observe(root);
+
+            const playObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => root.classList.toggle('lc-inview', entry.isIntersecting));
+            }, { rootMargin: '120px 0px', threshold: 0.01 });
+            playObserver.observe(root);
+            window.addEventListener('pagehide', () => { loadObserver.disconnect(); playObserver.disconnect(); }, { once: true });
         } else {
+            root.classList.add('lc-inview');
             build();
         }
     }

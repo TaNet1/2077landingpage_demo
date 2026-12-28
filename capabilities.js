@@ -3,13 +3,12 @@
     if (!section) return;
 
     const cards = Array.from(section.querySelectorAll('[data-pc-card]'));
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hasGsap = window.gsap && window.ScrollTrigger;
 
-    if (hasGsap && !reduceMotion) {
+    if (hasGsap) {
         window.gsap.registerPlugin(window.ScrollTrigger);
 
-        [['.pc-eyebrow', 0], ['.pc-title', .08], ['.pc-sub', .16]].forEach(([sel, delay]) => {
+        [['.pc-eyebrow', 0], ['.pc-title', .08], ['.pc-sub', .14], ['.pc-arch', .2]].forEach(([sel, delay]) => {
             const el = section.querySelector(sel);
             if (!el) return;
             window.gsap.fromTo(el, { autoAlpha: 0, y: 26 }, {
@@ -42,7 +41,7 @@
     // Card micro-interactions key off `.is-live` (see capabilities.css): they play on
     // entering the viewport — the site convention — and reset on leaving so a return
     // visit replays them. Hover triggers the same states via :is() for pointer users.
-    const liveRatio = reduceMotion ? 0.05 : 0.35;
+    const liveRatio = 0.3;
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             entry.target.classList.toggle('is-live', entry.isIntersecting && entry.intersectionRatio >= liveRatio);
@@ -72,15 +71,6 @@
             Object.values(nodes).forEach((n) => n.classList.remove('is-in'));
             lines.forEach((l) => l.classList.remove('is-flow'));
         };
-
-        // Reduced motion: hold one scenario fully revealed instead of cycling.
-        if (reduceMotion) {
-            cast(0);
-            root.classList.add('is-scanned', 'is-parsed');
-            Object.values(nodes).forEach((n) => n.classList.add('is-in'));
-            lines.forEach((l) => l.classList.add('is-flow'));
-            return;
-        }
 
         // `token` invalidates an in-flight timeline: a run that is stopped mid-way
         // must not keep stamping classes over the run that replaces it.
@@ -139,6 +129,96 @@
 
     const intent = section.querySelector('[data-pc-intent]');
     if (intent) initIntentPlayer(intent);
+
+    // Full-stack 4-layer architecture rail: hover/focus selects, gentle auto-step when in view
+    const arch = section.querySelector('[data-pc-arch]');
+    if (arch) {
+        const layers = Array.from(arch.querySelectorAll('[data-arch-idx]'));
+        if (layers.length) {
+            let archIdx = 0;
+            let archTimer = null;
+            let archPaused = false;
+            let archInView = false;
+
+            const setArch = (n) => {
+                archIdx = (n + layers.length) % layers.length;
+                layers.forEach((el, i) => el.classList.toggle('is-active', i === archIdx));
+            };
+
+            const stopArch = () => {
+                if (archTimer) { clearInterval(archTimer); archTimer = null; }
+            };
+            const startArch = () => {
+                stopArch();
+                if (!archInView || archPaused) return;
+                archTimer = setInterval(() => setArch(archIdx + 1), 3200);
+            };
+
+            layers.forEach((el, i) => {
+                el.addEventListener('mouseenter', () => { archPaused = true; stopArch(); setArch(i); });
+                el.addEventListener('click', () => { archPaused = true; stopArch(); setArch(i); });
+            });
+            arch.addEventListener('mouseleave', () => { archPaused = false; startArch(); });
+
+            const archIO = new IntersectionObserver((entries) => {
+                archInView = entries.some((e) => e.isIntersecting);
+                if (archInView) startArch(); else stopArch();
+            }, { threshold: 0.25 });
+            archIO.observe(arch);
+            window.addEventListener('pagehide', () => { archIO.disconnect(); stopArch(); }, { once: true });
+        }
+    }
+
+    // Card 03 Multilingual runtime: click to switch 普通话 / 粤语 / English + auto-cycle in view
+    const u3 = section.querySelector('[data-pc-u3]');
+    if (u3) {
+        const langs = ['cn', 'hk', 'en'];
+        const opts = Array.from(u3.querySelectorAll('[data-u3-opt]'));
+        let idx = 0;
+        let u3Timer = null;
+        let u3Paused = false;
+        let u3InView = false;
+
+        const setLang = (lang) => {
+            const nextIdx = langs.indexOf(lang);
+            if (nextIdx < 0) return;
+            idx = nextIdx;
+            u3.dataset.lang = lang;
+            opts.forEach((btn) => {
+                const active = btn.dataset.u3Opt === lang;
+                btn.setAttribute('aria-pressed', String(active));
+            });
+        };
+
+        const stopU3 = () => {
+            if (u3Timer) { clearInterval(u3Timer); u3Timer = null; }
+        };
+        const startU3 = () => {
+            stopU3();
+            if (!u3InView || u3Paused) return;
+            u3Timer = setInterval(() => setLang(langs[(idx + 1) % langs.length]), 3600);
+        };
+
+        opts.forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setLang(btn.dataset.u3Opt);
+                startU3();
+            });
+        });
+
+        const u3Card = u3.closest('[data-pc-card]') || u3;
+        u3Card.addEventListener('mouseenter', () => { u3Paused = true; stopU3(); });
+        u3Card.addEventListener('mouseleave', () => { u3Paused = false; startU3(); });
+
+        const u3IO = new IntersectionObserver((entries) => {
+            u3InView = entries.some((e) => e.isIntersecting);
+            if (u3InView) startU3(); else stopU3();
+        }, { threshold: 0.25 });
+        u3IO.observe(u3Card);
+        setLang('cn');
+        window.addEventListener('pagehide', () => { u3IO.disconnect(); stopU3(); }, { once: true });
+    }
 
     window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
 })();

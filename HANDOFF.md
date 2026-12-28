@@ -1,7 +1,7 @@
 # 2077.AI 官网项目交接文档
 
-更新时间：2026-08-27
-当前本地预览：`http://localhost:4181/`（`.claude/launch.json` 里的 `static` 配置，`npx serve -l 4181 .`）
+更新时间：2026-12-28
+当前本地预览：手工命令 `npx serve -l 4181 .` 对应 `http://localhost:4181/`；仓库现有 `.claude/launch.json` 的 `static` 配置使用 4178。
 
 > ⚠️ **本文档为交接日志，谁动了项目谁就在「## 交接记录」最上方补一条**，写清：本次改了什么、为什么、还有什么没做、有什么坑。这样下一个接手的人（Claude 或 Codex）能无缝继续。
 
@@ -9,21 +9,21 @@
 
 ## 🎯 当前待办
 
-### 未提交的改动（等用户真机确认视觉）
+### 当前工作区状态
 
-页脚改版、导航预览图、Logo Cloud 抽搐修复、7 月 16 日 capabilities Bento 改版，以及本轮卡片 02、05-10 能力动画重做均在当前工作区，**尚未 commit**。不要整库盲目 stage，提交前按路径核对 `git diff`。
+2026-08-27 在新电脑完整克隆后，`main`、`origin/main` 与 `23553cfed2647d50499955560f2634a640e6f096` 一致。此后已在本地重构首页首屏、关于、新闻、产品矩阵、解决方案、落地案例及 15 个产品/方案/案例详情页；根据后续“内容太少、页面结构不应同质”的反馈，又扩充了三个总览与 About/News 内容，并把详情拆成十类业务叙事分型。当前这些业务、素材与文档变化均未提交、未推送、未部署；后续不要整库盲目 stage，提交前按路径核对 `git diff` 与未跟踪文件。
 
 ### 已知问题（按优先级）
 
-1. **mega menu 预览图引用了被 gitignore 的文件（部署会 404）** —— `幻真`/`幻真CMS` 以及 解决方案/落地案例/关于 三个 mega menu 的预览图仍指向 `TakePhotos*.png`、`StartRoom_Post.*.png`、`20240923-181914.png`，这些都被 `.gitignore` 当「源渲染图」忽略了。本地有文件所以看不出问题，新克隆/部署后全部 404。修法：按 `space_photo`/`logo_cloud` 先例转 WebP 放 `assets/` 并提交。（产品矩阵的 Nano/Pro/Robo 三张已在 2026-07-15 换成 `assets/product-*.png`，顺带修好。）
-2. **两处 `backdrop-filter` 违反了「Grainient 上不用 backdrop-filter」的约定**（2026-07-15 补文档时发现，未修）：
-   - `recognition.css:364` 的 `.rc-media-source`（新闻卡左上角的媒体来源胶囊）—— **最可疑的一个**：`#recognition` 是 `has-grainient` 暗色段，而这些胶囊有 12 个（6 张卡 × 跑马灯复制），且**在横向跑马灯里持续移动**，等于每帧都要重采样背后的动态 canvas。
+1. **390px 的产品职责表有意横向滚动** —— 最终 25 页扫描中，这是唯一允许的内部横向滚动，用于保留职责列的可读性；不要把它当成页面裁切后强行压成不可读单列。
+2. **案例证据边界必须继续守住** —— 目前只有信和集团相关页面引用了公开报道作为外部证据；天津消防教育基地使用“项目实践”口径，博物馆/展馆与景区游客中心是“场景方法”，不是已公开验证的具名客户案例。所有 `space-*.webp` 和生成式首屏图均为场景示意，不能当作客户现场或成效证据。
+3. **两处 `backdrop-filter` 违反了「Grainient 上不用 backdrop-filter」的约定**（2026-07-15 补文档时发现，未修）：
+   - `recognition.css:364` 的 `.rc-media-source`（新闻卡左上角的媒体来源胶囊）—— 该模块当前没有挂载到 `index.html`，所以不会影响现有首页；后续恢复 `#recognition` 时必须先处理。按原设计会有 12 个胶囊（6 张卡 × 跑马灯复制）在动态 canvas 上持续移动，属于高风险每帧重采样点。
    - `product-matrix.css:215-223` 的 `.pm-channel-card`（幻真Omni 周围 4 个渠道浮层）—— 包在 `@supports` 里。**注意该文件第 5 行的文件头注释仍写着「NO backdrop-filter」，已与代码不符**，属自相矛盾，修的时候一并处理。
    - 两处都是后续轮次加进来的。按 `#pain`/`#backend`/`#spaces` 踩过的坑，这正是滚动卡顿的来源；但**本轮没有实测确认它们真的掉帧**（当前环境截不了图、量不了帧），所以先记录不动手。要修就照 backend/spaces 的做法换成纯半透明底色。
-3. **`recognition-news.js` 的新闻还是占位** —— 6 条新闻的日期/标题/链接均为「待补充」，等真实报道资料。改 `newsItems` 即可，无需动 HTML/CSS。
-4. **`news.html` 缺真实新闻内容。**
+4. **联系表单尚无真实提交链路** —— 首页与 `contact.html` 仍只阻止默认提交，没有 API、CRM 或邮件写入逻辑。
 5. **死 CSS 待清理** —— `index.html` / `page.css` 里旧的 `.navbar` / `.footer` / FAB 规则；`index.html` 里 `#products.scroll-story` / `.product-story-card` 等孤儿规则；`#moat-legacy` 整段（已 `hidden`）。
-6. **首屏 `StartRoom_Post.0180.png` 等待换成视频**（规格见文末）。
+6. **首屏改用 UE 离线渲染的三角色视频** —— `hero-female-tech`（Kiko v07）、`hero-male-suit`（Mike v14）与 `hero-lesser-panda`（Panda v15）各提供 MP4 / WebP。原生成式 `hero-virtual-employee.webp` 继续保留供其他能力示意；角色视频也不是客户现场。不要把已取消的旗袍重新放回首屏播放列表。
 
 ### 长期约定
 
@@ -32,9 +32,19 @@
 
 ---
 
-## 子页面统一框架模板（建新子页/产品页直接照抄）
+## 子页面维护入口
 
-所有子页面都用这套骨架（已由 Codex 统一）。`site.js` 会把导航/页脚/FAB 注入到三个占位 div，i18n 会自动翻译页内中文文本节点：
+当前核心子页面不再全部复用旧 `page.css` 卡片模板，维护时先按页面类型找对应入口：
+
+| 页面类型 | 页面 | 主要维护文件 |
+| --- | --- | --- |
+| 品牌叙事 | `about-background.html` | `about-background.css`、`about-background.js` |
+| 新闻 | `news.html` | `news.css`、`news.js`、`recognition-news.js` |
+| 内容总览 | `products.html`、`solutions.html`、`cases.html` | `catalog.css`、`catalog.js` |
+| 分型详情 | 5 个产品、6 个方案、4 个案例详情 | `detail-page.js` 的 `DETAIL_VARIANTS`、分型渲染器与 `detail-page.css` |
+| About 能力详情 | `about-{agent,avatar,cms,hardware,mission}.html` | `detail-page.js` 的 `about` 分型与 `detail-page.css` |
+
+20 个分型详情页的 HTML 只保留元信息与壳层，正文按 `data-detail` 从 `detail-page.js` 生成；5 个 About 包装页也必须显式加载 `detail-page.css`：
 
 ```html
 <!DOCTYPE html>
@@ -42,33 +52,218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>页面标题 - 2077.AI</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="i18n.js"></script>
+    <title>详情标题 - 2077.AI</title>
+    <!-- 字体、CDN 与 i18n.js 按现有详情页保留 -->
     <link rel="stylesheet" href="page.css">
     <link rel="stylesheet" href="site.css">
-    <!-- 如果该页要做 parallax，再加： gsap + ScrollTrigger 两个 CDN -->
+    <link rel="stylesheet" href="detail-page.css">
 </head>
-<body>
+<body class="theme-dark detail-page" data-detail="solution-mall">
     <div id="site-nav"></div>
-    <!-- 页面正文：用 page.css 里的类 .page-hero / .container / .eyebrow / .section(.dark/.soft)
-         / .section-title / .section-copy / .info-card / .product-card / .grid-2 / .tag-list>.tag
-         / .metric-row>.metric / .gradient-text 等 -->
+    <main id="detail-root"></main>
     <div id="site-footer"></div>
     <div id="site-fab"></div>
+    <script src="detail-page.js"></script>
     <script src="site.js"></script>
 </body>
 </html>
 ```
 
-- 导航/页脚/产品链接的 HTML 模板**都在 `site.js` 里**（注入字符串）。要改导航项、mega menu 预览、页脚链接，改 `site.js`。
-- 产品 mega menu 当前锚点是 `products.html#nano` / `#pro` / `#robo` / `#huanzhen` / `#cms`（任务 B 拆页后要改成各自独立页）。
+- 导航、页脚与 FAB 模板仍在 `site.js`；产品、方案和案例详情正文不要重复写进各自 HTML。
+- 新增或修改任何中文正文、替代文本或无障碍标签时，同步维护 `i18n.js` 的 `zh-HK` 与 `en`。
+- 案例页面必须标明内容是“公开项目”“项目实践”还是“场景方法”，并为公开事实保留来源链接；不得用场景示意图暗示客户现场。
+- 详情页按 `capability`、`operations`、三种 `hardware-*`、`journey`、`governance`、`experience`、`dossier`、`retrospective`、`blueprint`、`about` 分型维护；共享基础组件不等于共享同一页面结构。
 
 ## 交接记录（倒序，最新在上）
+
+### 2026-12-28 · Codex：核对当前官网版本并准备提交 / 推送
+
+- 用户已明确要求提交及推送；实际仓库为 `D:/company_project/company_landing_page`，main→origin/main，远端TaNet1/2077landingpage_demo。fetch核对HEAD与远端同为23553cf，无分叉/已有暂存，不创建额外分支、PR或清理工作树。
+- 本次范围为该项目累计的页面/组件/三语/角色视频/FAQ及项目文档；按路径核对后暂存，本机工具配置和其他项目不加入。git diff --check通过，当前树的脚本/资源/词典和浏览器验收继续完成，详见[当天交接](Develop_doc/交接记录_2026-12-28.md)。
+- 此条为提交前准备，实际提交和推送结果在同日补记；不改API / SQL / 数据库 / 依赖 / 权限 / 环境 / 部署配置。
+
+
+
+### 2026-12-10 · Antigravity：全站导航与页脚「产品矩阵」改为「产品」（英文 `Product`）
+
+- 按用户要求将 `site.js` 中桌面主导航、移动抽屉菜单及页脚栏目小标题的「产品矩阵」统一改为「产品」；将 `i18n.js` 中 `'产品'` 的英文译文由 `Products` 改为 `Product`（繁体保持 `產品`），并在 `index.html` 刷新缓存参数为 `?v=20261210-1`。
+- 验证：`site.js` / `i18n.js` `node --check` 通过，全站 28 页 2,746 条词条 `zh-HK`/`en` 0 缺失；无头 Chrome 实测三语桌面导航、移动菜单与页脚均正确显示 `产品` / `產品` / `Product`。无 API/数据库/配置/部署变化，未 commit/push/deploy。详见 `Develop_doc/交接记录_2026-12-10.md`。
+
+### 2026-12-09 · Antigravity：统一收紧全页区块纵向间距（修复 `#backend` 双重留白）
+
+- 修复用户反馈的首页区块间距过大问题：将 `index.html` 全局 `body > section:not(#hero)` 上下留白由 `clamp(8rem, 10.5vw, 13.5rem)` 收紧为 `clamp(48px, 4.6vw, 80px)`；清除 `backend.css`（`?v=20261209-1`）中 `.bc-wrap` 叠加的 `120px 40px` 双重内边距并收敛内部子块间距，使 `#backend` 与相邻区块左右边线完全对齐；同步对齐 `faq.css`（`?v=20261209-1`）上下内边距且保留既有折叠动效。
+- 验证：CSS 花括号全平衡；无头 Chrome 实测 `1920 / 1440 / 390` `overflowX: 0`，全页段落间距由原 `300–524px` 统一收敛为 **160px / 132px / 96px**（`#contact → #faq` 为 `164 / 138 / 100px`），并完成交界截图复核。无 API/数据库/配置/部署变化，未 commit/push/deploy。详见 `Develop_doc/交接记录_2026-12-09.md`。
+
+### 2026-12-09 · Antigravity：移除首页 6 处区块眉标 / 紫色标签
+
+- 按用户截图从 `index.html` 删除 6 处冗余区块眉标：`Product Capabilities`（`#capabilities`）、`幻真 CMS 运营平台` 与 `看得见的运营 · 选时段即导出`（`#backend`）、`Product Matrix`（`#products`）、`Cases and field notes`（`#cases`）、`Delivery & Operations`（`#aftercare`）。
+- 验证：全站 28 页 2,746 条词条 `zh-HK`/`en` 0 缺失；无头 Chrome 实测 6 类眉标节点均为 0、`overflowX: 0`、`pageErrors: 0`。无 API/数据库/配置/部署变化，未 commit/push/deploy。详见 `Develop_doc/交接记录_2026-12-09.md`。
+
+### 2026-12-09 · Antigravity：`#backend` 标题改「统筹」+ `#pain` 彻底轻量化为开放式 5 行瑞士排版横栏
+
+- 按用户确认将 `#backend` 主标题「一个后台，管住设备、内容、形象、声音与数据」改为「一个后台，统筹设备、内容、形象、声音与数据」，并同步 `i18n.js`（`?v=20261209-1`）繁/英译文（`統籌` / `orchestrate`）。
+- 彻底重构 `#pain`（「为什么 AI 虚拟人天然适合服务场景」）：移除 4 屏粘性滚动、复杂前端假界面与冗余 `.service-mobile-visual` DOM（`index.html` 瘦身约 60 KB），且不堆叠白卡片盒以免与 `#capabilities` 雷同，改为一屏收齐的**开放式 5 行建筑细线横栏**（`service-scene.css?v=20261209-3`：`01`–`05` 序号 + 标题 + 说明 + 右侧「旧方式 → 新体验」精炼对照，纯 CSS 顶线扫掠与焦点淡出，零 `backdrop-filter`、零后台定时器）。
+- 验证：`i18n.js` / `service-scene.js` 语法检查、`service-scene.css` 与 `index.html` 花括号平衡校验及全站 28 页 2,748 条词条 `zh-HK`/`en` 0 缺失全通过；无头 Chrome 实测 `1920/1440/768/390 × 三语` 零横溢、`#pain` 桌面高约 `981–991px` 一屏看完并完成截图复核。无 API/数据库/配置/部署变化，未 commit/push/deploy。详见 `Develop_doc/交接记录_2026-12-09.md`。
+
+### 2026-12-08 · Codex：修复实际Chrome reduce模式关闭FAQ高度过渡
+
+- 用户反馈“没变化”，直接检查其正在看的Chrome：已载faq.css?v3，但reduce=true / transition=none；原独立测试浏览器false，前次验收漏掉实际偏好环境，原因不是缓存。
+- 仅FAQ reduce分支保留180ms短高度连续过渡和原100ms淡入淡出；普通420ms、字体、圆形图标、正文、分组及JS保留。index样式cache升v4，不改系统 / 浏览器偏好，也不对全站覆盖。
+- 已刷新实际Chrome验证reduce仍true、v4 / computed0.18s；Q3实采0→74.91→…230.5与230.5→155.53→…0，中间高度连续。静态断言和模拟reduce验证通过，最终最小回归见当天交接。
+- README、项目说明及两级记录同步；本条取代旧“减少动态高度立即切换”作为当前约定。无API / SQL / DB / 权限 / 依赖 / 系统配置变化，未提交 / 推送 / 部署。
+
+
+
+### 2026-12-08 · Codex：FAQ消除高度阈值与延迟叠乘，优化连续开合
+
+- 用户继续反馈开合不顺，本轮采帧证实420px最小组高令组外位移中途停止，Shell / Answer双重淡入及80ms延迟让空白先出现。单变量A/B确认后，`faq.css`取消最小组高、统一420ms高度曲线、改为单层180 / 120ms无延迟文字过渡，移除额外位移；原字体、圆形加减号及灰色答案样式保留。
+- `faq.js`去固定570ms计时，合并高度结束 / 取消事件，getAnimations确认所有Panel高度过渡结束再刷新Lenis / ScrollTrigger；快速反转、同组长短切换和减少动态有兜底。`index.html`仅FAQ资源cache升为`20261208-3`，7组30问正文 / 词典 / 其他区块无变化。
+- JS语法 / 空白 / 快照断言通过；9组三语尺寸无溢出裁切，360帧长短切换样本无提前硬停 / 反向、最大间隔20.5ms、>50ms帧0，refresh只在高度结束后一次执行且scrollY不变。详见当日交接后续最终交互补记。
+- README、项目说明及两级日志已同步，本条替代上条的原550ms / 双透明度 / 延迟位移作为当前实现。无API / SQL / DB / 权限 / 依赖变化，未提交 / 推送 / 部署，预览 `http://localhost:4181/index.html?faq=motion-v3-20261208#faq`。
+
+
+
+### 2026-12-08 · Codex：FAQ恢复原字体 / 圆形图标 / 答案与原开合动效
+
+- 按用户追加要求，仅保留左右分组结构：去掉7分类序号，问题恢复17px / 700、答案15px / 1.85的官网三语字体，分类720字重；原24px圆形加号→减号、灰色无边框答案恢复，手机520px以下14px / 13px。
+- 按分组前快照恢复550ms容器 / 320ms外壳透明度、350ms内文透明度加80ms延迟、500ms -7px→0加40ms延迟，以及原250 / 350 / 300ms图标过渡。同组单项开合、再点全关；保留ARIA / inert / 焦点和键盘。删除上一轮阶梯进场，刷新延至570ms，减少动态支持保留。
+- 文件仅FAQ相关`index.html` / `faq.css` / `faq.js`，资源版本`20261208-2`；7组30问正文和词典未改，内联脚本哈希相同，ID唯一、内容断言 / 原动画参数 / node语法 / 空白检查通过。README、项目说明与两级日志同步，浏览器结果见当日交接。
+- 本条取代上一轮300ms、方形按钮与白卡答案等实现；无API / SQL / DB / 权限 / 依赖变化，未提交 / 推送 / 部署。预览 `http://localhost:4181/index.html?faq=restore-original-20261208#faq`。
+
+
+
+### 2026-12-08 · Codex：FAQ七组30问与左右分类布局
+
+- 最终视觉收尾：移除各分类后重复的题量计数（保留分类序号及名称），消除英文长分类下计数单独落行；未改变7组30问正文或交互。英文1440与中文390 / 1440复查无横溢，已重存最终截图。
+
+- 最终交互复验：Enter / Space、上下循环与Home / End均通过（含末组Q30 / Q26循环）；收起时焦点回按钮，inert阻止答案内聚焦。20次、间隔18ms快速切换以最后输入为准。减少动态实测容器transition为0s、Q3立即0→326px，100ms淡入后opacity=1；独立禁用JS的context里7组30问 / 30答案全部展开可见、无横溢。最终padding为1440[124,40,132,40]、768[124,28,132,28]、390[78,20,86,20]。ScrollTrigger刷新观察：静止57帧scrollY不变，滚动69帧无后退、刷新前后平滑递增，未见跳动。
+
+
+- 按参考图将 `index.html#faq` 改为左侧分类 / 右侧对应QA，7组逐组纵向排列，760px以下上下排列。正文用已确认清单替换旧四问，内部附录不发布；第29费用收敛为形象定制 / 语音配置。
+- 新增 `faq.css` / `faq.js`，删除旧FAQ专用内联样式和脚本。支持各项独立展开、300ms容器 / 220ms透明度过渡、一次性分组进场、减少动态、ARIA / inert、原生Enter / Space及组内方向键。保留现有背景 / 字体，无JS仍可阅读。
+- 词典仅追加HK / EN各70键，71实际source两语完整覆盖、既有值不变；首页缓存参数同步为 `i18n.js?v=20261208-faq1`，FAQ资源 `v=20261208-1`。
+- 修复旧全局section选择器覆盖FAQ根padding的问题，采用 `#faq.faq-section` 严格限定权重；没有改变其他section。1440 / 768临时注入及删除对照已确认根因。
+- 验证：30项原生开 / 关及ARIA状态均通过；1920 / 1440 / 768 / 390 / 320 × 三语全展开无横向溢出或裁切、英文FAQ无中文；JS / 两段内联脚本语法、source / DOM / ID与空白检查通过。尺寸均为浏览器viewport验收，未做真实手机 / 屏幕阅读器实测。
+- 文档：`Develop_doc/项目说明.md`、当日交接、FAQ清单、README和工作区当日开发日志已同步。无API / SQL / DB / 权限 / 配置 / 依赖变化，未提交 / 推送 / 部署。预览 `http://localhost:4181/index.html?faq=grouped-20261208#faq`。既有Logo资源 / favicon / 地区探测问题不在本轮FAQ修复范围。
+
+
+
+### 2026-12-08 · Codex：按业务确认优化 FAQ 形象 / 渲染与11语种答复
+
+- 更新 [FAQ草案](Develop_doc/官网FAQ分组与问答清单_2026-12-08.md) 第1–6、9题及第10题关联设备说明：2D真人制作、3D建模、均支持实时口型；标准3D两款公版人物 / 公版服装发型，定制私有；背景与音色后台配置；3D本地UE、2D本地高精度实时口型或云端。
+- 用户提供实际后台截图确认11个业务语种选项，已[归档截图](Develop_doc/FAQ语种后台截图_2026-12-08.png)；第6题写入普通话、粤语、英语、阿拉伯语等11语种，并可按需求新增。后台登录页未登录，数量来源是用户截图与本地字典交叉核对。
+- 仍为7组30问中文文案，官网 / 词典未修改；分组题号与截图链接检查通过，两级日志已同步，无运行代码 / API / 数据库 / 配置变化，未提交、推送或部署。
+
+### 2026-12-08 · Codex：FAQ 七组30问文案草案（未接入页面）
+
+- 按用户“先整理清单”的要求新增 [官网FAQ分组与问答清单](Develop_doc/官网FAQ分组与问答清单_2026-12-08.md)，覆盖形象、语音、渲染部署、AI服务、终端接入、CMS与交付合作；只整理中文问题和答案，原首页四条FAQ未替换。
+- 对照官网与实际产品项目资料，明确2D / 3D及本地实时、云端音视频、2D状态视频的差别；不把研发原型写成默认交付，也不沿用旧FAQ未经确认的统一工期 / 24语 / 任意系统无缝对接 / 全离线等承诺。具体商务与集成事项在稿末内部附录供业务确认。
+- 7组、题号1–30检查通过，已同步两级当天文档；无运行代码 / 配置 / API / 数据库变化，未提交、推送或部署。后续按用户选定版本再接页面及繁英词典。
+
+### 2026-12-08 · Antigravity：首页首屏副标题定稿（「业务导办、硬件调度」+「体验升级与业务增长」）与三语断行精修
+
+- 将 `index.html` 首屏 `.hero-lead` 定稿为「主动迎宾、知识问答、智能导览、内容讲解、业务导办、硬件调度。可持续运营、持续成长，为你的服务空间带来体验升级与业务增长。」，并以 `.hero-lead-line` + `.t-clause` 语义分块、`.hero-title-xl .gradient-text { white-space: nowrap; }` 及英文 `max-width: min(800px, 52vw)` 兼顾中文桌面 2 行齐宽（30/29 字）、英文桌面 3 行无孤词与 390px 手机 4 行零拆词；`i18n.js`（`?v=20261208-5`）同步补齐繁/英词条。
+- 验证：`node --check i18n.js`、`index.html` CSS 括号平衡与全站 28 页 2,780 条 CJK 词条 `zh-HK`/`en` 0 缺失全通过；无头 Chrome 复核 `2560/1920/1440/390 × 三语` 零横溢、Logo/H1 边线 `44px/20px` 精确对齐并完成截图目视验收。无 API/数据库/配置/部署变更，未 commit/push/deploy。详见 `Develop_doc/交接记录_2026-12-08.md`。
+
+### 2026-12-08 · Codex：移除重复的适用空间整段
+
+- 按用户确认，从 `index.html` 移除整个 `#spaces`（标题、长导语、四项判断标准及五张场景卡），同时移除 `spaces.css` 引用。CMS 后台现在直接衔接产品矩阵，再到案例；行业方案页、导航 / 页脚入口及案例复用图片保留。
+- 该段没有专用业务 JS；移除前后所有 `<script>` 字节哈希一致，保留本轮其他聊天“引入一位”等文案与已有首屏 / 视频 / 浅色主题改动。清理42个专属词条共84条翻译，所有共享词条值保留；三档宽度×三语9组通过，11个导航 / 方案URL实际200，控制台错误0。具体结果见 [当日交接](Develop_doc/交接记录_2026-12-08.md#移除重复的适用空间区块)。
+- `spaces.css` 当前含其他聊天未提交样式，本轮仅停止加载，保留文件供历史回退；不要删除 `assets/space-*.webp`，案例 / 导航等仍在使用。同步更新 README 与项目说明的页面顺序。
+- 修改前字节和被移除片段保存在 `D:/CodexData/temp/remove_spaces_20261208`，回退只恢复该段及其引用，不能整库或整文件回退覆盖其他聊天成果。无 API / 数据库 / 配置 / 依赖变化，未提交、推送或部署。
+
+### 2026-12-08 · Antigravity：首页首屏与联系区标题措辞优化（「配一位」→「引入一位」）
+
+- 将 `index.html` 首屏主标题与 `#contact` 联系区标题的「配一位」统一改为「引入一位」，`i18n.js` 同步补齐 `zh-HK` 与 `en`（`introduce an` / `Introduce an AI employee designed for continuous operations`），版本号刷新为 `i18n.js?v=20261208-1`。
+- `i18n.js` `node --check` 通过，全站 28 页 2,821 条 CJK 词条 `zh-HK` / `en` 缺失均为 0，无头 Chrome 复核多分辨率三语首屏对齐与零横向溢出；无 API/数据库/配置变更，未 commit/push/deploy。详见 `Develop_doc/交接记录_2026-12-08.md`。
+
+### 2026-12-07 · Antigravity：首页 `#moat` 融合进 `#capabilities` + 全页三语响应式标题与正文排版精修
+
+- **`#moat` 去重融合进 `#capabilities`**：移除与后文能力卡/交付流高度重复的 `#moat`（`.why-section`）区块及失效的 `.dashboard-ui`/`.why-*` CSS/JS，将其核心「全栈自研、一套系统完整负责」提炼为 `#capabilities` 顶部的 4 列横向架构导览条（`.pc-arch`：`大脑决策层`/`平台管理层`/`渲染交互层`/`终端硬件层` + `4合1` 交付标识），并把 03 多语言卡升级为支持真实点击切换普通话/粤语/English（含视区内轮播、悬停暂停与 reduced-motion 兼容）。
+- **全页三语标题与说明文案排版统一**：① 首屏 `.hero-lead` 宽度从 `430px` 放宽至 `min(760px, 52vw)`、行高调至 `1.65` 并以 `.t-clause` 句界保护，桌面两行完整成句、手机不断字，同时保留 `.hero-pio-wrap` 与顶部 Logo 左边线 `44px/20px` 精确对齐；② 移除 `#pain`、`#capabilities` 主标题与 10 张 `.pc-ctitle`、`#contact` 标题中的硬编码 `<br>`，统一全页区块标题为 `clamp(30px, 3.2vw, 50px)`（英文 `clamp(28px, 2.8vw, 44px)`）、容器 `1180px`、说明文案 `980px`（英文 `880px`）+ `text-wrap: balance/pretty`，桌面主标题自然单行、390px 手机按逗号断行不拆词；③ 修复 `#contact` 被 `h3.text-4xl.font-sora` 放大的负字距溢出及 `.faq-heading` 英文 `nowrap` 碰撞。
+- **验证与状态**：`i18n.js` 补齐 23 条繁英词条，全站 28 页 2,821 条 CJK 词条 `zh-HK`/`en` 缺失均为 0；8 个外链 CSS 与 `index.html` 括号平衡及 JS 校验通过；无头 Chrome 实测 `2560/1920/1440/1280/1024/768/390 × 简/繁/英` 横向溢出均为 `0px`、零重叠裁切、03 多语点击切换通过并完成截图视觉验收；同步解冻 Windows `prefers-reduced-motion: reduce` 下被冻结的全部核心产品动效（`logo-cloud.css` 三排跑马灯、`backend.css` 正向飞轮光环、`capabilities.css`/`.js` 10 张能力演示卡、`product-matrix.css` / `aftercare.css` / `cases-showcase.css` / `spaces.css`），均保留离屏自动暂停并在无头 Chrome 模拟 `reduce` 下实测 Logo 跑马灯 600ms 位移 `-22.6 / +21 / -22.2px`、飞轮光环 `bcSpin` 实测旋转 `rotated: true`。无 API/数据库/配置变更，未 commit/push/deploy。详见 `Develop_doc/交接记录_2026-12-07.md`。
+
+### 2026-12-07 · Codex：三角色视频、首屏转场、标题与对齐修复
+
+- **保留现有设计**：早先 Juice 整体重设计已按用户要求撤回；本轮只修改首屏相关结构 / 样式 / 播放控制、标题词典、三组桌面角色媒体与小熊猫手机变体及文档，保留其他聊天的共享浅色背景和 1760 px 对齐工作。
+- **角色素材**：通过用户已连接的 ToDesk 在远端 UE 5.3 工程 `E:/Git/HuaShiKai/HuanZhen.uproject` 离线渲染。最终为科技服女角色 Kiko v07、西装男角色 Mike v14、原装 LesserPanda v15；旗袍 Qiu 已取消并移出网页资产，历史原片另存临时目录。三段桌面主片均为 1920×1080 / 30 fps / 240 帧 / 8 秒 / H.264 / 无音轨，正面膝盖以上，主体靠右。动作分别为腹前单手轻提示、双手讲解、小熊猫抬爪迎宾及侧向展示；Mike 校正头眼并铺满全程口型，小熊猫沿原装 Retarget / Groom / 颈部 LeaderPose，未修改生产角色原资产。
+- **小熊猫手机构图**：max-width:720px 改用同源 720×1560、8 秒 / 240 帧的手机变体，角色保持原比例和原动作，口眼置于正文上方；背景仅取原图无人区域，下沿柔和渐隐。桌面三片字节不变。两个手机文件为 assets/hero-lesser-panda-mobile.mp4 / .webp。
+- **`index.html` 首屏交互**：移除商业综合体 / 政务大厅 / 展厅导览胶囊，保留三组自动对话。两层视频由同一媒体时钟驱动，下一层播放并提交首帧后交叉淡入，旧层全程覆盖至淡入结束；普通 560 ms，reduced-motion 120 ms。离屏 / 隐藏暂停并恢复当前时间，失败跳过及有界重试。移除会在滚动时露黑的媒体向上百分比视差及缩小入场。男角色和小熊猫 URL 带版本 query，避免旧片缓存。
+- **标题与排版**：左侧标题 / 说明 / CTA 作为整体垂直居中；按用户最新要求改为与顶部 Logo 左边线对齐，采用导航同款 clamp(20px, 3.6vw, 44px) padding，并取消 Hero 的 1760 px 内层上限。下方模块的边线规则保留。标题两行为“给你的服务空间，”和“配一位 持续在线 的AI虚拟员工。”，每条保持单行；`i18n.js` 同步繁体与英文，标题按真实可用宽度自适应缩小。补回 Why Us 原手机 padding，解决旧高优先级 40 px 规则造成的手机错位。
+- **验证及交付**：三片连续源帧、PNG CRC、完整 8 秒嘴部 / 身体检查、ffprobe、严格解码及 faststart 已通过，Mike / Panda 最后一秒仍有张合；控制器的首帧门控、淡入覆盖、离屏恢复、过期回调、BFcache 和失败恢复检查通过。标题与对齐已在 390 / 768 / 1440 / 1920 / 2560 及三语言检查；新三角色组合的最后网页播放复核结果统一记录于当日交接。无新增 API / 数据库 / SQL / 依赖 / 环境变量；未提交、推送或部署，预览仍为 `http://localhost:4181/`。
+- **远端交付**：ToDesk 已将最终10文件包传至 `E:/Git/HuaShiKai/HeroVideo_20261207/hero_delivery_20261207`，传输成功，三主片与手机适配目录已实际打开核对。
+- **回退与接手**：本轮最终媒体替换前的 `index.html` / `i18n.js` 和旧片按哈希备份于 `D:/CodexData/temp/hero_site_before_final_media_20261207`。更早的转场和对齐基线在 `D:/CodexData/temp/hero_transitions_20261207`。不得整库 reset 或暂存其他聊天的未提交工作；完整制作版本、文件字节 / 哈希、远端位置及实际网页结果见 [当日交接](Develop_doc/交接记录_2026-12-07.md) 与 [项目说明](Develop_doc/项目说明.md#46-首页角色视频与标题)。
+
+### 2026-12-07 · Antigravity：首页 `#pain` 宽屏对齐修复 + 首屏外全页统一共享浅色背景
+
+- **`#pain` 宽屏对齐修复**：根因为 `#pain` 内 `.service-scene-wrap` 带有 `.max-w-7xl`，被 `section > .max-w-7xl { max-width: none; }` 覆盖且缺少 `max-width: 1760px; margin: 0 auto;`。已改为 `.service-scene-wrap` 统一 `1760px` 居中、移除 `#serviceScene` 冗余类名、`.service-scroll-grid` 改 `width: 100%`、水印 `left: 0`，并将 `#moat` 左右内边距对齐为对称 `40px`。
+- **首屏外统一共享浅色背景与 5 个深色板块转浅色**：在 `index.html` 顶层挂载唯一全局固定浅色 Grainient 背景 `#homeLightCanvas`（WebGL 上下文从 11 个降至 1 个），移除各区块独立 `.grainient-bg` 与 `.has-grainient`，将 `#pain`、`#backend`、`#spaces`、`#cases`、`#logoCloud` 全面转为高对比浅色主题（无 `backdrop-filter`），并让全部 11 个首屏以下板块（含 `#moat`/`#capabilities`/`#products`/`#aftercare`/`#contact`/`.faq-section`）透明共用同一浅色背景；`#hero` 与 `#site-footer` 位于 `z-index: 2` 保持完整深色。
+- **`#pain` 5 步视觉去“AI 味”精修重构（`service-scene.css` / `service-scene.js` v3）**：彻底去除统一 SaaS 看板外壳、脉冲绿点、紫色胶囊堆砌与“输入→连线→输出”套路，以 95% 中性建筑色 + 5% 品牌紫点睛为 5 步定制互不重复的实体/编辑媒介——01 全出血实景空间画框（商业/政务/交通实景 + 原位空间落点与导视卡片）、02 瑞士排印耗时标尺对比（`00:08→00:54` 5 步细灰标尺 vs `1.2s` 双层 SVG 声波细带与口语大字）、03 冷文字信息屏 vs 暖白影棚半身数字人双联构图、04 物理窄边大屏硬件视窗（左侧同步口播 + 右侧瑞士导视路线/护照窗口标牌/航显席位板）、05 水平飘过原声流 → 3 行瑞士建筑需求账本；同步补齐 79 条 v3 文案三语。
+- **验证与状态**：`service-scene.js`/`i18n.js` `node --check` 通过，`service-scene.css`（212/212）与 `index.html` `<style>`（1310/1310）及 6 个 CSS 花括号全平衡，全站 28 页 2,844 条词条 `zh-HK`/`en` 缺失均为 0；无接口/配置影响，未 commit/push/deploy。详见 `Develop_doc/交接记录_2026-12-07.md`。
+
+### 2026-12-03 · Antigravity：全站视觉统一、动效交互升级、内容打磨与 Lenis 惯性滚动恢复
+
+按全方位审计清单完成了首页与全站子页的四批优化，并在 `http://localhost:4181/` 提供无缓存实时预览：
+
+- **内容硬伤修复与口吻优化**：修复首页 FAQ `AvatarX` → `幻真`、CMS 数据周期（`14 日交互量，日均 80.1 次`）、`#pain` 第 5 点 `XX城`/繁体混入、`news.html` `中国港城` → `中港城与朗壹中心`、页脚 `© 2026`；替换 `#capabilities` 卡片 01 与 `#backend` 原生 Emoji 为 Lucide 图标；精简 `news.html` 重复导读并调整 `cases.html` 与 `detail-page.js` 叙事重心，保持事实边界的同时去除过度防御口吻。
+- **深色体系与转化闭环**：重写深色企业级 `contact.html`（新增 `contact.css`/`contact.js`，支持 `?topic=` 参数预填、多选方向、校验与需求摘要生成/复制）和深色 `about.html`；全站统一 `#bd00ff → #7000ff` 主色与 `Sora` 字体，收紧子页 `100dvh` 首屏；页脚统一 `#08090c` 与 `1760px` 宽版；深色页滚动时顶部导航自动呈现磨砂衬底（`.nav-dark-scrolled`）；Mega Menu 预览改为交叉淡入；FAB 按钮增加开合旋转与错落入场；默认语言改由 `navigator.languages` 瞬时判定。
+- **首页与子页交互升级**：首页 Hero 新增次级 CTA 与 3 场景交互对话切换；`#backend` 灰色骨架升级为 3-Tab 真实感 CMS 工作台与同步联动飞轮；`#spaces` 5 张大卡接通方案详情页；`#cases` 桌面叠层增加滚动景深缩放；`#aftercare` 进度条改 GPU `scaleX()` 步进绘制并支持点击/键盘切换；移除 `#moat-legacy` 死代码、`product-matrix.css`/`recognition.css` 在 Grainient 上的 `backdrop-filter`、`#contact` 装饰光球；`#mouseGlow` 改 GPU `translate3d()`、`#logoCloud` 离屏暂停；`products.html` 新增 30 秒交互选型器，20 个详情页新增吸顶 Scroll-Spy 目录条，`news.js` 支持 `startViewTransition` 平滑筛选。
+- **实测回归即时回修（3 项）**：① 恢复首页及 `site.js` 全站 Lenis 垂直惯性滚动与视差（移除 Windows 系统动画关闭时触发的 `prefersReducedMotion` 门控）；② 恢复首屏 `#heroChat` 气泡逐条弹出、3 场景自动轮播以及 `bc-wheel`/`aftercare`/仪表盘等交互演示的动态播放；③ 修复 `site.css` 中 `.mega-preview-card.active` 覆盖父级 `visibility`/`pointer-events` 导致的屏幕中上方幽灵悬停误触顶部 Mega Menu 展开问题，并增加收起态全子元素禁穿透保护。
+- **`about-background.html` 单页深度重构**：按逐页打磨计划重写 `about-background.html` / `about-background.css` / `about-background.js`（并同步 49 条 `zh-HK`/`en` 译文至 `i18n.js`）：① 12 块去重重组为 9 块（合并价值观与 4 条信念为“X 胜过 Y”划线对比卡、合并交付方法与 4 类交付物为 4 步进度轨、将四项能力改为大脑/形象/运营/身体 4 层交互结构图、将 5 职能改为围绕中心 AI 员工的环形交互图）；② 首屏换用 UE 数字人立绘 `avatar-2_half-clean.png` 与双 CTA，撤除与首页重复的头图与 3 张空场示意图；③ 数据条改为 4 项可核实产品事实（4 层/3 类/3 种/1 套）+ 计数动效，背书区压缩资质卡并引入信和集团公开项目锚点；④ 新增 GSAP ScrollTrigger 驱动的历程时间线绘制、交付进度轨、使命金句逐字点亮、首屏视差、磁吸按钮及组内错落入场，全页品牌色统一为 `#bd00ff → #7000ff`。验证 `node --check`、CSS 括号平衡及全站 `zh-HK`/`en` 缺失均为 0。
+- **验证与交付状态**：13 个 JS/MJS 通过 `node --check`，`index.html` 内联脚本通过 `vm.Script` 校验，16 个 CSS 花括号配对通过，28 个 HTML 本地静态资源缺失为 0，2,861 条 CJK 词条补齐至 `i18n.js` `zh-HK`/`en` 缺失均为 0。无 API/数据库/部署配置变更；全部改动仍在本地工作树，尚未 commit、push 或 deploy。详见 `Develop_doc/交接记录_2026-12-03.md`。
+
+### 2026-08-27 · Codex：最终响应式、语义与全量验证收口
+
+内容扩充完成后，本轮对窄屏布局、长英文、证据语义和 5 个 About 详情包装页做了最后收口，并把此前“仍在进行”的验证状态更新为实际完成结果。
+
+- **12 列网格与媒体比例**：`catalog.css` 为 Solutions 的 12 列场景父网格显式设置 `column-gap: 0`，避免全宽场景行叠加父级列间距；场景媒体改用适合长内容的 `aspect-ratio: auto`。`news.css` 保留桌面 12 列跨度和 16:9 新闻媒体比例，手机单列时将 news/thread 两个网格的 `column-gap` 清零。
+- **Cases 小屏顺序**：宽屏反向 dossier 的图片 `order: 2` 只在宽屏使用；进入窄屏前复位为 `order: 0`，随后再折叠单列，避免图片覆盖正文或视觉顺序与 DOM 阅读顺序冲突。
+- **长文本窄屏修复**：About 的英文 stat 在手机断点缩小字号并允许 `overflow-wrap:anywhere`；Sino 证据来源链接在小屏取消 `white-space: nowrap`，允许长链接文案安全换行。最终重新检查时两处均无内部裁切。
+- **About 包装页补齐样式**：`about-agent.html`、`about-avatar.html`、`about-cms.html`、`about-hardware.html`、`about-mission.html` 已使用完整详情壳层并显式加载 `detail-page.css?v=20260827-3`，不再出现有正文但缺详情样式的页面。
+- **Sino 原生语义**：公开事实 ledger 从无语义容器改为原生 `<ul>` / `<li>`；CSS 保留桌面三列事实、内容、证据状态呈现，小屏折叠单列。
+- **最终验证范围**：25 个重构目标页包括 About、News、Products、Solutions、Cases 五个主页面，5 个产品、6 个方案、4 个案例和 5 个 About 分型详情页。25 页 HTML validate 错误为 0；Products、Solutions、Cases、About、News、Sino 六个代表页面 axe 各为 0；25 页英文正文与 `<head>` 的 CJK 残留均为 0。
+- **资源与手机扫描**：25 个目标页加首页共 26 页静态资源缺失为 0；35 项 HTTP 资源失败为 0；390px 对 25 个目标页逐页扫描，除产品职责表有意横向滚动外，没有内部裁切。
+- **影响与交付状态**：没有 API、数据库、SQL、依赖、构建脚本、环境变量或部署配置变化。本轮所有页面、样式、脚本、素材和文档仍未 commit、未 push、未建 PR、未 deploy。
+
+### 2026-08-27 · Codex：内容扩充与差异化详情分型
+
+用户反馈第一轮核心子页内容仍偏少，而且详情页结构过于相似。本轮保留深色企业视觉与统一导航，但重新按“用户为什么进入这页、需要做什么决策”组织内容，不再让所有页面重复同一套摘要、三段故事和落地要点。
+
+- **产品总览扩充**：`products.html` 从产品卡目录扩展为一套完整服务体系，增加幻真/CMS/线上与现场终端的职责关系、配置如何到达现场、三种终端的适用方式、产品组合模式、采购前问题、五类可执行交付物和试点至扩展路径。
+- **方案总览扩充**：`solutions.html` 补充共同服务底座、六类场景的旅程/内容/治理细节、人工接力与权限边界、六阶段交付路径、首次方案会资料清单和场景准备度说明。六个行业入口共享能力底座，但正文不再只是替换行业名称。
+- **案例总览扩充**：`cases.html` 增加公开可核验项目、项目实践、场景方法三级证据说明；信和项目展开公开事实记录与证据含义，天津消防、博物馆/展馆、景区游客中心分别用项目实践或场景蓝图描述；另补充交付复盘、试点到复制的三道判断和沟通材料清单。
+- **十类详情分型**：`detail-page.js` 新增 `DETAIL_VARIANTS` 与对应渲染逻辑。幻真用 `capability`，CMS 用 `operations`；Nano、Pro、Robo 分别使用 `hardware-nano`、`hardware-pro`、`hardware-robo`；商业综合体/酒店使用 `journey`，政务/金融使用 `governance`，文旅/展陈使用 `experience`；信和公开项目使用 `dossier`，天津消防使用 `retrospective`，博物馆与景区使用 `blueprint`；5 个旧 About 能力页使用 `about` 协作结构。
+- **页面结构差异**：不同分型分别使用能力层、运营循环、近场任务、远近视距、移动路线、用户旅程、治理链、体验章节、公开事实档案、已知/未知复盘、场景蓝图与协作地图等内容结构。15 个主要详情页实测各有 9 至 10 个语义区块，中文内容为 1111 至 1636 字。
+- **About/News 补充**：`about-background.html` 增加“需求如何转成可运营服务”、参与角色、五类专业协同和四类项目交付物；`news.html` 增加阅读路径、三条主题脉络、来源与事实边界、媒体可沟通资料范围及来信建议。
+- **证据边界不放宽**：信和页面继续只写公开来源能证明的事实；天津消防不增加未经公开验证的规模或成效；博物馆/展馆、景区游客中心继续明确为场景方法；所有通用空间图和生成图仍是示意，不作为现场证据。
+- **响应式修复**：`catalog.css` 为扩充后的产品架构、组合、方案旅程、案例档案、表格和准备度模块补齐 1180/900/760/520 等断点；`detail-page.css` 为各分型的 hero、能力层、治理链、体验章节、路线、档案和蓝图结构补齐单列与窄屏规则。
+- **本轮实际验证**：目标 HTML 已通过 validate；15 个主要详情页逐页统计为 9 至 10 个区块、1111 至 1636 字，并在 390px 视口逐页验证无横向溢出。
+- **影响与状态**：本轮没有新增或修改 API、数据库、SQL、依赖、构建脚本、环境变量或部署配置。所有变化仍未 commit、未 push、未建 PR、未 deploy。
+
+### 2026-08-27 · Codex：首屏缺图修复与核心内容体系重构
+
+用户要求用 TasteSkill 的 `design-taste-frontend` 设计方法优化官网，并把关于、新闻、产品矩阵、解决方案和落地案例一起重做。本轮采用克制的深色企业科技方向，内容强调任务、交付边界与证据，不使用无依据的营销指标。
+
+- **首屏缺图根因与修复**：原首页引用 `StartRoom_Post.0180.png`，同类 mega menu 和详情图还引用 `TakePhotos*.png`、`20240923-181914.png`；这些源渲染图被 `.gitignore` 排除，从 GitHub fresh clone 后不存在。新增应纳入版本控制的 `assets/hero-virtual-employee.webp`，并把首页、关于页、共享 mega menu 与详情数据改为仓库内稳定资源；21 个目标页的本地引用检查当前 `missing=0`。
+- **生成图片披露**：首屏 WebP 由内置图像生成能力制作，提示方向为“现代商业服务空间、AI 虚拟员工位于画面右侧、左侧保留深色文案空间、克制紫青光、不含文字/Logo/霓虹赛博朋克元素”。最终文件为 1672×941 的 `assets/hero-virtual-employee.webp`。它只作为产品能力和场景示意，不代表任何客户现场。
+- **关于与新闻**：`about-background.html` 配套新增 `about-background.css`、`about-background.js`，重组公司背景、原则、使命、能力与 CTA；`news.html` 配套新增 `news.css`、`news.js`，加入非对称头图、筛选与动态数量反馈。`recognition-news.js` 的 6 条占位内容已替换为可回溯的公开报道和公司新闻链接。
+- **三类总览**：重写 `products.html`、`solutions.html`、`cases.html`，新增共享 `catalog.css`、`catalog.js`。产品页按幻真、CMS、Nano、Pro、Robo 组织；方案页按商业综合体、政务、文旅、展陈、酒店、金融组织；案例页明确区分公开项目、项目实践和可复用场景方法。
+- **15 个详情页（首轮基线）**：5 个产品、6 个方案、4 个案例详情 HTML 先统一使用 `theme-dark detail-page` 壳层，正文收敛到 `detail-page.js` 的结构化数据，基础样式收敛到新 `detail-page.css`，并删除无来源的成果数字与“后续替换真实数据”占位说明。其后的同日迭代已在本文件上方记录为十类差异化分型，不应再把这一首轮基线理解为同一套页面结构。
+- **公开证据边界**：`case-sino.html` 仅使用前海梦工场公开报道中能核实的中港城、朗壹中心及迎宾、导览、咨询信息，并保留外链；天津消防教育基地不写未经公开验证的成果，博物馆/展馆与景区游客中心明确为场景方法。`assets/space-*.webp` 均标注为示意图。
+- **三语与共享交互**：`i18n.js` 补齐新页面正文、替代文本和无障碍文案的香港繁体与英文。`site.js` / `site.css` 修复移动菜单与 FAB 的 `aria-expanded`、`aria-hidden`、`inert`、Escape 收起和键盘焦点，并在 reduced-motion 下跳过 Lenis/GSAP；语言切换会派发 `site-language-change` 供新闻数量同步更新。
+- **首轮验证状态**：`node --check detail-page.js`、`site.js`、`catalog.js`、`about-background.js`、`news.js` 均通过；首页、5 个总览/内容页和 15 个详情页共 21 页的本地资源引用检查 `missing=0`；桌面与手机代表页抽查均为 `broken image=0`、横向 `overflow=0`。当时尚未完成的 axe、英文与扩展页面验证，已由本文件上方“最终响应式、语义与全量验证收口”条目补齐。
+- **接口与交付状态**：没有新增或修改 API、数据库、SQL、依赖、权限、密钥、构建脚本或部署配置。当前本地静态服务为 `http://localhost:4181/`；本轮全部业务、素材与文档变化未提交、未推送、未建 PR、未部署。
+
+### 2026-08-27 · Codex：新电脑完整克隆与文档基线
+
+用户从另一台电脑迁移到本机继续维护官网。本轮将公开仓库完整克隆到 `D:\company_project\company_landing_page`，并按公司工作区规范建立标准文档入口；没有修改任何业务页面、样式、脚本、素材、依赖或部署配置。
+
+- **Git 基线**：远端为 `https://github.com/TaNet1/2077landingpage_demo.git`；分支 `main`；HEAD 与 `origin/main` 均为 `23553cfed2647d50499955560f2634a640e6f096`；完整历史 83 个提交，非浅克隆，无子模块。
+- **完整性验证**：`git fsck --full` 无错误；克隆后首次 `git status` 干净；9 个根级 JS/MJS 文件全部通过 `node --check`。
+- **文档变化**：新增 `Develop_doc/项目说明.md` 和 `Develop_doc/交接记录_2026-08-27.md`；同步纠正 README/HANDOFF 对 `.claude/launch.json` 端口、未挂载 recognition 模块和当前 Git 状态的描述。
+- **当时现状风险**：fresh clone 中有 8 个源渲染 PNG 被 `.gitignore` 排除但仍被首页、关于页、详情页或 mega menu 引用，因此浏览器会出现缺图；新闻仍有占位内容，联系表单没有提交逻辑。缺图和新闻占位已由本文件上方同日后续条目解决，联系表单仍是当前遗留项。
+- **接口/数据库/配置影响**：无 API、数据库、SQL、依赖、权限、密钥和运行配置变化；既有第三方 CDN 依赖不变。
+- **提交与部署**：上述文档变化尚未提交、未推送；未创建 PR，未启动部署。本轮没有执行 1440/768/390 浏览器视觉回归，因为业务代码与视觉资源未改。
 
 ### 2026-07-16 · Codex：capabilities 卡片 05-10 业务动画重做 + 卡片 02 传感器定稿
 

@@ -1,0 +1,244 @@
+/* ================= Service Scene (#pain) — Lightweight Open Swiss Editorial Ledger =================
+   Borderless, zero-card-box full-width horizontal typographic bands separated only by razor-thin
+   architectural hairlines over the shared light Grainient backdrop.
+   Fits cleanly in one viewport, zero visual overlap with #capabilities rounded Bento cards below.
+   Rules: NO backdrop-filter, letter-spacing >= 0, GPU-composited motion only. */
+
+#pain {
+    --ss-ink: #111215;
+    --ss-body: #464856;
+    --ss-muted: #656878;
+    --ss-num: rgba(17, 18, 21, 0.3);
+    --ss-hairline: rgba(17, 18, 21, 0.12);
+    --ss-accent: #7000ff;
+    --ss-accent-bright: #bd00ff;
+    --ss-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    padding: clamp(84px, 8vw, 124px) 40px clamp(68px, 6.5vw, 104px);
+}
+
+#pain .service-scene-wrap {
+    max-width: 1760px;
+    margin: 0 auto;
+}
+
+/* Open Editorial Header */
+#pain .ss-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 48px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(36px, 4vw, 56px);
+}
+#pain .ss-head-main {
+    max-width: 1180px;
+}
+#pain .service-eyebrow {
+    margin-bottom: 14px;
+    letter-spacing: 0.08em;
+}
+#pain .service-scene-title {
+    margin: 0;
+}
+#pain .ss-head-note {
+    margin: 0;
+    max-width: 520px;
+    font-size: clamp(14.5px, 1.02vw, 15.5px);
+    line-height: 1.7;
+    color: var(--ss-body);
+    letter-spacing: 0;
+    text-align: right;
+    text-wrap: balance;
+    word-break: auto-phrase;
+}
+
+/* Open Borderless 5-Row Architectural Ledger (NO card boxes, NO rounded containers) */
+#pain .ss-ledger {
+    border-top: 1px solid var(--ss-hairline);
+}
+#pain .ss-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 78px minmax(190px, 0.68fr) minmax(0, 1.62fr) minmax(220px, 0.78fr);
+    align-items: baseline;
+    gap: 12px clamp(24px, 2.8vw, 44px);
+    padding: clamp(24px, 2.3vw, 34px) 0;
+    border-bottom: 1px solid var(--ss-hairline);
+    transition: opacity 0.28s ease;
+}
+
+/* Animated violet ink sweep along top hairline on hover */
+#pain .ss-row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #bd00ff 0%, #7000ff 65%, transparent 100%);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.45s var(--ss-ease);
+    pointer-events: none;
+}
+
+/* Column 1: Oversized ultra-light Sora numeral */
+#pain .ss-num {
+    font-family: 'Sora', var(--font-main);
+    font-size: clamp(26px, 2.1vw, 34px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--ss-num);
+    font-variant-numeric: tabular-nums;
+    transition: color 0.28s ease, transform 0.32s var(--ss-ease);
+}
+
+/* Column 2: Assertive title */
+#pain .ss-title {
+    margin: 0;
+    font-family: 'Sora', var(--font-main);
+    font-size: clamp(20px, 1.48vw, 24px);
+    font-weight: 740;
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: var(--ss-ink);
+    transition: color 0.25s ease;
+}
+
+/* Column 3: Clean open editorial prose */
+#pain .ss-desc {
+    margin: 0;
+    font-size: clamp(14.5px, 1.04vw, 16px);
+    line-height: 1.72;
+    color: var(--ss-body);
+    letter-spacing: 0;
+    text-wrap: pretty;
+    word-break: auto-phrase;
+}
+
+/* Column 4: Right-aligned quiet contrast shift (Old -> New) */
+#pain .ss-shift {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    text-align: right;
+}
+#pain .ss-old {
+    color: var(--ss-muted);
+    font-weight: 500;
+    text-decoration: line-through;
+    text-decoration-color: rgba(132, 134, 148, 0.48);
+}
+#pain .ss-arrow {
+    color: var(--ss-accent);
+    font-family: 'Sora', var(--font-main);
+    font-weight: 760;
+    display: inline-block;
+    transition: transform 0.28s var(--ss-ease);
+}
+#pain .ss-new {
+    color: var(--ss-ink);
+    font-weight: 700;
+    transition: color 0.25s ease;
+}
+
+/* Peripheral focus spotlight on desktop hover (pure CSS, zero layout shift) */
+@media (hover: hover) and (pointer: fine) {
+    #pain .ss-ledger:hover .ss-row:not(:hover) {
+        opacity: 0.42;
+    }
+    #pain .ss-row:hover::before {
+        transform: scaleX(1);
+    }
+    #pain .ss-row:hover .ss-num {
+        color: var(--ss-accent);
+        transform: translateX(4px);
+    }
+    #pain .ss-row:hover .ss-new {
+        color: var(--ss-accent);
+    }
+    #pain .ss-row:hover .ss-arrow {
+        transform: translateX(4px);
+    }
+}
+
+/* English typography tuning */
+html[data-lang="en"] #pain .ss-row {
+    grid-template-columns: 72px minmax(190px, 0.78fr) minmax(0, 1.45fr) minmax(240px, 0.88fr);
+}
+html[data-lang="en"] #pain .ss-title {
+    font-size: clamp(18.5px, 1.35vw, 22px);
+    line-height: 1.26;
+}
+html[data-lang="en"] #pain .ss-head-note,
+html[data-lang="en"] #pain .ss-desc {
+    word-break: normal;
+}
+html[data-lang="en"] #pain .ss-desc {
+    font-size: 14.5px;
+    line-height: 1.65;
+}
+html[data-lang="en"] #pain .ss-shift {
+    font-size: 13px;
+}
+
+/* Tablet (<= 1160px): 2-line open editorial row */
+@media (max-width: 1160px) {
+    #pain .ss-head-note {
+        text-align: left;
+    }
+    #pain .ss-row,
+    html[data-lang="en"] #pain .ss-row {
+        grid-template-columns: 64px minmax(0, 1fr);
+        row-gap: 8px;
+        column-gap: 18px;
+        padding: 24px 0;
+    }
+    #pain .ss-num {
+        grid-row: 1 / span 3;
+        align-self: start;
+        padding-top: 2px;
+    }
+    #pain .ss-shift {
+        justify-content: flex-start;
+        text-align: left;
+        margin-top: 4px;
+    }
+}
+
+/* Mobile (<= 760px): crisp hairline vertical rhythm */
+@media (max-width: 760px) {
+    #pain {
+        padding: 68px 20px 60px;
+    }
+    #pain .ss-head {
+        margin-bottom: 28px;
+        gap: 14px;
+    }
+    #pain .ss-row,
+    html[data-lang="en"] #pain .ss-row {
+        grid-template-columns: 44px minmax(0, 1fr);
+        column-gap: 14px;
+        row-gap: 7px;
+        padding: 20px 0;
+    }
+    #pain .ss-num {
+        font-size: 22px;
+    }
+    #pain .ss-title {
+        font-size: 19px;
+    }
+    #pain .ss-desc {
+        font-size: 14.5px;
+        line-height: 1.68;
+    }
+    #pain .ss-shift {
+        font-size: 12.5px;
+    }
+}

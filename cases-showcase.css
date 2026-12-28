@@ -1,18 +1,18 @@
-/* ================= Landing Cases (#cases) - sticky proof stack =================
-   Adapted from the supplied landing-case demo. All selectors are scoped and
-   prefixed to avoid collisions with the legacy case grid and detail pages. */
+/* ================= Landing Cases (#cases) - light sticky proof stack =================
+   Shares the homepage's unified light Grainient backdrop (background: transparent).
+   Supports scroll-driven scale/dim depth recession via CSS vars --cs-scale/--cs-dim. */
 
-body > section#cases.has-grainient {
-    --cs-bg: #08090c;
-    --cs-card: #121318;
-    --cs-card-deep: #0e0f13;
-    --cs-border: rgba(255, 255, 255, 0.09);
-    --cs-border-strong: rgba(255, 255, 255, 0.16);
-    --cs-text: #f7f7f8;
-    --cs-body: #aaaab2;
-    --cs-muted: #73737d;
-    --cs-brand: #bd00ff;
-    --cs-cyan: #65d9f4;
+body > section#cases {
+    --cs-bg: transparent;
+    --cs-card: #ffffff;
+    --cs-card-deep: #f8f6fc;
+    --cs-border: rgba(23, 23, 26, 0.09);
+    --cs-border-strong: rgba(23, 23, 26, 0.16);
+    --cs-text: #17171a;
+    --cs-body: #55555e;
+    --cs-muted: #7c7c88;
+    --cs-brand: #8f16d2;
+    --cs-cyan: #0891b2;
     --cs-gradient: linear-gradient(135deg, #bd00ff 0%, #7000ff 100%);
     --cs-ease: cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
@@ -31,13 +31,13 @@ body > section#cases.has-grainient {
 }
 
 #cases .cs-head {
-    max-width: 980px;
-    margin-bottom: 76px;
+    max-width: 1180px;
+    margin-bottom: 68px;
 }
 
 #cases .cs-eyebrow {
     display: block;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     color: var(--cs-brand);
     font-size: 13px;
     font-weight: 700;
@@ -46,21 +46,35 @@ body > section#cases.has-grainient {
 }
 
 #cases .cs-title {
-    max-width: 900px;
-    margin: 0 0 24px;
+    max-width: 1180px;
+    margin: 0 0 20px;
     color: var(--cs-text);
-    font-size: clamp(36px, 4vw, 56px);
-    font-weight: 700;
-    line-height: 1.16;
+    font-size: clamp(30px, 3.2vw, 50px);
+    font-weight: 720;
+    line-height: 1.18;
     letter-spacing: 0;
+    text-wrap: balance;
+    overflow-wrap: break-word; word-break: auto-phrase;
 }
 
 #cases .cs-intro {
-    max-width: 850px;
+    max-width: 980px; word-break: auto-phrase;
     margin: 0;
     color: var(--cs-body);
-    font-size: 18px;
-    line-height: 1.8;
+    font-size: clamp(15.5px, 1.15vw, 18px);
+    line-height: 1.78;
+    text-wrap: pretty;
+}
+
+html[data-lang="en"] #cases .cs-title {
+    max-width: 1180px; word-break: normal;
+    font-size: clamp(28px, 2.8vw, 44px);
+    line-height: 1.14;
+}
+
+html[data-lang="en"] #cases .cs-intro {
+    max-width: 880px; word-break: normal;
+    line-height: 1.68;
 }
 
 #cases .cs-all {
@@ -105,28 +119,40 @@ body > section#cases.has-grainient {
 }
 
 #cases .cs-card {
+    --cs-scale: 1;
+    --cs-dim: 0;
     position: sticky;
-    top: calc(102px + var(--cs-index) * 14px);
+    top: calc(96px + var(--cs-index) * 16px);
     z-index: calc(2 + var(--cs-index));
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(520px, 1.1fr);
-    height: min(680px, calc(100vh - 126px));
-    min-height: 620px;
-    max-height: calc(100vh - 126px);
+    min-height: min(620px, calc(100vh - 132px));
     margin-bottom: 54px;
     overflow: hidden;
     border: 1px solid var(--cs-border);
     border-radius: 20px;
     background: var(--cs-card);
-    box-shadow: 0 -16px 52px rgba(0, 0, 0, 0.48), 0 30px 62px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 -10px 36px rgba(24, 16, 46, 0.06), 0 26px 60px -18px rgba(24, 16, 46, 0.16);
     isolation: isolate;
+    transform: scale(var(--cs-scale));
+    transform-origin: center top;
+}
+
+#cases .cs-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: rgba(24, 16, 46, 0.26);
+    opacity: var(--cs-dim);
+    pointer-events: none;
 }
 
 #cases .cs-media {
     position: relative;
     min-height: 100%;
     overflow: hidden;
-    background: #17181d;
+    background: #ece8f6;
 }
 
 #cases .cs-media img {
@@ -134,14 +160,14 @@ body > section#cases.has-grainient {
     height: 100%;
     object-fit: cover;
     object-position: center;
-    filter: brightness(0.68) saturate(0.8) contrast(1.08);
+    filter: brightness(0.92) saturate(0.95) contrast(1.04);
     transform: scale(1.015);
     transition: transform 8s ease-out, filter 0.7s var(--cs-ease);
 }
 
 #cases .cs-card:hover .cs-media img {
     transform: scale(1.065);
-    filter: brightness(0.76) saturate(0.95) contrast(1.08);
+    filter: brightness(0.98) saturate(1.04) contrast(1.04);
 }
 
 #cases .cs-media::after {
@@ -149,8 +175,8 @@ body > section#cases.has-grainient {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(90deg, rgba(8, 9, 12, 0.06) 48%, var(--cs-card) 100%),
-        linear-gradient(180deg, rgba(8, 9, 12, 0.1), rgba(8, 9, 12, 0.64));
+        linear-gradient(90deg, rgba(255, 255, 255, 0) 58%, var(--cs-card) 100%),
+        linear-gradient(180deg, rgba(15, 17, 23, 0.16) 0%, transparent 32%);
     pointer-events: none;
 }
 
@@ -163,9 +189,9 @@ body > section#cases.has-grainient {
     align-items: center;
     gap: 9px;
     padding: 9px 15px;
-    border: 1px solid rgba(255, 255, 255, 0.17);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 999px;
-    background: rgba(8, 9, 12, 0.76);
+    background: rgba(15, 17, 23, 0.74);
     color: #fff;
     font-size: 12px;
     font-weight: 650;
@@ -176,8 +202,8 @@ body > section#cases.has-grainient {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--cs-brand);
-    box-shadow: 0 0 12px rgba(189, 0, 255, 0.9);
+    background: #d96bff;
+    box-shadow: 0 0 10px rgba(189, 0, 255, 0.8);
 }
 
 #cases .cs-content {
@@ -185,15 +211,9 @@ body > section#cases.has-grainient {
     min-width: 0;
     min-height: 0;
     flex-direction: column;
-    padding: clamp(38px, 4vw, 66px);
-    overflow-y: auto;
-    scrollbar-width: none;
-    background:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.018), transparent 48%),
-        var(--cs-card);
+    padding: clamp(34px, 3.6vw, 58px);
+    background: var(--cs-card);
 }
-
-#cases .cs-content::-webkit-scrollbar { display: none; }
 
 #cases .cs-client {
     display: flex;
@@ -216,10 +236,10 @@ body > section#cases.has-grainient {
 
 #cases .cs-card-title {
     max-width: 760px;
-    margin: 0 0 34px;
+    margin: 0 0 28px;
     color: var(--cs-text);
-    font-size: clamp(28px, 2.6vw, 42px);
-    font-weight: 650;
+    font-size: clamp(26px, 2.5vw, 40px);
+    font-weight: 680;
     line-height: 1.2;
     letter-spacing: 0;
 }
@@ -227,8 +247,8 @@ body > section#cases.has-grainient {
 #cases .cs-story {
     position: relative;
     display: grid;
-    gap: 25px;
-    margin-bottom: 32px;
+    gap: 22px;
+    margin-bottom: 28px;
 }
 
 #cases .cs-story::before {
@@ -238,7 +258,7 @@ body > section#cases.has-grainient {
     bottom: 22px;
     left: 15px;
     width: 1px;
-    background: rgba(255, 255, 255, 0.09);
+    background: rgba(23, 23, 26, 0.1);
 }
 
 #cases .cs-node {
@@ -257,7 +277,7 @@ body > section#cases.has-grainient {
     place-items: center;
     border: 1px solid var(--cs-border-strong);
     border-radius: 50%;
-    background: #1b1c21;
+    background: var(--cs-card-deep);
     color: var(--cs-muted);
 }
 
@@ -270,15 +290,15 @@ body > section#cases.has-grainient {
 }
 
 #cases .cs-node.is-solution .cs-node-icon {
-    border-color: rgba(189, 0, 255, 0.44);
-    background: rgba(189, 0, 255, 0.12);
-    color: #edc4ff;
-    box-shadow: 0 0 18px rgba(189, 0, 255, 0.16);
+    border-color: rgba(189, 0, 255, 0.35);
+    background: rgba(189, 0, 255, 0.1);
+    color: var(--cs-brand);
+    box-shadow: 0 0 16px rgba(189, 0, 255, 0.14);
 }
 
 #cases .cs-node h4 {
     margin: 1px 0 7px;
-    color: #fff;
+    color: var(--cs-text);
     font-size: 15px;
     font-weight: 650;
 }
@@ -297,7 +317,7 @@ body > section#cases.has-grainient {
     justify-content: space-between;
     gap: 28px;
     margin-top: auto;
-    padding-top: 28px;
+    padding-top: 24px;
     border-top: 1px solid var(--cs-border);
 }
 
@@ -339,64 +359,59 @@ body > section#cases.has-grainient {
     padding: 12px 19px;
     border: 1px solid var(--cs-border-strong);
     border-radius: 999px;
-    color: #fff;
+    color: var(--cs-text);
+    background: #fff;
     font-size: 13px;
     font-weight: 650;
     text-decoration: none;
-    transition: border-color 0.35s var(--cs-ease), background 0.35s var(--cs-ease), transform 0.35s var(--cs-ease);
+    transition: border-color 0.35s var(--cs-ease), background-color 0.35s var(--cs-ease), color 0.35s var(--cs-ease), transform 0.35s var(--cs-ease);
 }
 
 #cases .cs-detail:hover {
-    border-color: rgba(189, 0, 255, 0.5);
-    background: rgba(189, 0, 255, 0.12);
+    border-color: rgba(189, 0, 255, 0.48);
+    background: rgba(189, 0, 255, 0.07);
+    color: var(--cs-brand);
     transform: translateY(-2px);
 }
 
 @media (min-width: 961px) {
-    html[data-lang="en"] #cases .cs-content { padding: 48px 54px; }
-    html[data-lang="en"] #cases .cs-card-title {
-        margin-bottom: 26px;
-        font-size: clamp(28px, 2.25vw, 36px);
-    }
-    html[data-lang="en"] #cases .cs-story { gap: 20px; margin-bottom: 24px; }
+    html[data-lang="en"] #cases .cs-content { padding: 44px 50px; }
+    html[data-lang="en"] #cases .cs-card-title { margin-bottom: 24px; font-size: clamp(26px, 2.2vw, 34px); }
+    html[data-lang="en"] #cases .cs-story { gap: 18px; margin-bottom: 22px; }
     html[data-lang="en"] #cases .cs-node p { font-size: 13.5px; line-height: 1.62; }
-    html[data-lang="en"] #cases .cs-result { padding-top: 24px; }
+    html[data-lang="en"] #cases .cs-result { padding-top: 22px; }
 }
 
 @media (max-width: 1180px) {
     #cases .cs-card {
-        grid-template-columns: minmax(0, 0.82fr) minmax(500px, 1.18fr);
-        height: min(680px, calc(100vh - 126px));
-        min-height: 610px;
+        grid-template-columns: minmax(0, 0.82fr) minmax(480px, 1.18fr);
     }
-    #cases .cs-content { padding: 42px; }
-    #cases .cs-card-title { margin-bottom: 26px; }
-    #cases .cs-story { gap: 20px; margin-bottom: 26px; }
+    #cases .cs-content { padding: 38px; }
 }
 
 @media (max-width: 960px) {
-    body > section#cases.has-grainient { padding: 96px 28px 110px; }
+    body > section#cases { padding: 96px 28px 110px; }
     #cases .cs-head { margin-bottom: 56px; }
     #cases .cs-card {
         position: relative;
         top: auto;
         grid-template-columns: 1fr;
-        height: auto;
         min-height: 0;
-        max-height: none;
         margin-bottom: 28px;
+        transform: none !important;
     }
+    #cases .cs-card::after { display: none; }
     #cases .cs-media { min-height: 360px; }
     #cases .cs-media::after {
-        background: linear-gradient(180deg, rgba(8, 9, 12, 0.08) 42%, var(--cs-card) 100%);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 48%, var(--cs-card) 100%);
     }
     #cases .cs-result { align-items: center; }
 }
 
 @media (max-width: 640px) {
-    body > section#cases.has-grainient { padding: 78px 20px 86px; }
-    #cases .cs-title { font-size: 36px; }
-    #cases .cs-intro { font-size: 16px; line-height: 1.72; }
+    body > section#cases { padding: 78px 20px 86px; }
+    #cases .cs-title { font-size: clamp(28px, 7.6vw, 34px); }
+    #cases .cs-intro { font-size: 15.5px; line-height: 1.72; }
     #cases .cs-card { border-radius: 16px; }
     #cases .cs-media { min-height: 260px; }
     #cases .cs-scenario { top: 18px; left: 18px; }
@@ -409,11 +424,5 @@ body > section#cases.has-grainient {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #cases .cs-media img,
-    #cases .cs-all,
-    #cases .cs-detail,
-    #cases .cs-all svg,
-    #cases .cs-detail svg {
-        transition: none;
-    }
+    #cases .cs-media img { transition-duration: 0.25s; }
 }

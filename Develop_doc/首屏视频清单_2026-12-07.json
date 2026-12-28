@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "status": "ready_local_preview",
+  "source_project": "E:/Git/HuaShiKai/HuanZhen.uproject",
+  "remote_output_directory": "E:/Git/HuaShiKai/HeroVideo_20261207",
+  "characters": [
+    {
+      "role": "Kiko",
+      "base": "hero-female-tech",
+      "source_archive": "Kiko_final_8s_v07.zip",
+      "source_frame_first": 284,
+      "source_frame_last": 523,
+      "gesture": "腹前单手轻提示",
+      "cache_query": "",
+      "files": [
+        {
+          "path": "assets/hero-female-tech.mp4",
+          "bytes": 1100355,
+          "sha256": "6e76831d5dee33c6d6e4f502fe22214d2c3422d7d58b1573998cbf94c5fd560e"
+        },
+        {
+          "path": "assets/hero-female-tech.webp",
+          "bytes": 59178,
+          "sha256": "126064c0a9e853aedd20b0694e23f327338e3cf158b2702ca41f126871b86bf7"
+        }
+      ]
+    },
+    {
+      "role": "Mike",
+      "base": "hero-male-suit",
+      "source_archive": "Mike_final_8s_v14.zip",
+      "source_frame_first": 32,
+      "source_frame_last": 271,
+      "gesture": "双手讲解并回收",
+      "cache_query": "?v=20261207-v14",
+      "files": [
+        {
+          "path": "assets/hero-male-suit.mp4",
+          "bytes": 943158,
+          "sha256": "c60960582b7188af9f52531c99eb0ab5dadf4f9c0c310339fd7a6baad0a8f7af"
+        },
+        {
+          "path": "assets/hero-male-suit.webp",
+          "bytes": 37410,
+          "sha256": "a030b62abe16b960fcdea2d054ae234d24b0f0a2572c0812b405776eb7b99dad"
+        }
+      ]
+    },
+    {
+      "role": "LesserPanda",
+      "base": "hero-lesser-panda",
+      "source_archive": "Panda_final_8s_v15.zip",
+      "source_frame_first": 32,
+      "source_frame_last": 271,
+      "gesture": "抬爪迎宾、侧向展示与双掌展开",
+      "cache_query": "?v=20261207-v15",
+      "files": [
+        {
+          "path": "assets/hero-lesser-panda.mp4",
+          "bytes": 1552644,
+          "sha256": "c7e9d81b84e7d1ff3b9cab43efeb101a1df6ee878373d3c3f4b35e5379ef3d9f"
+        },
+        {
+          "path": "assets/hero-lesser-panda.webp",
+          "bytes": 68470,
+          "sha256": "d21dd105838c79fb4d4e8fb9bda76a2f73da34724c30a35351744ed876415b29"
+        }
+      ]
+    }
+  ],
+  "video_spec": {
+    "width": 1920,
+    "height": 1080,
+    "frames": 240,
+    "fps": 30,
+    "duration_seconds": 8,
+    "codec": "H.264 High level 4.1",
+    "pixel_format": "yuv420p",
+    "audio_streams": 0,
+    "faststart": true
+  },
+  "validation": {
+    "source_zip_and_png_crc": "passed",
+    "full_8_second_face_mouth_body_review": "passed",
+    "strict_decode": "passed",
+    "inline_script_parse": "2/2 passed",
+    "i18n_node_check": "passed",
+    "controller_behavior_checks": "passed",
+    "final_browser_verification": {
+      "date": "2026-12-07",
+      "baseUrl": "http://localhost:4181/index.html",
+      "sourceCodeChangedByThisValidation": false,
+      "status": "passed",
+      "mobileContinuousPlayback": {
+        "viewport": [
+          390,
+          844
+        ],
+        "durationMs": 24514,
+        "samples": 1429,
+        "minVisibleDecodedCoverage": 1,
+        "fadeSamples": 60,
+        "transitions": 3,
+        "maxSimultaneousDecoding": 2,
+        "activeSources": [
+          "http://localhost:4181/assets/hero-female-tech.mp4",
+          "http://localhost:4181/assets/hero-male-suit.mp4?v=20261207-v14",
+          "http://localhost:4181/assets/hero-lesser-panda-mobile.mp4?v=20261207-v15m1"
+        ],
+        "sceneOrder": [
+          "hero-female-tech.mp4",
+          "hero-male-suit.mp4",
+          "hero-lesser-panda-mobile.mp4",
+          "hero-female-tech.mp4"
+        ],
+        "metadata": {
+          "http://localhost:4181/assets/hero-female-tech.mp4": {
+            "width": 1920,
+            "height": 1080
+          },
+          "http://localhost:4181/assets/hero-male-suit.mp4?v=20261207-v14": {
+            "width": 1920,
+            "height": 1080
+          },
+          "http://localhost:4181/assets/hero-lesser-panda-mobile.mp4?v=20261207-v15m1": {
+            "width": 720,
+            "height": 1560
+          }
+        },
+        "mediaErrors": [],
+        "effectiveVisibleReadinessViolations": 0,
+        "maxMediaGaps": {
+          "top": 0,
+          "bottom": 0
+        },
+        "firstFadeFrames": [
+          {
+            "atMs": 5913,
+            "src": "http://localhost:4181/assets/hero-male-suit.mp4?v=20261207-v14",
+            "readyState": 4,
+            "width": 1920,
+            "height": 1080,
+            "time": 0.051769,
+            "opacity": 0.00193478
+          },
+          {
+            "atMs": 13363,
+            "src": "http://localhost:4181/assets/hero-lesser-panda-mobile.mp4?v=20261207-v15m1",
+            "readyState": 4,
+            "width": 720,
+            "height": 1560,
+            "time": 0.05116,
+            "opacity": 0.00195554
+          },
+          {
+            "atMs": 20813,
+            "src": "http://localhost:4181/assets/hero-female-tech.mp4",
+            "readyState": 4,
+            "width": 1920,
+            "height": 1080,
+            "time": 0.051154,
+            "opacity": 0.00195578
+          }
+        ]
+      },
+      "coverageMethod": "Sort video layers by z-index and compute each layer's effective alpha after higher layers. Count only layers with readyState >= 2 and videoWidth > 0 toward visible decoded coverage; fully occluded standby reloads contribute zero.",
+      "mobileLanguageChecks": [
+        {
+          "lang": "zh-CN",
+          "pandaCurrentlyActive": true,
+          "src": "http://localhost:4181/assets/hero-lesser-panda-mobile.mp4?v=20261207-v15m1",
+          "title": {
+            "text": "给你的服务空间，\n配一位 持续在线 的AI虚拟员工。",
+            "fontSize": "22px",
+            "top": 295.984375,
+            "bottom": 345.234375,
+            "lineCount": 2,
+            "eachLineOne": true
+          },
+          "left": 20,
+          "logoLeft": 20,
+          "centerDelta": 0,
+          "mediaGap": {
+            "top": 0,
+            "bottom": 0
+          },
+          "pageOverflow": 0
+        },
+        {
+          "lang": "zh-HK",
+          "pandaCurrentlyActive": true,
+          "src": "http://localhost:4181/assets/hero-lesser-panda-mobile.mp4?v=20261207-v15m1",
+          "title": {
+            "text": "為你的服務空間，\n配一位 持續在線 的AI虛擬員工。",
+            "fontSize": "22px",
+            "top": 295.984375,
+            "bottom": 345.234375,
+            "lineCount": 2,
+            "eachLineOne": true
+          },
+          "left": 20,
+          "logoLeft": 20,
+          "centerDelta": 0,
+          "mediaGap": {
+            "top": 0,
+            "bottom": 0
+          },
+          "pageOverflow": 0
+        },
+        {
+          "lang": "en",
+          "pandaCurrentlyActive": true,
+          "src": "http://localhost:4181/assets/hero-lesser-panda-mobile.mp4?v=20261207-v15m1",
+          "title": {
+            "text": "For your service space,\nadd an always-on AI virtual employee.",
+            "fontSize": "17.72px",
+            "top": 218.578125,
+            "bottom": 258.265625,
+            "lineCount": 2,
+            "eachLineOne": true
+          },
+          "left": 20,
+          "logoLeft": 20,
+          "centerDelta": 0,
+          "mediaGap": {
+            "top": 0,
+            "bottom": 0
+          },
+          "pageOverflow": 0
+        }
+      ],
+      "mobileVideoBounds": [
+        {
+          "src": "http://localhost:4181/assets/hero-lesser-panda-mobile.mp4?v=20261207-v15m1",
+          "topGap": 0,
+          "bottomGap": 0,
+          "leftGap": 0,
+          "rightGap": 0,
+          "objectFit": "cover"
+        },
+        {
+          "src": "http://localhost:4181/assets/hero-female-tech.mp4",
+          "topGap": 0,
+          "bottomGap": 0,
+          "leftGap": 0,
+          "rightGap": 0,
+          "objectFit": "cover"
+        }
+      ],
+      "mobilePandaVisualReview": {
+        "screenshotState": {
+          "src": "http://localhost:4181/assets/hero-lesser-panda-mobile.mp4?v=20261207-v15m1",
+          "time": 1.200911,
+          "readyState": 4,
+          "width": 720,
+          "height": 1560,
+          "opacity": "1"
+        },
+        "eyesAndMouthClear": true,
+        "observations": [
+          "The mobile variant is rendered as 720x1560 and keeps the panda head above the central title group.",
+          "In the inspected Chinese screenshot the eye centers are approximately y=170px and the mouth approximately y=200px; these are manual image observations, not automated landmark measurements.",
+          "The highest title is English at y=218.578125px. Chinese and Traditional Chinese titles begin at y=295.984375px. Eyes and mouth remain above all three title positions.",
+          "English may overlap the lower chin/body area, but neither eyes nor mouth is covered."
+        ]
+      },
+      "cross720Breakpoint": {
+        "before": {
+          "viewport": 390,
+          "active": "http://localhost:4181/assets/hero-male-suit.mp4?v=20261207-v14",
+          "activeTime": 2.047199,
+          "standby": "assets/hero-lesser-panda-mobile.mp4?v=20261207-v15m1",
+          "standbyCurrentSrc": "http://localhost:4181/assets/hero-lesser-panda-mobile.mp4?v=20261207-v15m1",
+          "ready": 4
+        },
+        "above720": {
+          "viewport": 721,
+          "active": "http://localhost:4181/assets/hero-male-suit.mp4?v=20261207-v14",
+          "activeTime": 3.175695,
+          "standby": "assets/hero-lesser-panda.mp4?v=20261207-v15",
+          "standbyCurrentSrc": "http://localhost:4181/assets/hero-lesser-panda.mp4?v=20261207-v15",
+          "ready": 4,
+          "waitedMs": 0
+        },
+        "at720": {
+          "viewport": 720,
+          "active": "http://localhost:4181/assets/hero-male-suit.mp4?v=20261207-v14",
+          "activeTime": 4.363103,
+          "standby": "assets/hero-lesser-panda-mobile.mp4?v=20261207-v15m1",
+          "standbyCurrentSrc": "http://localhost:4181/assets/hero-lesser-panda-mobile.mp4?v=20261207-v15m1",
+          "ready": 4,
+          "waitedMs": 0
+        },
+        "activeClipPreserved": true,
+        "observations": [
+          "390px preload uses hero-lesser-panda-mobile.mp4?v=20261207-v15m1.",
+          "721px preload switches to hero-lesser-panda.mp4?v=20261207-v15 and reaches readyState 4.",
+          "720px preload switches back to hero-lesser-panda-mobile.mp4?v=20261207-v15m1 and reaches readyState 4.",
+          "The same male active clip progressed from 2.047199s to 3.175695s to 4.363103s; resizing did not replace or restart it."
+        ]
+      },
+      "desktopPandaScreenshotState": {
+        "viewport": [
+          1440,
+          900
+        ],
+        "src": "http://localhost:4181/assets/hero-lesser-panda.mp4?v=20261207-v15",
+        "poster": "http://localhost:4181/assets/hero-lesser-panda.webp?v=20261207-v15",
+        "time": 1.201427,
+        "readyState": 4,
+        "width": 1920,
+        "height": 1080,
+        "opacity": "1",
+        "logoLeft": 44,
+        "contentLeft": 44,
+        "centerDelta": 0,
+        "mediaGap": {
+          "top": 0,
+          "bottom": 0
+        },
+        "title": {
+          "text": "给你的服务空间，\n配一位 持续在线 的AI虚拟员工。",
+          "fontSize": "54.72px",
+          "lines": 2,
+          "eachLineOne": true
+        },
+        "pageOverflow": 0,
+        "waitedMs": 15131
+      },
+      "mobileVariantHttpGets": [
+        {
+          "url": "http://localhost:4181/assets/hero-lesser-panda-mobile.mp4?v=20261207-v15m1",
+          "status": 200,
+          "contentType": "video/mp4",
+          "actualBodyBytes": 713309
+        },
+        {
+          "url": "http://localhost:4181/assets/hero-lesser-panda-mobile.webp?v=20261207-v15m1",
+          "status": 200,
+          "contentType": "image/webp",
+          "actualBodyBytes": 30804
+        }
+      ],
+      "console": {
+        "errors": 0,
+        "warnings": 1,
+        "toolOutput": "### Result\nTotal messages: 2 (Errors: 0, Warnings: 1)\nReturning 0 messages for level \"error\"\n"
+      },
+      "screenshots": {
+        "mobileChinese": "D:/CodexData/mcp/playwright/hero-final-panda-mobile-fixed.png",
+        "desktopChineseLogoAligned": "D:/CodexData/mcp/playwright/hero-final-panda-logo-aligned.png"
+      },
+      "timing": {
+        "longestContinuousSamplingMs": 24514,
+        "individualBrowserCallsUnder60Seconds": true
+      },
+      "remainingLimitations": [
+        "This check does not claim a real background-tab visibility test; no real document.hidden transition was exercised."
+      ]
+    }
+  },
+  "runtime": {
+    "video_layers": 2,
+    "normal_crossfade_ms": 560,
+    "reduced_motion_crossfade_ms": 120,
+    "source_of_scene_clock": "HTMLVideoElement.currentTime",
+    "requires_unreal": false,
+    "loop_seamless_per_individual_clip": false,
+    "hero_left_alignment": "navbar Logo: clamp(20px,3.6vw,44px); no 1760px cap on Hero",
+    "mobile_breakpoint_px": 720
+  },
+  "git_and_deployment": {
+    "committed": false,
+    "pushed": false,
+    "deployed": false
+  },
+  "mobile_panda_variant": {
+    "width": 720,
+    "height": 1560,
+    "fps": 30,
+    "frames": 240,
+    "duration_seconds": 8,
+    "files": [
+      {
+        "path": "assets/hero-lesser-panda-mobile.mp4",
+        "bytes": 713309,
+        "sha256": "ffe2de6e3013fe6ba16c94987fab2185e3fd7135056462e90d916dafb7ad8667"
+      },
+      {
+        "path": "assets/hero-lesser-panda-mobile.webp",
+        "bytes": 30804,
+        "sha256": "8c77bf10f6e466530018929c55e3ff3c8b58ee3ac5257f9a8346eb7f61d31f74"
+      }
+    ],
+    "cache_query": "?v=20261207-v15m1",
+    "source_archive": "Panda_final_8s_v15.zip",
+    "derivation": "Same native frames, uniform foreground scale and repositioning, empty native background extension, soft lower fade; native character and motion unchanged.",
+    "QA_report": "D:/CodexData/temp/deliver_preview/Panda-mobile-v15-validation.json"
+  },
+  "remote_delivery": {
+    "directory": "E:/Git/HuaShiKai/HeroVideo_20261207/hero_delivery_20261207",
+    "result": "ToDesk transfer succeeded; native remote listing verified",
+    "files": 10,
+    "remote_hash_recalculated": false
+  }
+}

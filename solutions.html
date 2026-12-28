@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="探索 2077.AI 面向商业综合体、政务、文旅、展厅、酒店机场与金融网点的 AI 虚拟员工解决方案。">
+    <meta property="og:title" content="解决方案 - 2077.AI">
+    <meta property="og:description" content="从现场问题出发，把 AI 虚拟员工配置进真实业务流程。">
+    <meta property="og:image" content="assets/hero-virtual-employee.webp">
+    <meta property="og:type" content="website">
     <title>解决方案 - 2077.AI</title>
+    <link rel="preload" as="image" href="assets/hero-virtual-employee.webp" type="image/webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -16,50 +22,311 @@
     <script src="i18n.js"></script>
     <link rel="stylesheet" href="page.css">
     <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="catalog.css?v=20260827-2">
+    <script defer src="catalog.js?v=20260827-1"></script>
 </head>
-<body>
+<body class="theme-dark catalog-page catalog-solutions">
+    <a class="catalog-skip-link" href="#main-content">跳至主要内容</a>
     <div id="site-nav"></div>
 
-    <header class="page-hero">
-        <div class="container">
-            <div class="eyebrow">Solutions</div>
-            <h1 class="font-sora">从商业综合体开始，<br><span class="gradient-text">复制到更多真实场景</span></h1>
-            <p class="lead">幻真不是单点展示设备，而是一套可配置、可运营、可持续沉淀数据的 AI 服务系统。</p>
-        </div>
-    </header>
+    <main id="main-content" class="catalog-main">
+        <header id="hero" class="catalog-hero" data-nav-theme="dark">
+            <div class="catalog-shell catalog-hero-grid">
+                <div class="catalog-hero-copy" data-catalog-reveal>
+                    <p class="catalog-kicker">Solutions</p>
+                    <h1>把 AI 员工放进真实业务流程</h1>
+                    <p class="catalog-hero-lead">不是把一块屏幕摆进现场，而是先梳理用户问题、知识边界、服务动作和人工兜底，再组合软件、终端与运营方式。</p>
+                    <div class="catalog-actions">
+                        <a class="catalog-button catalog-button-primary" href="contact.html">沟通你的场景</a>
+                        <a class="catalog-button" href="#scenarios">浏览行业方案</a>
+                    </div>
+                </div>
 
-    <section class="section" id="mall"><div class="container info-card">
-        <div class="eyebrow">01 · 商业综合体</div><h2 class="section-title">迎宾、导购、找店、营销转化一体化</h2>
-        <p class="section-copy">把商场前台、楼层导视和活动运营统一到数字员工入口。顾客可以直接询问店铺位置、活动优惠、会员权益、停车信息，系统根据语义和位置推荐最短路径与转化动作。</p>
-        <div class="tag-list"><span class="tag">主动迎宾</span><span class="tag">找店导航</span><span class="tag">活动推荐</span><span class="tag">会员转化</span><span class="tag">客流数据沉淀</span></div>
-    </div></section>
+                <figure class="catalog-hero-panel" data-catalog-reveal>
+                    <img src="assets/hero-virtual-employee.webp" width="1672" height="941" alt="AI 虚拟员工在商业服务空间中的概念示意" fetchpriority="high" decoding="async">
+                    <figcaption class="catalog-hero-panel-copy">
+                        <span class="catalog-panel-label">From touchpoint to operation</span>
+                        <h2>每一次对话，都要有清晰的下一步</h2>
+                        <ul class="catalog-flow" aria-label="解决方案工作流">
+                            <li><span>感知需求</span></li><li><span>调用知识</span></li><li><span>执行动作</span></li><li><span>回流运营</span></li>
+                        </ul>
+                    </figcaption>
+                </figure>
+            </div>
+        </header>
 
-    <section class="section soft" id="gov"><div class="container grid-2">
-        <div><div class="eyebrow">02 · 政务公共服务</div><h2 class="section-title">让群众进门就能问清楚、办明白</h2><p class="section-copy">基于私有化知识库与 RAG，承接医保、政务、交通、便民服务等高频咨询，降低窗口重复答疑压力。</p></div>
-        <div class="info-card"><h3>关键能力</h3><p>材料清单指引、办事流程问答、窗口分流、线上入口引导、数据本地化部署与权限隔离。</p></div>
-    </div></section>
+        <section id="scenarios" class="catalog-section catalog-section-soft" aria-labelledby="scenarios-title">
+            <div class="catalog-shell">
+                <header class="catalog-section-head" data-catalog-reveal>
+                    <h2 id="scenarios-title" class="catalog-title">六类高频服务现场</h2>
+                    <p class="catalog-section-copy">从客流密集的商业空间，到知识边界严格的政务与金融场所，每个方案都围绕真实服务任务展开。</p>
+                </header>
 
-    <section class="section" id="tourism"><div class="container grid-2">
-        <div class="info-card"><h3>文旅景区</h3><p>以主题化数字形象担任景区宣传大使，提供路线规划、文化讲解、票务咨询、周边推荐和多语种接待。</p></div>
-        <div class="info-card"><h3>适配收益</h3><p>减少重复讲解压力，提高游客停留与互动时长，把文化内容转化为可持续运营的数字资产。</p></div>
-    </div></section>
+                <div class="catalog-scenario-list">
+                    <article id="mall" class="catalog-scenario" data-catalog-reveal>
+                        <figure class="catalog-scenario-media"><img src="assets/space-retail.webp" alt="商业综合体服务空间示意" loading="lazy" decoding="async"></figure>
+                        <div>
+                            <span class="catalog-scenario-index">01 · 商业综合体</span>
+                            <h3>把问路变成可执行的消费路径</h3>
+                            <p>商业空间里的问题看似都是“咨询”，背后却连接着楼层动线、品牌经营、活动内容、停车规则和会员服务。方案先统一这些信息，再根据访客所在位置给出可以继续执行的下一步。</p>
+                            <ol class="catalog-scenario-journey" aria-label="商业综合体访客服务旅程">
+                                <li><strong>看见入口</strong><span>通过迎宾与场景提示，让访客知道可以问找店、餐饮、活动、停车、亲子与无障碍设施。</span></li>
+                                <li><strong>说清意图</strong><span>AI 追问品牌或品类、同行人需求与当前位置，把“附近吃什么”收敛成可选条件。</span></li>
+                                <li><strong>抵达下一步</strong><span>给出楼层与路线，并进入活动、停车或会员的官方入口；动态状态只在已接入对应数据源时展示。</span></li>
+                                <li><strong>现场接力</strong><span>投诉退款、失物招领、账户操作、规则例外和突发事件转交客服或现场人员，不由 AI 代替商户承诺。</span></li>
+                            </ol>
+                            <aside class="catalog-scenario-preparation" aria-labelledby="mall-preparation-title">
+                                <h4 id="mall-preparation-title">这类项目先准备什么</h4>
+                                <p>租户与 POI 清单、营业时间、活动排期、停车规则、会员说明和设施地图是基础；地图、停车、活动或会员系统是否连接，以及可用权限，均在项目阶段确认。</p>
+                            </aside>
+                            <div class="catalog-tags"><span>主动迎宾</span><span>找店导航</span><span>活动推荐</span><span>会员入口</span></div>
+                            <a class="catalog-link" href="solution-mall.html">查看商场方案 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
 
-    <section class="section soft" id="exhibit"><div class="container grid-2">
-        <div class="info-card"><h3>展厅导览</h3><p>适合企业展厅、城市展馆、科技馆与教育基地。可通过 Robo 移动讲解，也可用 Pro 大屏承接入口迎宾。</p></div>
-        <div class="info-card"><h3>交互组件</h3><p>展项问答、路线规划、到站讲解、多媒体触发、参观数据记录和高频问题分析。</p></div>
-    </div></section>
+                    <article id="gov" class="catalog-scenario" data-catalog-reveal>
+                        <figure class="catalog-scenario-media"><img src="assets/space-public.webp" alt="政务与公共服务大厅示意" loading="lazy" decoding="async"></figure>
+                        <div>
+                            <span class="catalog-scenario-index">02 · 政务公共服务</span>
+                            <h3>先问清，再分流，再办理</h3>
+                            <p>大厅服务的价值不在于“答得多”，而在于把事项、办理主体、属地和材料条件问清楚。AI 负责公开信息解释、材料提示和入口分流，受理、审核与结果判断仍回到正式业务流程。</p>
+                            <div class="catalog-scenario-detail-grid" role="group" aria-label="政务公共服务方案评估要点">
+                                <section class="catalog-scenario-detail">
+                                    <h4>典型来访问题</h4>
+                                    <p>某事项能否在这里办、需要哪些材料、是否要预约、哪个窗口受理、线上从哪里进入，以及不同主体或属地的要求是否相同。</p>
+                                </section>
+                                <section class="catalog-scenario-detail">
+                                    <h4>AI 处理动作</h4>
+                                    <p>通过追问识别事项与办事主体，引用已确认的办事指南给出材料清单、流程顺序和窗口方向；如项目接入预约系统，则引导进入正式预约入口。</p>
+                                </section>
+                                <section class="catalog-scenario-detail">
+                                    <h4>知识与系统准备</h4>
+                                    <p>事项库、办事指南、材料模板、属地规则、窗口与工作时间需要明确版本和维护人。预约、叫号、地图或进度查询是否接入，取决于现有系统与授权条件。</p>
+                                </section>
+                                <section class="catalog-scenario-detail">
+                                    <h4>人工兜底边界</h4>
+                                    <p>身份核验、材料真实性、个案适用性、审批结果、争议解释和敏感资料提交必须进入工作人员或正式系统；AI 不作审批承诺，也不替代窗口决定。</p>
+                                </section>
+                            </div>
+                            <div class="catalog-tags"><span>材料清单</span><span>流程问答</span><span>窗口分流</span><span>部署边界</span></div>
+                            <a class="catalog-link" href="solution-gov.html">查看政务方案 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
 
-    <section class="section" id="hotel"><div class="container grid-2">
-        <div class="info-card"><h3>酒店机场</h3><p>提供多语种接待、入住/航班查询、周边推荐、夜间咨询和国际客群沟通支持。</p></div>
-        <div class="info-card"><h3>推荐终端</h3><p>Nano 适合服务台快速补位，Pro 适合大堂主入口，Robo 适合展会与大型活动巡游。</p></div>
-    </div></section>
+                    <article id="tourism" class="catalog-scenario" data-catalog-reveal>
+                        <figure class="catalog-scenario-media"><img src="assets/space-culture.webp" alt="文旅与文化体验空间示意" loading="lazy" decoding="async"></figure>
+                        <div>
+                            <span class="catalog-scenario-index">03 · 文旅景区</span>
+                            <h3>让文化内容可问、可讲、可运营</h3>
+                            <p>把票务、游览与文化叙事组织在同一个服务入口里。游客可以按时间、兴趣和同行人需求获得路线建议，也可以围绕人物、建筑与展项继续追问。</p>
+                            <div class="catalog-scenario-route" role="group" aria-label="文旅景区游客旅程内容地图">
+                                <h4>一条游客旅程，四种内容任务</h4>
+                                <ol>
+                                    <li><strong>游前决策</strong><span>回答开放时间、票务规则、交通与活动安排，并将购票行为导向官方入口。</span></li>
+                                    <li><strong>到访规划</strong><span>根据可用时间、兴趣与同行人需求，组合 POI，生成半日、一日或主题路线建议。</span></li>
+                                    <li><strong>游中讲解</strong><span>围绕人物、建筑、展项与地方文化承接连续追问，并提示附近设施与下一站。</span></li>
+                                    <li><strong>异常处理</strong><span>退改签、游客走失、医疗、临时闭园、无障碍个别协助和现场纠纷立即转交工作人员。</span></li>
+                                </ol>
+                            </div>
+                            <div class="catalog-scenario-content-map">
+                                <h4>内容与接口基线</h4>
+                                <p>景点及展项资料、地图 POI、票务和演出规则、设施说明、多语内容与审核流程需要持续维护；票务、地图、导览设备等接口是否接入，按项目条件确认。AI 不替代现场安全指挥。</p>
+                            </div>
+                            <div class="catalog-tags"><span>主题形象</span><span>路线规划</span><span>文化讲解</span><span>多语接待</span></div>
+                            <a class="catalog-link" href="solution-tourism.html">查看文旅方案 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
 
-    <section class="section soft" id="finance"><div class="container grid-2">
-        <div class="info-card"><h3>银行金融</h3><p>面向网点 VIP 接待、业务预审、理财产品介绍、排队分流和合规知识问答。</p></div>
-        <div class="info-card"><h3>部署要求</h3><p>支持私有化知识库、本地化部署、数据隔离和权限审计，适配金融机构安全要求。</p></div>
-    </div></section>
+                    <article id="exhibit" class="catalog-scenario" data-catalog-reveal>
+                        <figure class="catalog-scenario-media"><img src="assets/space-culture.webp" alt="展馆与企业展厅空间示意" loading="lazy" decoding="async"></figure>
+                        <div>
+                            <span class="catalog-scenario-index">04 · 展厅导览</span>
+                            <h3>从标准讲解到自由追问</h3>
+                            <p>标准讲解保证主线，自由追问补足每位观众不同的兴趣点。内容版本、展项位置与可公开范围被统一维护，避免不同点位各说各话。</p>
+                            <div class="catalog-scenario-layers" role="group" aria-label="展厅导览的三层讲解体验">
+                                <section>
+                                    <span>主线</span>
+                                    <h4>标准路线与节点讲解</h4>
+                                    <p>根据个人、团队或活动来宾推荐参观顺序，在关键展项使用经确认的讲解词建立完整叙事。</p>
+                                </section>
+                                <section>
+                                    <span>支线</span>
+                                    <h4>展项追问与兴趣延伸</h4>
+                                    <p>回答“这个展项表达什么”“产品参数是什么”“下一场活动何时开始”，并把问题限制在可公开内容内。</p>
+                                </section>
+                                <section>
+                                    <span>联动</span>
+                                    <h4>媒体、预约与现场设备</h4>
+                                    <p>已接入屏幕、中控或预约系统时，按预设流程引导展示；未授权或不可执行的动作会明确说明并给出人工入口。</p>
+                                </section>
+                            </div>
+                            <div class="catalog-scenario-governance">
+                                <p><strong>内容治理：</strong>讲解词、展项和产品资料、参观路线、活动排期，以及公开与非公开边界需要有版本与维护责任人。</p>
+                                <p><strong>人工边界：</strong>商务报价、未公开规划、合同沟通、团队行程临时调整与设备故障，进入讲解员、商务或运维流程。</p>
+                            </div>
+                            <div class="catalog-tags"><span>展项问答</span><span>到点讲解</span><span>路线引导</span><span>内容复盘</span></div>
+                            <a class="catalog-link" href="solution-exhibit.html">查看展厅方案 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+
+                    <article id="hotel" class="catalog-scenario" data-catalog-reveal>
+                        <figure class="catalog-scenario-media"><img src="assets/space-transport.webp" alt="酒店机场与会展服务空间示意" loading="lazy" decoding="async"></figure>
+                        <div>
+                            <span class="catalog-scenario-index">05 · 酒店机场</span>
+                            <h3>跨语言接待与时段补位</h3>
+                            <p>在大堂、候机区或会展接待点提供统一咨询入口，覆盖设施、交通、流程与周边信息。是否查询订单、航班或房态，由正式数据源、接口权限和现场流程共同决定。</p>
+                            <div class="catalog-scenario-service-bands" role="group" aria-label="酒店机场信息与服务分层">
+                                <section>
+                                    <h4>稳定信息，可直接解释</h4>
+                                    <p>设施位置、入住或转机流程、早餐与接驳规则、会场安排和周边交通，以服务手册、航站楼 POI 与经确认的多语内容为依据。</p>
+                                </section>
+                                <section>
+                                    <h4>动态信息，有来源才展示</h4>
+                                    <p>航班、登机口、房态、班车或会务调整等信息，只有在项目接入有效数据源并明确更新责任后，才进入回答与引导。</p>
+                                </section>
+                                <section>
+                                    <h4>交易与异常，及时转人工</h4>
+                                    <p>证件核验、实际入住、订单变更、退款、异常航班、行李问题、医疗与安保事件，交由前台、航司或现场人员处理。</p>
+                                </section>
+                            </div>
+                            <p class="catalog-scenario-system-note"><strong>项目连接项：</strong>预订、航班、地图、工单或会务系统的接口、权限和数据时效逐项确认；AI 先识别语言与出行阶段，再提供路线、流程提示或正式查询入口。</p>
+                            <div class="catalog-tags"><span>多语接待</span><span>入住咨询</span><span>航班信息</span><span>夜间补位</span></div>
+                            <a class="catalog-link" href="solution-hotel.html">查看酒店机场方案 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+
+                    <article id="finance" class="catalog-scenario" data-catalog-reveal>
+                        <figure class="catalog-scenario-media"><img src="assets/space-enterprise.webp" alt="银行金融网点服务空间示意" loading="lazy" decoding="async"></figure>
+                        <div>
+                            <span class="catalog-scenario-index">06 · 银行金融</span>
+                            <h3>在知识边界内完成接待与预审</h3>
+                            <p>先用公开、获准的业务知识完成迎宾与材料提示，再把需要身份、账户或专业判断的环节交还正式渠道。重点是回答范围、版本责任和转接条件清楚。</p>
+                            <ol class="catalog-scenario-boundary-ladder" aria-label="银行金融回答边界">
+                                <li>
+                                    <span>01 · 可以回答</span>
+                                    <h4>经确认的公开服务信息</h4>
+                                    <p>网点与自助设备位置、业务区域、公开材料清单、办理渠道，以及获准发布的产品与服务基础说明。</p>
+                                </li>
+                                <li>
+                                    <span>02 · 可以引导</span>
+                                    <h4>进入正式系统继续办理</h4>
+                                    <p>先识别业务类别，再引导至窗口、预约或排队入口；只有获得接口与权限时才建立系统连接，不在对话中绕过正式流程。</p>
+                                </li>
+                                <li>
+                                    <span>03 · 必须转交</span>
+                                    <h4>涉及身份、账户与专业判断</h4>
+                                    <p>账户查询、交易办理、授信判断、投资建议、个案资格、投诉和争议处理进入人工或正式业务系统，AI 不作收益与审批承诺。</p>
+                                </li>
+                            </ol>
+                            <aside class="catalog-scenario-knowledge-owner" aria-labelledby="finance-knowledge-title">
+                                <h4 id="finance-knowledge-title">上线前必须明确内容责任</h4>
+                                <p>服务指南、材料清单、网点地图和公开产品知识，需要标注来源、版本、审核人与更新触发条件；预约、排队等接口及可用权限按项目逐项确认。</p>
+                            </aside>
+                            <div class="catalog-tags"><span>迎宾分流</span><span>材料预检</span><span>公开知识</span><span>版本治理</span></div>
+                            <a class="catalog-link" href="solution-finance.html">查看金融方案 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="catalog-section" aria-labelledby="foundation-title">
+            <div class="catalog-shell">
+                <header class="catalog-section-head" data-catalog-reveal>
+                    <h2 id="foundation-title" class="catalog-title">共同底座，不等于同一套答案</h2>
+                    <p class="catalog-section-copy">行业变化的是知识、流程、点位与治理要求，共同底座负责把对话、知识、业务动作、终端和运营连接起来。每个项目仍要重新确认回答范围、系统权限、现场条件与人工责任。</p>
+                </header>
+                <div class="catalog-foundation-group" data-catalog-reveal>
+                    <ul class="catalog-foundation" aria-label="共同底座的服务能力">
+                        <li class="catalog-foundation-step"><span>01 · Interaction</span><h3>对话与澄清</h3><p>用文本、语音与角色表达承接来访问题，通过追问补足地点、事项、对象和意图，不把模糊问题直接当作确定指令。</p></li>
+                        <li class="catalog-foundation-step"><span>02 · Knowledge</span><h3>知识与版本</h3><p>按来源、适用范围、版本和维护责任组织业务知识。内容是否需要审校、何时失效、由谁发布，在项目中明确。</p></li>
+                        <li class="catalog-foundation-step"><span>03 · Action</span><h3>服务动作</h3><p>把回答继续连接到地图、表单、预约、票务、会员或工单入口；只有获得接口与权限的动作才进入自动流程。</p></li>
+                        <li class="catalog-foundation-step"><span>04 · Handoff</span><h3>人工接力</h3><p>按问题类型、风险与服务时段配置转接条件，让投诉、异常、专业判断和需要身份核验的事项有明确去向。</p></li>
+                    </ul>
+                    <ul class="catalog-foundation" aria-label="共同底座的现场运营能力">
+                        <li class="catalog-foundation-step"><span>05 · Touchpoint</span><h3>终端与点位</h3><p>根据观看距离、停留方式、动线、声光环境和移动需求选择网页、Nano、Pro 或 Robo，并确认各点位职责。</p></li>
+                        <li class="catalog-foundation-step"><span>06 · Content</span><h3>内容运营</h3><p>通过 CMS 维护角色、知识和服务内容，把频繁变化的信息从程序改造中拆开，建立审校与发布节奏。</p></li>
+                        <li class="catalog-foundation-step"><span>07 · Review</span><h3>问题复盘</h3><p>围绕高频问题、未解决问题、人工转接与内容变更做阶段复盘。记录范围和使用方式根据项目要求确认。</p></li>
+                        <li class="catalog-foundation-step"><span>08 · Boundary</span><h3>部署与权限</h3><p>网络拓扑、数据流向、系统账号、日志留存和运维入口不预设统一答案，由项目相关方共同确认可用边界。</p></li>
+                    </ul>
+                </div>
+                <p class="catalog-spec-note" data-catalog-reveal>共同能力描述用于方案评估，不代表所有项目默认启用全部模块。终端规格、第三方接口、部署方式、数据处理与服务时段，以双方确认的项目范围为准。</p>
+            </div>
+        </section>
+
+        <section id="delivery" class="catalog-section catalog-section-soft" aria-labelledby="delivery-title">
+            <div class="catalog-shell catalog-method">
+                <div data-catalog-reveal>
+                    <p class="catalog-kicker">Delivery path</p>
+                    <h2 id="delivery-title" class="catalog-title">从现场问题到可运营服务</h2>
+                    <p class="catalog-section-copy">完整交付不是在最后一天把设备开机，而是连续完成任务收敛、边界确认、内容准备、系统联调、现场验证和运营交接。项目节奏取决于场景复杂度与准备条件。</p>
+                </div>
+                <div class="catalog-method-list catalog-delivery-list" data-catalog-reveal>
+                    <article class="catalog-method-item">
+                        <span>01</span>
+                        <div><h3>现场走查与任务盘点</h3><p>观察入口、咨询台、排队点与主要动线，访谈一线人员，收集真实问题和现有处理方式；同时识别设备摆放、网络、声光与维护条件。</p><small>阶段输出：场景地图、候选点位、问题样本与优先任务清单</small></div>
+                    </article>
+                    <article class="catalog-method-item">
+                        <span>02</span>
+                        <div><h3>服务范围与边界设计</h3><p>把问题划分为直接回答、需要追问、进入系统、转接人工和暂不覆盖五类，并为投诉、异常、身份核验和专业判断建立升级路径。</p><small>阶段输出：服务蓝图、回答边界、人工接力矩阵与不覆盖清单</small></div>
+                    </article>
+                    <article class="catalog-method-item">
+                        <span>03</span>
+                        <div><h3>知识、角色与内容准备</h3><p>整理资料来源和有效版本，设计角色语气、欢迎语、追问方式、路线话术与多语内容；确定谁审核、谁发布、什么变化会触发更新。</p><small>阶段输出：知识目录、内容样稿、角色规范与维护责任表</small></div>
+                    </article>
+                    <article class="catalog-method-item">
+                        <span>04</span>
+                        <div><h3>终端、接口与部署方案</h3><p>按点位选择终端形态，梳理地图、预约、票务、会员、叫号或中控等连接项，并确认网络、账号、权限、测试环境与数据边界。</p><small>阶段输出：点位配置、接口清单、部署拓扑与联调前置条件</small></div>
+                    </article>
+                    <article class="catalog-method-item">
+                        <span>05</span>
+                        <div><h3>配置联调与场景验收</h3><p>用典型问题、模糊表达、超出范围问题和异常流程做测试，验证回答来源、下一步动作、人工转接、终端交互与内容发布是否一致。</p><small>阶段输出：测试场景、问题清单、修订记录与上线判定条件</small></div>
+                    </article>
+                    <article class="catalog-method-item">
+                        <span>06</span>
+                        <div><h3>试运行、交接与扩点判断</h3><p>先在约定点位观察真实使用，复盘未解决问题、内容变化与现场协同，再交接更新和异常处理流程；是否扩点以试运行结论为依据。</p><small>阶段输出：运营手册、角色分工、阶段复盘与继续打磨 / 扩点建议</small></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="readiness" class="catalog-section" aria-labelledby="readiness-title">
+            <div class="catalog-shell">
+                <header class="catalog-section-head" data-catalog-reveal>
+                    <h2 id="readiness-title" class="catalog-title">第一次方案会，最好带上这些材料</h2>
+                    <p class="catalog-section-copy">不需要先做一份完整需求书，但需要有人能够说明业务、内容、系统与现场的真实情况。准备越清楚，越容易判断哪些任务适合先做、哪些依赖暂时无法满足。</p>
+                </header>
+                <ul class="catalog-guide catalog-readiness-guide" data-catalog-reveal aria-label="项目准备清单">
+                    <li class="catalog-guide-row"><strong>业务目标与负责人</strong><span>希望改善的来访环节、优先服务人群、首个点位，以及业务负责人和现场运营负责人。</span><span>用于确定试点是否足够聚焦，以及上线后由谁推动业务决策和日常协同。</span></li>
+                    <li class="catalog-guide-row"><strong>真实问题样本</strong><span>一线人员常被问的问题、现有话术、难回答问题、投诉与异常样本，不必先整理成标准问答。</span><span>用于识别用户语言与业务语言的差异，避免只按组织架构想象需求。</span></li>
+                    <li class="catalog-guide-row"><strong>知识来源与维护人</strong><span>官网、手册、表格、制度、地图、活动排期等资料，以及每类内容的有效版本、审核人与更新触发条件。</span><span>用于判断回答依据是否可靠、哪些内容能公开，以及上线后能否持续维护。</span></li>
+                    <li class="catalog-guide-row"><strong>系统与数据条件</strong><span>可能连接的地图、预约、票务、会员、叫号、工单或中控系统；现有接口、账号权限、测试环境和对接联系人。</span><span>用于区分可以直接配置的内容与需要开发联调的动作。没有正式来源的数据不包装成动态能力。</span></li>
+                    <li class="catalog-guide-row"><strong>点位与现场条件</strong><span>平面图、入口与排队动线、网络与供电、光照与噪声、消防和物业要求，以及设备安装和日常维护通道。</span><span>用于选择终端、摆放位置和交互方式；最终设备与施工条件以现场勘察和项目确认结果为准。</span></li>
+                    <li class="catalog-guide-row"><strong>人工服务与升级路径</strong><span>人工服务时段、接待岗位、投诉与异常处理人、转接渠道，以及不允许 AI 处理的事项。</span><span>用于设计人工兜底，而不是让 AI 在缺少权限或专业判断时继续回答。</span></li>
+                    <li class="catalog-guide-row"><strong>验收与复盘方法</strong><span>计划用哪些典型任务验收、由谁判断回答是否合格、试运行观察多久，以及需要保留哪些问题与变更记录。</span><span>用于形成双方认可的判断基线；具体指标、采集方式和数据使用范围在项目中单独确认。</span></li>
+                </ul>
+                <aside class="catalog-readiness-note" data-catalog-reveal aria-labelledby="readiness-note-title">
+                    <h3 id="readiness-note-title">暂时没有完整资料，也可以开始</h3>
+                    <p>可以先用一个点位、一组高频问题和一位内容负责人完成范围工作坊。我们会同时列出缺失资料、接口前置条件与不可承诺事项，再决定进入原型、补充准备或暂缓。</p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="catalog-section catalog-section-soft">
+            <div class="catalog-shell">
+                <div class="catalog-cta" data-catalog-reveal>
+                    <div>
+                        <h2>带着一个真实问题，开始第一次场景评估</h2>
+                        <p>告诉我们服务发生在哪里、访客最常问什么、目前由谁处理。我们会先帮你拆出任务、知识、系统、点位和人工边界，再讨论终端组合与上线节奏。</p>
+                    </div>
+                    <a class="catalog-button catalog-button-primary" href="contact.html">开始场景评估</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <div id="site-footer"></div>
     <div id="site-fab"></div>
-    <script src="site.js"></script>
+    <script src="site.js?v=20260827-2"></script>
 </body>
 </html>

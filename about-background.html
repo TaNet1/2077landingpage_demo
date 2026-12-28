@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="了解 2077.AI 幻影未来从新浪爱问到 AI 虚拟员工的公司背景、全栈能力、团队构成与企业资质。">
+    <meta property="og:title" content="关于 2077.AI - 幻影未来">
+    <meta property="og:description" content="从知识服务走向现场服务，让 AI 虚拟员工成为真实空间里的新基础设施。">
+    <meta property="og:image" content="assets/hero-virtual-employee.webp">
+    <meta property="og:type" content="website">
     <title>关于 2077.AI - 幻影未来</title>
+    <link rel="preload" as="image" href="assets/avatar-2_half-clean.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -14,338 +20,443 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="i18n.js"></script>
-    <link rel="stylesheet" href="grainient.css">
     <link rel="stylesheet" href="page.css">
     <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="logo-cloud.css?v=20260714-1">
-    <link rel="stylesheet" href="recognition.css?v=20260715-3">
-    <script type="module" src="grainient.js"></script>
-    <script defer src="logo-cloud.js?v=20260715-2"></script>
-    <style>
-        /* ===== editorial about page (light, inspired by meetjamie.ai/about) ===== */
-        body { background: #fafafa; color: #191919; }
-
-        /* ---- hero: homepage-style, static image, no chat ---- */
-        .about-hero { position: relative; min-height: 100vh; display: flex; align-items: flex-end; overflow: hidden; background: #070b11; color: #fff; padding: 0 26px 0 36px; }
-        .about-hero-bg { position: absolute; inset: -11% 0 -3% 0; z-index: 0; background: #070b11 url('StartRoom_Post.0210.png') center 26% / cover no-repeat; opacity: .92; filter: saturate(.92) contrast(1.03); will-change: transform; }
-        .about-hero-overlay { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(5,8,13,.86) 0%, rgba(5,8,13,.5) 44%, rgba(5,8,13,.18) 80%, rgba(5,8,13,.4) 100%), linear-gradient(0deg, rgba(5,8,13,.6), transparent 48%); }
-        .about-hero-wrap { position: relative; z-index: 2; width: 100%; max-width: none; margin: 0; padding: 160px 0 clamp(80px, 10vh, 120px); }
-        .about-hero .h-eyebrow { color: #c7b6ff; font-weight: 650; font-size: 14px; letter-spacing: .04em; }
-        .about-hero h1 { margin: 18px 0 0; font-family: 'Sora', var(--font-main); font-size: clamp(46px, 6vw, 92px); line-height: 1.02; font-weight: 700; letter-spacing: -.03em; color: #fff; }
-        .about-hero p { margin-top: 26px; max-width: 600px; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.65; color: rgba(255,255,255,.84); }
-        .about-hero .h-actions { margin-top: 38px; display: flex; flex-wrap: wrap; gap: 12px; }
-
-        /* buttons */
-        .ebtn { display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 26px; border-radius: 12px; font-weight: 700; font-size: 15px; transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, color .2s ease; }
-        .ebtn-primary { color: #fff; background: #8b5cf6; box-shadow: 0 16px 32px -16px rgba(139,92,246,.7); }
-        .ebtn-primary:hover { background: #7c4dff; transform: translateY(-2px); }
-        .ebtn-dark { color: #fff; background: #191919; }
-        .ebtn-dark:hover { background: #000; transform: translateY(-2px); }
-        .ebtn-line { color: #191919; background: transparent; border: 1px solid #d9d9d9; }
-        .ebtn-line:hover { border-color: #191919; transform: translateY(-2px); }
-        .ebtn-ghost-light { color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.28); }
-        .ebtn-ghost-light:hover { background: rgba(255,255,255,.18); transform: translateY(-2px); }
-
-        /* editorial section frame */
-        .ed { padding: clamp(76px, 9vw, 132px) 26px clamp(76px, 9vw, 132px) 36px; }
-        .ed-wrap { max-width: none; margin: 0; }
-        .ed.alt { background: #ffffff; }
-        .ed-eyebrow { display: inline-block; color: #8b5cf6; font-weight: 650; font-size: 14px; letter-spacing: .02em; margin-bottom: 20px; }
-        .ed-h2 { margin: 0; font-family: 'Sora', var(--font-main); font-size: clamp(30px, 3.6vw, 48px); font-weight: 600; line-height: 1.08; letter-spacing: -.025em; color: #191919; }
-        .ed-h2.big { font-size: clamp(34px, 4.4vw, 60px); }
-        .ed-sub { margin-top: 22px; max-width: 760px; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.7; color: #565656; }
-
-        /* hairline divider */
-        .ed-rule { border: 0; border-top: 1px solid #e8e8e8; margin: 0; }
-
-        /* stats band */
-        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-        .stat .num { font-family: 'Sora', var(--font-main); font-size: clamp(46px, 5.4vw, 76px); font-weight: 500; letter-spacing: -.045em; line-height: 1; color: #191919; }
-        .stat .lab { margin-top: 14px; font-size: 14px; line-height: 1.5; color: #7a7a7a; }
-
-        /* two-column story */
-        .story-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
-        .story-grid p { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.8; color: #4d4d4d; margin: 0 0 20px; }
-        .story-grid p:last-child { margin-bottom: 0; }
-
-        /* belief rows */
-        .belief { display: grid; grid-template-columns: 80px 1fr; gap: 24px; padding: 34px 0; border-top: 1px solid #e8e8e8; align-items: start; }
-        .belief:last-child { border-bottom: 1px solid #e8e8e8; }
-        .belief-num { font-family: 'Sora', var(--font-main); font-size: 18px; font-weight: 600; color: #8b5cf6; }
-        .belief h3 { margin: 0 0 10px; font-family: 'Sora', var(--font-main); font-size: clamp(22px, 2.2vw, 30px); font-weight: 600; letter-spacing: -.02em; color: #191919; }
-        .belief p { margin: 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.75; color: #565656; max-width: 720px; }
-
-        /* big vision statement */
-        .vision-statement { font-family: 'Sora', var(--font-main); font-size: clamp(28px, 3.4vw, 52px); font-weight: 600; line-height: 1.18; letter-spacing: -.02em; color: #191919; max-width: 20ch; }
-
-        /* pillar cards */
-        .pillar-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-        .pillar { display: block; padding: 32px; border-radius: 18px; background: #fff; border: 1px solid #ececec; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-        .pillar:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -38px rgba(40,30,80,.3); border-color: #d9ccff; }
-        .pillar .p-ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; color: #8b5cf6; background: #f1ebff; margin-bottom: 18px; }
-        .pillar h3 { margin: 0 0 8px; font-family: 'Sora', var(--font-main); font-size: 20px; font-weight: 600; color: #191919; }
-        .pillar p { margin: 0; font-size: 14.5px; line-height: 1.7; color: #666; }
-
-        /* team */
-        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; }
-        .tcard { text-align: center; padding: 30px 20px; border-radius: 18px; background: #fff; border: 1px solid #ececec; transition: transform .25s ease, box-shadow .25s ease; }
-        .tcard:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -36px rgba(40,30,80,.3); }
-        .tcard img { width: 84px; height: 84px; border-radius: 999px; object-fit: cover; display: block; margin: 0 auto 16px; }
-        .tcard h4 { margin: 0 0 5px; font-family: 'Sora', var(--font-main); font-size: 16px; font-weight: 600; color: #191919; }
-        .tcard p { margin: 0; font-size: 13px; line-height: 1.6; color: #777; }
-
-        /* dark CTA panel (bridges to footer) */
-        .cta-panel { position: relative; overflow: hidden; border-radius: 28px; background: #13151c; color: #fff; padding: clamp(48px, 6vw, 80px); }
-        .cta-panel::after { content: ''; position: absolute; top: -120px; right: -80px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(139,92,246,.4), transparent 68%); }
-        .cta-panel .ed-eyebrow { color: #c7b6ff; }
-        .cta-panel h2 { position: relative; margin: 0; font-family: 'Sora', var(--font-main); font-size: clamp(28px, 3.4vw, 50px); font-weight: 600; line-height: 1.12; letter-spacing: -.02em; }
-        .cta-panel p { position: relative; margin: 20px 0 0; max-width: 620px; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.7; color: rgba(255,255,255,.72); }
-        .cta-panel .h-actions { position: relative; margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
-        .contact-row { position: relative; display: flex; flex-wrap: wrap; gap: 30px; margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.12); }
-        .contact-item { display: flex; align-items: center; gap: 12px; }
-        .contact-item i { color: #19c2e6; }
-        .contact-item b { display: block; font-family: 'Sora', var(--font-main); font-size: 15px; color: #fff; }
-        .contact-item span { font-size: 12px; color: rgba(255,255,255,.5); }
-
-        @media (max-width: 900px) {
-            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 36px 28px; }
-            .story-grid, .pillar-grid { grid-template-columns: 1fr; }
-            .belief { grid-template-columns: 1fr; gap: 10px; }
-        }
-        @media (max-width: 760px) {
-            .about-hero { padding: 0 22px; }
-            .about-hero-wrap { padding-top: 128px; }
-            .ed { padding-left: 22px; padding-right: 22px; }
-        }
-    </style>
+    <link rel="stylesheet" href="about-background.css?v=20261203-1">
+    <script defer src="about-background.js?v=20261203-1"></script>
 </head>
-<body>
+<body class="theme-dark">
+    <a class="skip-link" href="#main-content">跳至主要内容</a>
     <div id="site-nav"></div>
 
-    <!-- HERO (homepage-style, static image, no chat) -->
-    <header class="about-hero">
-        <div class="about-hero-bg" aria-hidden="true"></div>
-        <div class="about-hero-overlay" aria-hidden="true"></div>
-        <div class="about-hero-wrap">
-            <div class="h-eyebrow">关于 2077.AI · 幻影未来</div>
-            <h1>为世界「智」造<br><span class="gradient-text">一亿服务劳动力</span></h1>
-            <p>2077.AI（幻影未来）专注高度拟人化 AI 虚拟人的研发与应用。我们用 Agent、数字人、CMS 与终端硬件，让每一个服务空间和公共服务场所，都拥有一位 7×24 在岗的 AI 虚拟员工。</p>
-        </div>
-    </header>
-
-    <!-- STATS -->
-    <section class="ed">
-        <div class="ed-wrap">
-            <div class="stats-grid">
-                <div class="stat"><div class="num gradient-text">1 亿</div><div class="lab">服务虚拟劳动力目标</div></div>
-                <div class="stat"><div class="num">4 项</div><div class="lab">核心能力全栈自研</div></div>
-                <div class="stat"><div class="num">7×24</div><div class="lab">全天候在岗服务</div></div>
-                <div class="stat"><div class="num">多场景</div><div class="lab">商业 / 政务 / 文旅 / 展厅</div></div>
+    <main id="main-content" class="about-main">
+        <!-- 1. Hero: heritage + mission framing -->
+        <header id="hero" class="about-hero" data-nav-theme="dark">
+            <div class="about-hero-backdrop" aria-hidden="true">
+                <span class="about-hero-grid"></span>
+                <span class="about-hero-word">2077</span>
             </div>
-        </div>
-    </section>
-
-    <!-- WHY WE EXIST / story -->
-    <section class="ed alt">
-        <div class="ed-wrap">
-            <div class="story-grid">
-                <div>
-                    <div class="ed-eyebrow">Our Story · 我们的来历</div>
-                    <h2 class="ed-h2">从新浪爱问，到 2077.AI</h2>
-                </div>
-                <div>
-                    <p>2077.AI 的前身是新浪爱问。新浪爱问的核心基因，是知识连接与问题解答 —— 用技术把海量信息整理成人人可问、有问必答的服务。</p>
-                    <p>我们延续这一背景，把「问答能力」升级为能听、能想、能说、能执行的 AI Agent，并通过数字人与智能终端，把它带入商业、政务、文旅和展厅等真实空间。</p>
-                    <p>从线上知识服务到线下服务现场，关键是让 AI 真正具备稳定交付、内容运营与终端部署的能力 —— 这正是 2077.AI 在做的事。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- WHAT WE BELIEVE / values -->
-    <section class="ed">
-        <div class="ed-wrap">
-            <div class="ed-eyebrow">Values · 价值观</div>
-            <h2 class="ed-h2 big" style="margin-bottom:48px;">我们如何做事</h2>
-            <div class="belief">
-                <div class="belief-num">01</div>
-                <div><h3>客户至上，服务卓越</h3><p>从真实场景出发，关注可落地、可运营的服务效果，而不是一次性的演示惊艳。</p></div>
-            </div>
-            <div class="belief">
-                <div class="belief-num">02</div>
-                <div><h3>协作共赢，共创未来</h3><p>与客户和生态伙伴长期协作，把硬件、软件、服务与内容拼成完整解决方案。</p></div>
-            </div>
-            <div class="belief">
-                <div class="belief-num">03</div>
-                <div><h3>科技引领，创新驱动</h3><p>坚持核心技术自研，用持续的算法与产品创新，构筑长期壁垒。</p></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- WHERE WE ARE GOING / mission-vision -->
-    <section class="ed alt">
-        <div class="ed-wrap">
-            <div class="ed-eyebrow">Mission · 我们的使命</div>
-            <p class="vision-statement">为世界「智」造一亿服务劳动力，让 AI 虚拟员工成为真实空间里的新基础设施。</p>
-            <p class="ed-sub">我们致力于打造「硬件 + 软件 + 服务 + 内容」一体化的智能服务生态圈，把重复、长时、跨语言的服务工作交给高度拟人化的 AI 虚拟人，让企业和公共机构把人力释放到更有价值的事情上。</p>
-        </div>
-    </section>
-
-    <!-- WHAT WE BUILD / full-stack -->
-    <section class="ed">
-        <div class="ed-wrap">
-            <div class="ed-eyebrow">What We Build · 全栈自研</div>
-            <h2 class="ed-h2">Agent、数字人、CMS、硬件，一家交付</h2>
-            <p class="ed-sub">一个可上线的 AI 虚拟员工，需要同时具备决策大脑、形象表现、运营后台和终端载体。2077.AI 选择四项核心能力全部自研，减少多供应商拼装带来的调试、版本与责任边界问题。</p>
-            <div class="pillar-grid" style="margin-top:42px;">
-                <a href="about-agent.html" class="pillar"><div class="p-ic"><i data-lucide="brain-circuit" class="w-6 h-6"></i></div><h3>AI Agent 决策大脑</h3><p>理解口语化需求，调用知识库与业务流程，支持多轮对话与 RAG 检索增强。</p></a>
-                <a href="about-avatar.html" class="pillar"><div class="p-ic"><i data-lucide="scan-face" class="w-6 h-6"></i></div><h3>数字人表现系统</h3><p>超写实建模与神经渲染，语音、唇形、表情精准同步，支持品牌 IP 与真人克隆。</p></a>
-                <a href="about-cms.html" class="pillar"><div class="p-ic"><i data-lucide="layout-dashboard" class="w-6 h-6"></i></div><h3>运营 CMS 平台</h3><p>配置话术、知识库、导览路线与营销内容，让虚拟员工可发布、可复盘、可持续运营。</p></a>
-                <a href="about-hardware.html" class="pillar"><div class="p-ic"><i data-lucide="cpu" class="w-6 h-6"></i></div><h3>终端硬件与部署</h3><p>从 Nano 一体机、Pro 大屏到 Robo 移动机器人，软硬协同把 AI 员工带到服务现场。</p></a>
-            </div>
-        </div>
-    </section>
-
-    <!-- TEAM -->
-    <section class="ed alt">
-        <div class="ed-wrap">
-            <div class="ed-eyebrow">Team · 团队构成</div>
-            <h2 class="ed-h2">一支软硬件一体的全栈团队</h2>
-            <p class="ed-sub">从底层算法到终端整机，由一支跨学科团队共同设计、按一套标准交付。</p>
-            <div class="team-grid" style="margin-top:42px;">
-                <div class="tcard"><img src="assets/avatar-1.png" alt=""><h4>AI 算法工程师</h4><p>Agent、语音与多模态模型研发</p></div>
-                <div class="tcard"><img src="assets/avatar-4.png" alt=""><h4>资深模型设计师</h4><p>超写实数字人建模与渲染</p></div>
-                <div class="tcard"><img src="assets/avatar-2.png" alt=""><h4>核心技术开发</h4><p>平台、CMS 与终端系统工程</p></div>
-                <div class="tcard"><img src="assets/avatar-5.png" alt=""><h4>市场与客户成功</h4><p>方案落地、交付与持续运营</p></div>
-                <div class="tcard"><img src="assets/avatar-7.png" alt=""><h4>生态技术伙伴</h4><p>硬件、算力与渠道协同共建</p></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Industry recognition and media coverage (shared with the homepage) -->
-    <section id="recognition" class="has-grainient" data-clickspark-theme="dark">
-        <div class="grainient-bg" data-grainient="dark"></div>
-        <div class="rc-wrap">
-            <header class="rc-head">
-                <span class="rc-eyebrow">Industry Recognition</span>
-                <h2 class="rc-title">被行业与主流媒体共同认可</h2>
-                <p class="rc-intro">持续的技术研发与真实场景交付，沉淀为知识产权、资质荣誉与行业声誉。2077.AI 已获国家级高新技术企业、深圳市“专精特新”中小企业等官方认定，并获得多家主流媒体关注。</p>
-            </header>
-
-            <div class="rc-plaques" aria-label="官方资质认定">
-                <article class="rc-plaque">
-                    <div class="rc-plaque-copy">
-                        <span class="rc-plaque-label"><i data-lucide="shield-check" aria-hidden="true"></i>官方认定</span>
-                        <h3>国家级高新技术企业</h3>
-                        <p>通过国家高新技术企业认定，核心研发能力、持续创新能力与科技成果转化能力获得官方认可。</p>
+            <div class="about-shell about-hero-inner">
+                <div class="about-hero-copy">
+                    <p class="about-kicker about-hero-step">About 2077.AI</p>
+                    <h1 class="about-hero-step">从知识服务，走向现场服务</h1>
+                    <p class="about-hero-lead about-hero-step">把新浪爱问的知识连接基因，升级为能在真实空间感知、思考与执行的 AI 虚拟员工。</p>
+                    <div class="about-actions about-hero-actions about-hero-step">
+                        <a href="contact.html?topic=product-demo" class="about-button about-button-primary" data-magnetic>预约演示</a>
+                        <a href="#story" class="about-button">了解我们的历程 <i data-lucide="arrow-down" aria-hidden="true"></i></a>
                     </div>
-                    <i class="rc-plaque-mark" data-lucide="shield-check" aria-hidden="true"></i>
-                </article>
-                <article class="rc-plaque">
-                    <div class="rc-plaque-copy">
-                        <span class="rc-plaque-label"><i data-lucide="badge-check" aria-hidden="true"></i>官方认定</span>
-                        <h3>深圳市“专精特新”中小企业</h3>
-                        <p>专业化、精细化、特色化与创新能力获得深圳市官方认可，持续深耕 AI 虚拟人服务场景。</p>
-                    </div>
-                    <i class="rc-plaque-mark" data-lucide="badge-check" aria-hidden="true"></i>
-                </article>
+                </div>
+                <figure class="about-hero-figure" data-hero-figure>
+                    <img src="assets/avatar-2_half-clean.png" width="854" height="2184" alt="幻真 AI 虚拟员工数字人形象" fetchpriority="high" decoding="async">
+                    <span class="about-hero-floor" aria-hidden="true"></span>
+                </figure>
             </div>
-
-            <div class="rc-metrics">
-                <article class="rc-metric">
-                    <span class="rc-metric-index">01</span>
-                    <strong class="rc-number">40<span>+</span></strong>
-                    <h3>软著与发明专利</h3>
-                    <p>覆盖指令拆解算法、智能问答知识库软件系统等核心技术，构筑持续自研的技术壁垒。</p>
-                </article>
-                <article class="rc-metric">
-                    <span class="rc-metric-index">02</span>
-                    <strong class="rc-number">40<span>+</span></strong>
-                    <h3>资质与荣誉奖项</h3>
-                    <p>包括国家级高新技术企业、深圳市“专精特新”中小企业及多项行业荣誉。</p>
-                </article>
-                <article class="rc-metric">
-                    <span class="rc-metric-index">03</span>
-                    <strong class="rc-number">50<span>+</span></strong>
-                    <h3>主流媒体报道</h3>
-                    <p>央视 CCTV、中国日报、深圳卫视、人民网、新华网、36氪等媒体持续关注。</p>
-                </article>
-            </div>
-
-            <div class="rc-media-head">
-                <h3><span aria-hidden="true"></span>新闻动态</h3>
-            </div>
-            <div class="rc-marquee" id="recognitionNews" aria-label="媒体报道来源">
-                <!-- recognition-news.js renders cover, source, date, title and article URL. -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Client and ecosystem logo cloud (shared with the homepage) -->
-    <section id="logoCloud" class="has-grainient" data-clickspark-theme="dark">
-        <div class="grainient-bg" data-grainient="dark"></div>
-        <header class="lc-head">
-            <span class="lc-eyebrow">深受行业领导者信赖</span>
-            <h2 class="lc-title">从科技巨头到实体标杆，都在选择 2077.AI</h2>
         </header>
-        <div class="lc-marquee" aria-label="合作客户与生态伙伴">
-            <div class="lc-row"><div class="lc-track is-left" id="lcRow1"></div></div>
-            <div class="lc-row"><div class="lc-track is-right" id="lcRow2"></div></div>
-            <div class="lc-row"><div class="lc-track is-left is-faster" id="lcRow3"></div></div>
-        </div>
-    </section>
 
-    <!-- CTA -->
-    <section class="ed">
-        <div class="ed-wrap">
-            <div class="cta-panel">
-                <div class="ed-eyebrow">Contact · 联系我们</div>
-                <h2>想为你的空间配一位 AI 虚拟员工？</h2>
-                <p>告诉我们你的空间、客流和业务目标，我们会评估适合的终端组合与落地方案。</p>
-                <div class="h-actions">
-                    <a href="contact.html" class="ebtn ebtn-primary">预约演示</a>
-                    <a href="solutions.html" class="ebtn ebtn-ghost-light">查看解决方案</a>
+        <!-- 2. Verifiable product facts (no unverified business metrics) -->
+        <section class="about-facts" aria-label="产品事实">
+            <div class="about-shell about-facts-grid">
+                <div class="about-fact" data-reveal>
+                    <p class="about-fact-value"><span data-count="4">4</span><small>层</small></p>
+                    <h2>自研能力栈</h2>
+                    <p>Agent、数字人、CMS 与终端协同交付</p>
                 </div>
-                <div class="contact-row">
-                    <div class="contact-item"><i data-lucide="phone" class="w-5 h-5"></i><div><b>(+86) 186 7638 7250</b><span>电话咨询</span></div></div>
-                    <div class="contact-item"><i data-lucide="mail" class="w-5 h-5"></i><div><b>Molly@2077.ai</b><span>邮件联系</span></div></div>
-                    <div class="contact-item"><i data-lucide="map-pin" class="w-5 h-5"></i><div><b>深圳 · 前海深港青年梦工场</b><span>北区 C 栋 202</span></div></div>
+                <div class="about-fact" data-reveal>
+                    <p class="about-fact-value"><span data-count="3">3</span><small>类</small></p>
+                    <h2>现场终端</h2>
+                    <p>Nano 一体机、Pro 大屏、Robo 移动机器人</p>
+                </div>
+                <div class="about-fact" data-reveal>
+                    <p class="about-fact-value"><span data-count="3">3</span><small>种</small></p>
+                    <h2>服务语言</h2>
+                    <p>普通话、粤语与英语共享同一知识库</p>
+                </div>
+                <div class="about-fact" data-reveal>
+                    <p class="about-fact-value"><span data-count="1">1</span><small>套</small></p>
+                    <h2>共享内核</h2>
+                    <p>三款终端与线上渠道共用 Agent 与 CMS</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- 3. Story: scroll-drawn timeline -->
+        <section id="story" class="about-section about-story" aria-labelledby="about-story-title">
+            <div class="about-shell">
+                <header class="about-section-head about-story-head" data-reveal>
+                    <p class="about-kicker">Our story</p>
+                    <h2 id="about-story-title" class="about-title">从新浪爱问，到 2077.AI</h2>
+                    <p class="about-copy">2077.AI 的前身是新浪爱问。新浪爱问的核心基因，是知识连接与问题解答，用技术把海量信息整理成人人可问、有问必答的服务。</p>
+                </header>
+
+                <div class="about-timeline" data-timeline>
+                    <span class="about-timeline-track" aria-hidden="true"><span class="about-timeline-fill"></span></span>
+                    <ol class="about-timeline-list">
+                        <li class="about-tl-item" data-tl-item>
+                            <span class="about-tl-node" aria-hidden="true"></span>
+                            <div class="about-tl-card">
+                                <p class="about-tl-phase">前身</p>
+                                <h3>新浪爱问：知识连接与问题解答</h3>
+                                <p>用技术把海量信息整理成人人可问、有问必答的服务，积累知识组织、内容理解与大规模产品化经验。</p>
+                            </div>
+                        </li>
+                        <li class="about-tl-item" data-tl-item>
+                            <span class="about-tl-node" aria-hidden="true"></span>
+                            <div class="about-tl-card">
+                                <p class="about-tl-phase">升级</p>
+                                <h3>从“会回答”，到“能执行”</h3>
+                                <p>把问答能力升级为能听、能想、能说、能执行的 AI Agent：理解口语化需求，调用知识库与业务流程。</p>
+                            </div>
+                        </li>
+                        <li class="about-tl-item" data-tl-item>
+                            <span class="about-tl-node" aria-hidden="true"></span>
+                            <div class="about-tl-card">
+                                <p class="about-tl-phase">进入现场</p>
+                                <h3>数字人与终端，把服务带进空间</h3>
+                                <p>超写实数字人负责表达，Nano、Pro、Robo 三类终端分别适配固定接待、远距展示与移动服务。</p>
+                            </div>
+                        </li>
+                        <li class="about-tl-item" data-tl-item>
+                            <span class="about-tl-node" aria-hidden="true"></span>
+                            <div class="about-tl-card">
+                                <p class="about-tl-phase">公开项目</p>
+                                <h3>信和集团商业物业公开项目</h3>
+                                <p>前海梦工场公开报道显示，幻真数身智能体已在中港城与朗壹中心上线，承接访客迎宾、导览与咨询等服务。</p>
+                                <a class="about-text-link" href="case-sino.html">查看案例详情 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </li>
+                        <li class="about-tl-item" data-tl-item>
+                            <span class="about-tl-node" aria-hidden="true"></span>
+                            <div class="about-tl-card">
+                                <p class="about-tl-phase">今天</p>
+                                <h3>专注稳定交付与持续运营</h3>
+                                <p>从线上知识服务到线下服务现场，关键是稳定交付、持续运营和终端部署。这正是 2077.AI 今天专注的工作。</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Beliefs: merged values + product view, "X over Y" -->
+        <section class="about-section about-beliefs-section" aria-labelledby="about-beliefs-title">
+            <div class="about-shell">
+                <header class="about-section-head" data-reveal>
+                    <p class="about-kicker">What we believe</p>
+                    <h2 id="about-beliefs-title" class="about-title">我们怎么看 AI 虚拟员工</h2>
+                    <p class="about-copy">它不是一个会说话的展示屏，也不是越能回答越好。它应该是职责明确、知识可管、过程可查、遇到边界会交接的服务角色。</p>
+                    <p class="about-values-line">客户至上、协作共赢、科技引领，落到产品上，就是下面四个判断。</p>
+                </header>
+
+                <div class="about-belief-grid">
+                    <article class="about-belief" data-reveal>
+                        <p class="about-belief-index">01</p>
+                        <h3 class="about-belief-vs"><span class="about-belief-win">服务角色</span><span class="about-belief-over">胜过</span><span class="about-belief-lose">功能集合</span></h3>
+                        <p>先定义岗位要完成的任务，再选择 Agent、数字人、CMS 与终端能力。功能只有进入服务流程，才真正产生价值。</p>
+                        <span class="about-belief-check">判断重点：访客能否清楚知道它可以提供什么帮助。</span>
+                    </article>
+                    <article class="about-belief" data-reveal>
+                        <p class="about-belief-index">02</p>
+                        <h3 class="about-belief-vs"><span class="about-belief-win">清晰边界</span><span class="about-belief-over">胜过</span><span class="about-belief-lose">无限回答</span></h3>
+                        <p>知识来源、回答权限与人工接管条件需要被明确管理。对于不确定或不适合自动处理的问题，应给出可靠的下一步。</p>
+                        <span class="about-belief-check">判断重点：系统是否知道什么时候停止回答并转交。</span>
+                    </article>
+                    <article class="about-belief" data-reveal>
+                        <p class="about-belief-index">03</p>
+                        <h3 class="about-belief-vs"><span class="about-belief-win">长期运营</span><span class="about-belief-over">胜过</span><span class="about-belief-lose">首发惊艳</span></h3>
+                        <p>开场表现决定第一印象，知识更新、内容复核、问题追踪与版本管理决定它能否长期留在现场。</p>
+                        <span class="about-belief-check">判断重点：上线后是否有人、有工具、有流程继续维护。</span>
+                    </article>
+                    <article class="about-belief" data-reveal>
+                        <p class="about-belief-index">04</p>
+                        <h3 class="about-belief-vs"><span class="about-belief-win">服务路径</span><span class="about-belief-over">胜过</span><span class="about-belief-lose">设备形态</span></h3>
+                        <p>固定接待、远距展示与移动服务面对不同的空间条件。我们根据任务、动线和部署环境选型，不用同一种设备套用所有场景。</p>
+                        <span class="about-belief-check">判断重点：设备是否出现在用户真正需要帮助的位置。</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Anatomy of an AI employee: interactive 4-layer stack -->
+        <section class="about-section about-anatomy" aria-labelledby="about-anatomy-title">
+            <div class="about-shell">
+                <header class="about-section-head" data-reveal>
+                    <p class="about-kicker">Full stack</p>
+                    <h2 id="about-anatomy-title" class="about-title">Agent、数字人、CMS、硬件，一家交付</h2>
+                    <p class="about-copy">一个可上线的 AI 虚拟员工，需要决策大脑、形象表现、运营后台和终端载体协同工作。</p>
+                </header>
+
+                <div class="about-anatomy-body" data-anatomy data-reveal>
+                    <div class="about-anatomy-tabs" role="tablist" aria-label="AI 虚拟员工能力构成">
+                        <button class="about-anatomy-tab is-active" type="button" role="tab" id="anat-tab-0" aria-controls="anat-panel-0" aria-selected="true">
+                            <span class="about-anatomy-num">01</span>
+                            <span class="about-anatomy-text"><span class="about-anatomy-role">大脑</span><span class="about-anatomy-name">AI Agent 决策大脑</span></span>
+                            <span class="about-anatomy-bar" aria-hidden="true"></span>
+                        </button>
+                        <button class="about-anatomy-tab" type="button" role="tab" id="anat-tab-1" aria-controls="anat-panel-1" aria-selected="false" tabindex="-1">
+                            <span class="about-anatomy-num">02</span>
+                            <span class="about-anatomy-text"><span class="about-anatomy-role">形象</span><span class="about-anatomy-name">数字人表现系统</span></span>
+                            <span class="about-anatomy-bar" aria-hidden="true"></span>
+                        </button>
+                        <button class="about-anatomy-tab" type="button" role="tab" id="anat-tab-2" aria-controls="anat-panel-2" aria-selected="false" tabindex="-1">
+                            <span class="about-anatomy-num">03</span>
+                            <span class="about-anatomy-text"><span class="about-anatomy-role">运营</span><span class="about-anatomy-name">运营 CMS 平台</span></span>
+                            <span class="about-anatomy-bar" aria-hidden="true"></span>
+                        </button>
+                        <button class="about-anatomy-tab" type="button" role="tab" id="anat-tab-3" aria-controls="anat-panel-3" aria-selected="false" tabindex="-1">
+                            <span class="about-anatomy-num">04</span>
+                            <span class="about-anatomy-text"><span class="about-anatomy-role">身体</span><span class="about-anatomy-name">终端硬件与部署</span></span>
+                            <span class="about-anatomy-bar" aria-hidden="true"></span>
+                        </button>
+                    </div>
+
+                    <div class="about-anatomy-stage">
+                        <article class="about-anatomy-panel is-active" role="tabpanel" id="anat-panel-0" aria-labelledby="anat-tab-0">
+                            <div class="about-anatomy-visual about-visual-agent" aria-hidden="true">
+                                <span class="about-agent-step"><i data-lucide="mic"></i>口语提问</span>
+                                <span class="about-agent-step"><i data-lucide="sparkles"></i>意图理解</span>
+                                <span class="about-agent-step"><i data-lucide="book-open"></i>知识检索</span>
+                                <span class="about-agent-step"><i data-lucide="route"></i>业务动作</span>
+                            </div>
+                            <div class="about-anatomy-copy">
+                                <h3>AI Agent 决策大脑</h3>
+                                <p>理解口语化需求，调用知识库与业务流程，支持多轮对话与 RAG 检索增强。</p>
+                                <a class="about-text-link" href="about-agent.html">查看 Agent 能力 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </article>
+                        <article class="about-anatomy-panel" role="tabpanel" id="anat-panel-1" aria-labelledby="anat-tab-1" hidden>
+                            <div class="about-anatomy-visual about-visual-avatar" aria-hidden="true">
+                                <img src="assets/avatar-1.png" alt="" loading="lazy" decoding="async">
+                                <span class="about-avatar-tag about-avatar-tag-1">唇形同步</span>
+                                <span class="about-avatar-tag about-avatar-tag-2">表情驱动</span>
+                                <span class="about-avatar-tag about-avatar-tag-3">动作生成</span>
+                            </div>
+                            <div class="about-anatomy-copy">
+                                <h3>数字人表现系统</h3>
+                                <p>超写实建模与神经渲染，让语音、唇形、表情和动作自然同步。</p>
+                                <a class="about-text-link" href="about-avatar.html">查看数字人系统 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </article>
+                        <article class="about-anatomy-panel" role="tabpanel" id="anat-panel-2" aria-labelledby="anat-tab-2" hidden>
+                            <div class="about-anatomy-visual about-visual-cms" aria-hidden="true">
+                                <span class="about-cms-row"><b>知识库</b><span class="about-cms-meter" style="--w: 86%"></span><em>已发布</em></span>
+                                <span class="about-cms-row"><b>话术策略</b><span class="about-cms-meter" style="--w: 72%"></span><em>已发布</em></span>
+                                <span class="about-cms-row"><b>形象内容</b><span class="about-cms-meter" style="--w: 64%"></span><em>待审核</em></span>
+                                <span class="about-cms-row"><b>终端状态</b><span class="about-cms-meter" style="--w: 94%"></span><em>在线</em></span>
+                            </div>
+                            <div class="about-anatomy-copy">
+                                <h3>运营 CMS 平台</h3>
+                                <p>统一维护知识库、话术、内容、设备与服务数据，让虚拟员工持续迭代。</p>
+                                <a class="about-text-link" href="about-cms.html">查看 CMS 平台 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </article>
+                        <article class="about-anatomy-panel" role="tabpanel" id="anat-panel-3" aria-labelledby="anat-tab-3" hidden>
+                            <div class="about-anatomy-visual about-visual-hardware" aria-hidden="true">
+                                <figure><img src="assets/product-nano.png" alt="" loading="lazy" decoding="async"><figcaption>Nano</figcaption></figure>
+                                <figure><img src="assets/product-pro.png" alt="" loading="lazy" decoding="async"><figcaption>Pro</figcaption></figure>
+                                <figure><img src="assets/product-robo.png" alt="" loading="lazy" decoding="async"><figcaption>Robo</figcaption></figure>
+                            </div>
+                            <div class="about-anatomy-copy">
+                                <h3>终端硬件与部署</h3>
+                                <p>从 Nano 一体机、Pro 大屏到 Robo 移动机器人，把 AI 员工带到服务现场。</p>
+                                <a class="about-text-link" href="about-hardware.html">查看终端硬件 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Delivery: method + deliverables merged into one rail -->
+        <section class="about-section about-delivery" aria-labelledby="about-method-title">
+            <div class="about-shell">
+                <header class="about-section-head" data-reveal>
+                    <p class="about-kicker">Delivery approach</p>
+                    <h2 id="about-method-title" class="about-title">把需求，转成一套能运营的服务</h2>
+                    <p class="about-copy">我们不从某一块屏幕或某一个模型开始，而是先把服务对象、现场任务、知识边界与人工协作关系讲清楚，再决定产品组合。</p>
+                </header>
+
+                <div class="about-delivery-body" data-delivery>
+                    <span class="about-delivery-rail" aria-hidden="true"><span class="about-delivery-fill"></span></span>
+                    <ol class="about-delivery-steps">
+                        <li class="about-delivery-step" data-step>
+                            <span class="about-delivery-dot" aria-hidden="true">01</span>
+                            <p class="about-delivery-verb">定义服务边界</p>
+                            <h3>先说明它负责什么，也说明何时交给人</h3>
+                            <p>围绕访客是谁、会在什么情境下发问、需要得到什么结果，梳理高频任务、敏感问题、禁答范围与人工接管条件。</p>
+                            <div class="about-delivery-out">
+                                <p>你会拿到</p>
+                                <ul>
+                                    <li>目标人群与核心服务旅程</li>
+                                    <li>任务、知识与禁答边界</li>
+                                    <li>异常处理与人工接管逻辑</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="about-delivery-step" data-step>
+                            <span class="about-delivery-dot" aria-hidden="true">02</span>
+                            <p class="about-delivery-verb">组织知识与动作</p>
+                            <h3>让每个回答有来源，让每个引导有去向</h3>
+                            <p>把制度、产品、空间与服务资料整理成可维护的知识结构，同时明确预约、查询、登记或人工咨询等业务动作如何衔接。</p>
+                            <div class="about-delivery-out">
+                                <p>你会拿到</p>
+                                <ul>
+                                    <li>角色设定与表达语气</li>
+                                    <li>知识目录与资料责任人</li>
+                                    <li>关键问法、引导与兜底话术</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="about-delivery-step" data-step>
+                            <span class="about-delivery-dot" aria-hidden="true">03</span>
+                            <p class="about-delivery-verb">配置现场体验</p>
+                            <h3>终端、形象与交互方式，都服务于同一条体验路径</h3>
+                            <p>结合可见距离、现场动线、声学环境、网络与电源条件选择终端，并共同确定数字人形象、表达语气、交互节奏与辅助方式。</p>
+                            <div class="about-delivery-out">
+                                <p>你会拿到</p>
+                                <ul>
+                                    <li>终端与运行环境配置</li>
+                                    <li>CMS 角色与内容发布流程</li>
+                                    <li>接口、数据字段与联调条件</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="about-delivery-step" data-step>
+                            <span class="about-delivery-dot" aria-hidden="true">04</span>
+                            <p class="about-delivery-verb">验证并进入运营</p>
+                            <h3>用真实问题检验服务，再把问题带回下一次迭代</h3>
+                            <p>在目标环境中验证常见询问、异常表达、信息缺失与人工转接，记录未覆盖问题和现场反馈，明确版本更新与日常维护方式。</p>
+                            <div class="about-delivery-out">
+                                <p>你会拿到</p>
+                                <ul>
+                                    <li>验收用例与问题关闭记录</li>
+                                    <li>版本、内容与配置变更说明</li>
+                                    <li>日常巡检、升级与反馈路径</li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <aside class="about-delivery-note" data-reveal>
+                    <h3>交付材料不是为了归档，而是为了让下一次决策更快。</h3>
+                    <p>我们会在方案阶段确认实际交付范围、客户需要提供的资料与双方维护责任。涉及接口、网络、设备安装或内容授权的部分，以项目最终确认方案为准。</p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 7. Team: five disciplines around one AI employee -->
+        <section class="about-section about-team" aria-labelledby="about-team-title">
+            <div class="about-shell about-team-grid">
+                <header class="about-team-head" data-reveal>
+                    <p class="about-kicker">Team</p>
+                    <h2 id="about-team-title" class="about-title">一套交付标准，五种专业协同</h2>
+                    <p class="about-copy">这里呈现支撑产品落地的专业分工，由跨学科团队按一套标准协同交付。</p>
+                </header>
+
+                <div class="about-team-ring" data-team-ring data-reveal>
+                    <svg class="about-team-orbit" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+                        <circle class="about-team-orbit-base" cx="200" cy="200" r="170"></circle>
+                        <circle class="about-team-orbit-draw" cx="200" cy="200" r="170" pathLength="100"></circle>
+                    </svg>
+                    <div class="about-team-nodes" role="group" aria-label="专业分工">
+                        <button class="about-team-node is-active" type="button" style="--i: 0" aria-pressed="true" aria-controls="team-panel-0">AI 算法工程</button>
+                        <button class="about-team-node" type="button" style="--i: 1" aria-pressed="false" aria-controls="team-panel-1">数字人制作</button>
+                        <button class="about-team-node" type="button" style="--i: 2" aria-pressed="false" aria-controls="team-panel-2">平台与终端工程</button>
+                        <button class="about-team-node" type="button" style="--i: 3" aria-pressed="false" aria-controls="team-panel-3">方案与客户成功</button>
+                        <button class="about-team-node" type="button" style="--i: 4" aria-pressed="false" aria-controls="team-panel-4">生态技术协同</button>
+                    </div>
+                    <div class="about-team-core" aria-live="polite">
+                        <p class="about-team-core-label">AI 虚拟员工</p>
+                        <div class="about-team-panel is-active" id="team-panel-0"><h3>AI 算法工程</h3><p>负责 Agent、语音、多模态模型与知识检索能力。</p></div>
+                        <div class="about-team-panel" id="team-panel-1"><h3>数字人制作</h3><p>负责超写实建模、动作、表情与实时渲染。</p></div>
+                        <div class="about-team-panel" id="team-panel-2"><h3>平台与终端工程</h3><p>负责 CMS、设备系统、业务接口与稳定部署。</p></div>
+                        <div class="about-team-panel" id="team-panel-3"><h3>方案与客户成功</h3><p>把客流、流程和业务目标转化为可运营方案。</p></div>
+                        <div class="about-team-panel" id="team-panel-4"><h3>生态技术协同</h3><p>联动硬件、算力与渠道伙伴，完成跨场景规模化交付。</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Proof: credentials + public case + logo wall -->
+        <section class="about-section about-proof" aria-labelledby="about-proof-title">
+            <div class="about-shell">
+                <header class="about-proof-head" data-reveal>
+                    <div>
+                        <p class="about-kicker">Recognition</p>
+                        <h2 id="about-proof-title" class="about-title">把技术做成可验证的交付</h2>
+                    </div>
+                    <a class="about-text-link" href="news.html">查看新闻动态 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                </header>
+
+                <div class="about-proof-grid">
+                    <div class="about-credentials">
+                        <article class="about-credential" data-reveal>
+                            <span class="about-credential-icon"><i data-lucide="shield-check" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>国家级高新技术企业</h3>
+                                <p>核心研发能力、持续创新能力与科技成果转化能力获得官方认定。</p>
+                            </div>
+                        </article>
+                        <article class="about-credential" data-reveal>
+                            <span class="about-credential-icon"><i data-lucide="badge-check" aria-hidden="true"></i></span>
+                            <div>
+                                <h3>深圳市“专精特新”中小企业</h3>
+                                <p>专业化、精细化、特色化与创新能力获得深圳市官方认可。</p>
+                            </div>
+                        </article>
+                    </div>
+                    <a class="about-proof-case" href="case-sino.html" data-reveal>
+                        <p class="about-tl-phase">公开项目</p>
+                        <h3>信和集团商业物业公开项目</h3>
+                        <dl>
+                            <div><dt>已公开上线点位</dt><dd>中港城、朗壹中心</dd></div>
+                            <div><dt>公开服务</dt><dd>访客迎宾、导览与咨询</dd></div>
+                            <div><dt>事实来源</dt><dd>前海梦工场网站公开报道</dd></div>
+                        </dl>
+                        <span class="about-text-link">查看案例详情 <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                    </a>
+                </div>
+
+                <ul class="about-logo-wall" aria-label="合作客户与生态伙伴" data-logo-wall>
+                    <li class="about-logo"><img src="assets/logos/sino-group.webp" alt="信和集团" loading="lazy"></li>
+                    <li class="about-logo"><img src="assets/logos/huawei.webp" alt="华为" loading="lazy"></li>
+                    <li class="about-logo"><img src="assets/logos/china-mobile.webp" alt="中国移动" loading="lazy"></li>
+                    <li class="about-logo"><img src="assets/logos/nvidia.webp" alt="NVIDIA" loading="lazy"></li>
+                    <li class="about-logo"><img src="assets/logos/tencent-music.webp" alt="腾讯音乐" loading="lazy"></li>
+                    <li class="about-logo"><img src="assets/logos/iflytek.webp" alt="科大讯飞" loading="lazy"></li>
+                    <li class="about-logo"><img src="assets/logos/baidu.webp" alt="百度" loading="lazy"></li>
+                    <li class="about-logo"><img src="assets/logos/htc-vive.webp" alt="HTC Vive" loading="lazy"></li>
+                    <li class="about-logo"><img src="assets/logos/fuzhou-university.webp" alt="福州大学" loading="lazy"></li>
+                    <li class="about-logo"><img src="assets/logos/shenzhen-university.webp" alt="深圳大学" loading="lazy"></li>
+                    <li class="about-logo"><img src="assets/logos/summer-palace.webp" alt="颐和园" loading="lazy"></li>
+                    <li class="about-logo"><img src="assets/logos/china-petroleum.webp" alt="中国石油" loading="lazy"></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 9. Finale: mission fills in on scroll + CTA -->
+        <section class="about-finale" aria-labelledby="about-finale-title">
+            <div class="about-shell">
+                <p class="about-kicker">Our mission</p>
+                <h2 id="about-finale-title" class="about-finale-quote" data-fill><span class="about-fill-text">让 AI 虚拟员工，成为真实空间里的新基础设施。</span></h2>
+                <p class="about-finale-lead">我们致力于打造「硬件 + 软件 + 服务 + 内容」一体化的智能服务生态圈，让企业和公共机构把人力释放到更有价值的工作中。</p>
+
+                <div class="about-cta" data-reveal>
+                    <div>
+                        <h3>为你的服务空间，配置一位 AI 虚拟员工</h3>
+                        <p>告诉我们空间、客流与业务目标，我们会评估适合的终端组合和落地路径。</p>
+                    </div>
+                    <div class="about-actions">
+                        <a href="contact.html?topic=product-demo" class="about-button about-button-primary" data-magnetic>预约演示</a>
+                        <a href="solutions.html" class="about-button">查看解决方案</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <div id="site-footer"></div>
     <div id="site-fab"></div>
-    <script src="recognition-news.js?v=20260715-2"></script>
-    <script src="site.js"></script>
-    <script>
-        // page parallax (runs after site.js has set up Lenis + ScrollTrigger sync)
-        (function () {
-            if (!window.gsap || !window.ScrollTrigger) return;
-            const g = window.gsap, ST = window.ScrollTrigger; g.registerPlugin(ST);
-            // depth scrubs run regardless of reduced-motion (same as the homepage parallax)
-            const bg = document.querySelector('.about-hero-bg');
-            if (bg) g.to(bg, { yPercent: 34, ease: 'none', scrollTrigger: { trigger: '.about-hero', start: 'top top', end: 'bottom top', scrub: 1 } });
-            const heroWrap = document.querySelector('.about-hero-wrap');
-            if (heroWrap) g.to(heroWrap, { yPercent: 26, ease: 'none', scrollTrigger: { trigger: '.about-hero', start: 'top top', end: 'bottom top', scrub: 1.1 } });
-            g.utils.toArray('.ed').forEach(function (sec, i) {
-                const w = sec.querySelector('.ed-wrap');
-                if (!w) return;
-                g.fromTo(w, { yPercent: i % 2 ? 12 : 14 }, { yPercent: i % 2 ? -12 : -14, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: 1 } });
-            });
-            // second layer: cards/images drift a bit more for depth
-            g.utils.toArray('.tcard img, .pillar').forEach(function (el) {
-                g.fromTo(el, { yPercent: 9 }, { yPercent: -9, ease: 'none', scrollTrigger: { trigger: el.closest('.ed'), start: 'top bottom', end: 'bottom top', scrub: 1.25 } });
-            });
-            // scroll-reveal entrance (skipped only under reduced-motion)
-            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                g.utils.toArray('.stat, .belief, .pillar, .tcard').forEach(function (el) {
-                    g.from(el, { y: 28, opacity: 0, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
-                });
-            }
-            window.addEventListener('load', function () { ST.refresh(); });
-        })();
-    </script>
+    <script src="site.js?v=20261203-1"></script>
 </body>
 </html>

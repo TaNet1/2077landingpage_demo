@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>幻真 Robo - 2077.AI</title>
-    <meta name="description" content="了解幻真 Robo，结合透明 OLED、移动底盘与智能交互的巡游型 AI 虚拟员工终端。">
+    <meta name="description" content="幻真 Robo：55 寸透明 OLED 移动机器人，自动建图、带队讲解、自动回充。">
     <meta property="og:title" content="幻真 Robo - 2077.AI">
-    <meta property="og:description" content="让 AI 虚拟员工主动抵达访客身边，承担巡游迎宾、导览与讲解。">
-    <meta property="og:image" content="https://www.2077.ai/assets/product-robo.png">
+    <meta property="og:description" content="幻真 Robo：55 寸透明 OLED 移动机器人，自动建图、带队讲解、自动回充。">
     <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,17 +17,28 @@
     <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="i18n.js"></script>
-    <link rel="stylesheet" href="page.css">
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="detail-page.css?v=20260827-3">
+    <script src="i18n.js?v=20261229-6"></script>
+    <link rel="stylesheet" href="site.css?v=20261229-6">
+    <link rel="stylesheet" href="sub.css?v=20261229-6">
+    <link rel="stylesheet" href="acts.css?v=20261229-6">
+    <link rel="stylesheet" href="p-robo.css?v=20261229-6">
 </head>
-<body class="theme-dark detail-page" data-detail="product-robo">
+<body class="sub theme-dark">
     <div id="site-nav"></div>
-    <main id="detail-root"></main>
+    <main>
+<section id="tour" class="act rb" aria-label="跟着 Robo 走一圈"><div class="act-stage"><canvas aria-hidden="true"></canvas>
+            <div class="act-cap"><div><h2>先走一遍，记住这个地方。</h2><p>270° 激光雷达边走边量，把整个展厅画成地图。最大能到 1000 × 1000 米。</p></div><div><h2>在地图上点几下，路线就有了。</h2><p>在后台标出讲解点，绑上要讲的内容。</p></div><div><h2>她带路，到点停下来讲。</h2><p>视频、图片和讲解同时出现，讲完再去下一站。</p></div><div><h2>有人走过来，她会让。</h2><p>激光雷达和超声波一起看路，能绕就绕，不能绕就等。</p></div><div><h2>随时打断，讲完接着走。</h2><p>先回答你的问题，再回到刚才的地方继续。</p></div><div><h2>没电了，自己回去充。</h2><p>连续工作 6 小时以上，不用人推，也不用人记。</p></div></div>
+            <div class="rb-dv" aria-hidden="true"><div class="dv dv-robo" ><div class="dv-s"><img src="assets/role-kiko.webp" alt=""></div><img src="assets/frame-robo.webp" alt=""></div><span class="bub">这是第一展区，请跟我来。</span><span class="bub">现在看到的是核心展品。</span><span class="bub is-q">它是怎么做出来的？</span><span class="bub">用的是分块铸造，我放个动画给你看。</span><span class="bub">好，我们继续往前走。</span><span class="bub">充电中，马上回来。</span></div>
+        </div></section>
+        <section class="glass"><div class="glass-bg"></div><div class="dv dv-robo" aria-hidden="true"><div class="dv-s"><img src="assets/role-kiko.webp" alt=""></div><img src="assets/frame-robo.webp" alt=""></div><div class="glass-t"><h2 class="h2">屏幕是透明的，她就站在展品前面。</h2><p class="lead">黑色的地方完全透光，只留下她和内容。移动鼠标，看看她身后。</p></div></section>
+        <section class="wrap sec"><h2 class="h2">硬件上的底气。</h2><div class="nums"><div><b>55 寸</b><span>透明 OLED，对比度 150000:1</span></div><div><b>270 度</b><span>激光雷达，加 3 个超声波传感器</span></div><div><b>6 小时以上</b><span>连续工作，低电量自动回充</span></div><div><b>10 个麦克风</b><span>60 度定向拾音，内置回音消除</span></div></div></section>
+        <section class="wrap sec say"><h2 class="h2">指挥她，用嘴就行。</h2><ul><li><b>“去一号展台。”</b><span>她自己找路过去</span></li><li><b>“开始贵宾接待。”</b><span>按提前排好的路线和讲解走</span></li><li><b>“先停一下。”</b><span>马上停下，等你说继续</span></li><li><b>“去充电吧。”</b><span>回到充电桩，下次再叫她</span></li></ul></section>
+        <div class="wrap end"><p>给我们一张平面图，就能先规划路线。</p><a class="btn" href="contact.html">联系商务</a></div>
+    </main>
     <div id="site-footer"></div>
     <div id="site-fab"></div>
-    <script src="detail-page.js?v=20260827-2"></script>
-    <script src="site.js?v=20260827-2"></script>
+    <script src="site.js?v=20261229-6"></script>
+    <script src="sub.js?v=20261229-6"></script>
+    <script type="module" src="p-robo.js?v=20261229-6"></script>
 </body>
 </html>

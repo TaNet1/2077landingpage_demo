@@ -210,7 +210,9 @@ body.theme-dark ::selection { background: rgba(189, 0, 255, 0.34); color: #fff; 
 .mega-split:has(.mega-option[data-preview="hotel"]:hover) .preview-hotel,
 .mega-split:has(.mega-option[data-preview="finance"]:hover) .preview-finance,
 .mega-split:has(.mega-option[data-preview="sino"]:hover) .preview-sino,
-.mega-split:has(.mega-option[data-preview="case-tourism"]:hover) .preview-case-tourism,
+.mega-split:has(.mega-option[data-preview="fire"]:hover) .preview-fire,
+.mega-split:has(.mega-option[data-preview="museum"]:hover) .preview-museum,
+.mega-split:has(.mega-option[data-preview="scenic"]:hover) .preview-scenic,
 .mega-split:has(.mega-option[data-preview="about"]:hover) .preview-about,
 .mega-split:has(.mega-option[data-preview="news"]:hover) .preview-news,
 .mega-split:has(.mega-option[data-preview="contact"]:hover) .preview-contact { opacity: 1; transform: scale(1); z-index: 2; }
@@ -276,6 +278,9 @@ body.theme-dark ::selection { background: rgba(189, 0, 255, 0.34); color: #fff; 
 a.sf-contact:hover .sf-contact-icon { border-color: rgba(189, 0, 255, 0.5); background: rgba(189, 0, 255, 0.1); }
 
 .fab { position: fixed; right: 26px; bottom: 26px; z-index: 60; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+/* The closed menu still takes up space; only visible parts may catch clicks. */
+.fab { pointer-events: none; }
+.fab-main { pointer-events: auto; }
 .fab-main {
     position: relative;
     width: 60px; height: 60px; border-radius: 50%;

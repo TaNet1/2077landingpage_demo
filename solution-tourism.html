@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>文旅景区解决方案 - 2077.AI</title>
-    <meta name="description" content="面向景区与游客中心的 AI 虚拟员工解决方案，覆盖票务咨询、路线规划、多语讲解与游客服务。">
+    <meta name="description" content="从进园到离开，AI 虚拟员工一路陪游客问路、讲故事、找吃的、赶演出。">
     <meta property="og:title" content="文旅景区解决方案 - 2077.AI">
-    <meta property="og:description" content="将景点知识、路线推荐和游客咨询汇入统一的数字化服务入口。">
-    <meta property="og:image" content="https://www.2077.ai/assets/space-culture.webp">
+    <meta property="og:description" content="从进园到离开，AI 虚拟员工一路陪游客问路、讲故事、找吃的、赶演出。">
     <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,17 +17,25 @@
     <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="i18n.js"></script>
-    <link rel="stylesheet" href="page.css">
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="detail-page.css?v=20260827-3">
+    <script src="i18n.js?v=20261229-6"></script>
+    <link rel="stylesheet" href="site.css?v=20261229-6">
+    <link rel="stylesheet" href="sub.css?v=20261229-6">
+    <link rel="stylesheet" href="acts.css?v=20261229-6">
+    <link rel="stylesheet" href="p-tour.css?v=20261229-6">
 </head>
-<body class="theme-dark detail-page" data-detail="solution-tourism">
+<body class="sub theme-dark">
     <div id="site-nav"></div>
-    <main id="detail-root"></main>
+    <main>
+<section id="walk" class="act walk" aria-label="一位游客的一天"><div class="act-stage"><div class="walk-m" aria-hidden="true"><img src="assets/scene-scenic.webp" alt=""><svg viewBox="0 0 1672 941"><path class="wp" d="M200 925C150 800 170 700 300 612C380 552 450 520 560 560C660 590 760 540 850 505C980 460 1120 470 1230 415C1330 370 1240 350 1330 312C1440 285 1500 262 1430 225C1380 200 1420 172 1478 168" fill="none" stroke="#ffb54a" stroke-width="7" stroke-linecap="round"/><g class="pin" transform="translate(200 850)"><circle r="15" fill="#fff"/><circle r="8" fill="#c400ee"/></g><g class="pin" transform="translate(420 545)"><circle r="15" fill="#fff"/><circle r="8" fill="#c400ee"/></g><g class="pin" transform="translate(850 455)"><circle r="15" fill="#fff"/><circle r="8" fill="#c400ee"/></g><g class="pin" transform="translate(1370 560)"><circle r="15" fill="#fff"/><circle r="8" fill="#c400ee"/></g><g class="pin" transform="translate(1480 150)"><circle r="15" fill="#fff"/><circle r="8" fill="#c400ee"/></g><g class="me"><circle r="26" fill="#ffb54a" opacity=".35"/><circle r="12" fill="#fff" stroke="#ff8a00" stroke-width="5"/></g></svg></div>
+            <h1 class="h1">跟着一位游客，走完这一天。</h1><div class="walk-s"><time data-i18n-skip>09:30</time><h2>进园</h2><p class="q">第一次来，两个小时怎么逛？</p><p class="a">先过石桥，再去茶室和亭子，正好一圈。路线发到您手机上了。</p></div><div class="walk-s"><time data-i18n-skip>10:10</time><h2>石桥</h2><p class="q">这座桥有什么故事？</p><p class="a">您摸摸栏杆，每根柱头刻的都不一样。想听它的来历，还是听工匠怎么造的？</p></div><div class="walk-s"><time data-i18n-skip>12:00</time><h2>茶室</h2><p class="q">附近有能吃饭的地方吗？</p><p class="a">前面茶室有简餐，靠湖的位子还有两张。</p></div><div class="walk-s"><time data-i18n-skip>14:00</time><h2>戏台</h2><p class="q">下午的戏几点开始？</p><p class="a">两点半开演，现在过去还能坐前排。</p></div><div class="walk-s"><time data-i18n-skip>16:30</time><h2>山顶的亭子</h2><p class="q">出口怎么走？我的脚走不动了。</p><p class="a">坐旁边的接驳车，10 分钟到东门。今天辛苦啦！</p></div></div></section>
+        <section class="wrap sec"><h2 class="h2">游客省心，景区也省力。</h2><div class="big3"><div><b>45 秒</b><span>游客等一个答案的时间，以前要 5 分钟</span></div><div><b data-i18n-skip>230</b><span>一台设备一天最多接待的人次，抵得上两位导览员</span></div><div><b data-i18n-skip>+30%</b><span>游客满意度提升</span></div></div></section>
+        <section class="guide"><div class="wrap"><div><h2 class="h2">请一位只属于你的导游。</h2><p class="lead">可以是历史人物，也可以是吉祥物。换上你的服装，讲你的故事，用游客的语言。</p></div></div><img src="assets/role-panda.webp" alt="小熊猫形象的虚拟导游" loading="lazy"></section>
+        <div class="wrap end"><p>你的景区，最想先讲哪个故事？</p><a class="btn" href="contact.html">联系商务</a></div>
+    </main>
     <div id="site-footer"></div>
     <div id="site-fab"></div>
-    <script src="detail-page.js?v=20260827-2"></script>
-    <script src="site.js?v=20260827-2"></script>
+    <script src="site.js?v=20261229-6"></script>
+    <script src="sub.js?v=20261229-6"></script>
+    <script type="module" src="p-tour.js?v=20261229-6"></script>
 </body>
 </html>

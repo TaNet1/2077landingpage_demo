@@ -1,6 +1,6 @@
 # 2077.AI 官网项目交接文档
 
-更新时间：2026-12-28
+更新时间：2026-12-29
 当前本地预览：手工命令 `npx serve -l 4181 .` 对应 `http://localhost:4181/`；仓库现有 `.claude/launch.json` 的 `static` 配置使用 4178。
 
 > ⚠️ **本文档为交接日志，谁动了项目谁就在「## 交接记录」最上方补一条**，写清：本次改了什么、为什么、还有什么没做、有什么坑。这样下一个接手的人（Claude 或 Codex）能无缝继续。
@@ -11,18 +11,17 @@
 
 ### 当前工作区状态
 
+2026-12-29：首页和全部子页面已在分支 `redesign-2077` 上重做，经用户同意提交并推送到该分支，**未合并到 `main`、未部署**。以下为此前 main 的状态。
+
 2026-12-28 已按用户明确授权，将当前累计的首页、角色视频、FAQ、公共组件、三语和内容页面及项目文档提交并推送至 `origin/main`。业务提交为 `508c2792aa5024f7f3e4ce71c2d49e5b23f5a216`（`feat: refresh company website and grouped FAQ`），远端完整哈希已核对，代码推送后项目工作区干净。验收包含18项语法检查、147资源HTTP检查和63组浏览器路径。未执行站点部署；本次推送回执与当前状态随后单独作为文档提交同步。此前交接中的“未提交 / 未推送”是历史状态，当前以本条和 [当日记录](Develop_doc/交接记录_2026-12-28.md) 为准。
 
 ### 已知问题（按优先级）
 
-1. **390px 的产品职责表有意横向滚动** —— 最终 25 页扫描中，这是唯一允许的内部横向滚动，用于保留职责列的可读性；不要把它当成页面裁切后强行压成不可读单列。
-2. **案例证据边界必须继续守住** —— 目前只有信和集团相关页面引用了公开报道作为外部证据；天津消防教育基地使用“项目实践”口径，博物馆/展馆与景区游客中心是“场景方法”，不是已公开验证的具名客户案例。所有 `space-*.webp` 和生成式首屏图均为场景示意，不能当作客户现场或成效证据。
-3. **两处 `backdrop-filter` 违反了「Grainient 上不用 backdrop-filter」的约定**（2026-07-15 补文档时发现，未修）：
-   - `recognition.css:364` 的 `.rc-media-source`（新闻卡左上角的媒体来源胶囊）—— 该模块当前没有挂载到 `index.html`，所以不会影响现有首页；后续恢复 `#recognition` 时必须先处理。按原设计会有 12 个胶囊（6 张卡 × 跑马灯复制）在动态 canvas 上持续移动，属于高风险每帧重采样点。
-   - `product-matrix.css:215-223` 的 `.pm-channel-card`（幻真Omni 周围 4 个渠道浮层）—— 包在 `@supports` 里。**注意该文件第 5 行的文件头注释仍写着「NO backdrop-filter」，已与代码不符**，属自相矛盾，修的时候一并处理。
-   - 两处都是后续轮次加进来的。按 `#pain`/`#backend`/`#spaces` 踩过的坑，这正是滚动卡顿的来源；但**本轮没有实测确认它们真的掉帧**（当前环境截不了图、量不了帧），所以先记录不动手。要修就照 backend/spaces 的做法换成纯半透明底色。
-4. **联系表单尚无真实提交链路** —— 首页与 `contact.html` 仍只阻止默认提交，没有 API、CRM 或邮件写入逻辑。
-5. **死 CSS 待清理** —— `index.html` / `page.css` 里旧的 `.navbar` / `.footer` / FAB 规则；`index.html` 里 `#products.scroll-story` / `.product-story-card` 等孤儿规则；`#moat-legacy` 整段（已 `hidden`）。
+1. **后台页的标签栏在手机上可以横滑** —— `product-cms.html` 的有意设计，不是溢出。
+2. **占位图不能当成现场照片** —— 现场实拍只有 `assets/cases/`；`act-*`、`scene-*`、`piece-*`、`space-*` 都是生成图。颐和园、三星堆只有公司介绍作依据，没有现场照片。
+3. **两处 `backdrop-filter` 问题已随文件删除** —— `recognition.css` 与 `product-matrix.css` 已于 2026-12-29 删除。
+4. **联系表单没有接后台** —— `contact.html` 填完后由访客自己用邮件发送或复制，没有 API、CRM 写入。
+5. **死 CSS 待清理** —— `index.html` 里旧的 `.navbar` / `.footer` / FAB 规则；`index.html` 里 `#products.scroll-story` / `.product-story-card` 等孤儿规则。
 6. **首屏改用 UE 离线渲染的三角色视频** —— `hero-female-tech`（Kiko v07）、`hero-male-suit`（Mike v14）与 `hero-lesser-panda`（Panda v15）各提供 MP4 / WebP。原生成式 `hero-virtual-employee.webp` 继续保留供其他能力示意；角色视频也不是客户现场。不要把已取消的旗袍重新放回首屏播放列表。
 
 ### 长期约定
@@ -34,47 +33,50 @@
 
 ## 子页面维护入口
 
-当前核心子页面不再全部复用旧 `page.css` 卡片模板，维护时先按页面类型找对应入口：
+每个子页面有自己的 HTML 和 `p-*.css` / `p-*.js`，共用 `sub.css`、`sub.js`、`act-core.js`。页面和文件的对应关系见 `README.md` 的「页面类型」。
 
-| 页面类型 | 页面 | 主要维护文件 |
-| --- | --- | --- |
-| 品牌叙事 | `about-background.html` | `about-background.css`、`about-background.js` |
-| 新闻 | `news.html` | `news.css`、`news.js`、`recognition-news.js` |
-| 内容总览 | `products.html`、`solutions.html`、`cases.html` | `catalog.css`、`catalog.js` |
-| 分型详情 | 5 个产品、6 个方案、4 个案例详情 | `detail-page.js` 的 `DETAIL_VARIANTS`、分型渲染器与 `detail-page.css` |
-| About 能力详情 | `about-{agent,avatar,cms,hardware,mission}.html` | `detail-page.js` 的 `about` 分型与 `detail-page.css` |
-
-20 个分型详情页的 HTML 只保留元信息与壳层，正文按 `data-detail` 从 `detail-page.js` 生成；5 个 About 包装页也必须显式加载 `detail-page.css`：
-
-```html
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>详情标题 - 2077.AI</title>
-    <!-- 字体、CDN 与 i18n.js 按现有详情页保留 -->
-    <link rel="stylesheet" href="page.css">
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="detail-page.css">
-</head>
-<body class="theme-dark detail-page" data-detail="solution-mall">
-    <div id="site-nav"></div>
-    <main id="detail-root"></main>
-    <div id="site-footer"></div>
-    <div id="site-fab"></div>
-    <script src="detail-page.js"></script>
-    <script src="site.js"></script>
-</body>
-</html>
-```
-
-- 导航、页脚与 FAB 模板仍在 `site.js`；产品、方案和案例详情正文不要重复写进各自 HTML。
-- 新增或修改任何中文正文、替代文本或无障碍标签时，同步维护 `i18n.js` 的 `zh-HK` 与 `en`。
-- 案例页面必须标明内容是“公开项目”“项目实践”还是“场景方法”，并为公开事实保留来源链接；不得用场景示意图暗示客户现场。
-- 详情页按 `capability`、`operations`、三种 `hardware-*`、`journey`、`governance`、`experience`、`dossier`、`retrospective`、`blueprint`、`about` 分型维护；共享基础组件不等于共享同一页面结构。
+- 导航、页脚与 FAB 模板在 `site.js`。导航里新增一项时，`site.css` 的 `.mega-split:has(...)` 也要加一行，否则右侧预览是黑的。
+- 新增或修改中文时，同步 `i18n.js` 的 `zh-HK` 与 `en`。文件末尾按 `/* >>> pages-xxx */` 分组。
+- 改了共用文件，要同步更新各页引用里的 `?v=`。
 
 ## 交接记录（倒序，最新在上）
+
+### 2026-12-29 全部子页面重做（已提交到 `redesign-2077`）
+
+- 22 个子页面全部重做，每页一种讲法，没有共用结构；新增 `product-omni.html`。原来的 5 个 About 能力页和 `about.html` 改为跳转页。
+- 导航、页脚、下拉预览的文字和图片已更新，案例菜单改为四项，Omni 指向新页面。
+- 新文件：`sub.css`、`sub.js`、22 组 `p-*.css` / `p-*.js`。
+- 占位图（生成）：`act-parking`、`act-shops`、`scene-scenic`、`scene-hotel`、`scene-bank`、`piece-bronze`、`piece-porcelain`、`piece-headdress`，等真实素材替换。
+- 对话和展品讲解是示例内容。政务页的材料清单已在页面注明以当地规定为准。
+- 景区案例写了颐和园、三星堆，依据是公司介绍，没有现场照片。用户 2026-12-29 已确认可以公开写成案例。
+- 联系表单不接后台：填完后由访客自己用邮件发送或复制。“工作日 24 小时内回复”用户已确认可用于商务咨询。
+- 20 个不再引用的旧文件已按用户确认删除（2026-12-29），需要时可从 git 历史找回：`about-background.css/js`、`catalog.css/js`、`detail-page.css/js`、`news.css/js`、`contact.css`、`recognition.css`、`recognition-news.js`、`page.css`、`service-scene.css/js`、`capabilities.css/js`、`backend.css`、`product-matrix.css`、`cases-showcase.css`、`spaces.css`。
+- 验证：23 个页面 × 3 种语言 × 3 种宽度（1440 / 768 / 390）无报错、无横向溢出、无漏翻；11 个滚动场景在 1920 宽下中位帧间隔 16.7 ms，99% 的帧不超过 16.8 ms；跳转、筛选、表单、滑块和按压节奏已测。只在本机 Chrome 上测过，Safari、Firefox 和真机未测。
+- 注意：`npx serve` 会把 `xxx.html?topic=` 跳成不带参数的地址，本地测预选要用 `/contact?topic=pilot`。
+
+### 2026-12-28 首页改造完成（已提交到 `redesign-2077`）
+
+- 首页顺序：首屏、`#pain` 走近终端、`#actListen` 听懂你、`#actHuman` 像真人、`#actServe` 办成事、`#capabilities` 一套系统、`#insight` 越用越懂、`#backend` CMS 可操作演示、`#products` 四种终端、`#cases` 现场实拍、交付、Logo、联系、FAQ。
+- 代码：`act-arrive.js`、`act-human.js`、`act-insight.js`、`act-flow.js`（系统、产品、案例）、`cms-demo.js`、`home.css`。`home.css` 必须放在 `<head>` 最后，才能盖过旧的浅色规则。
+- 页面以深色为主，`#insight` 后半段和 `#backend` 用浅色。原全页浅色背景 `#homeLightCanvas` 已移除。
+- 数据依据：`#insight` 的 561 个点和分时数量来自运营报告截图；561 ÷ 7 = 80.1，所以日均 80.1 对应一周 561 次。报告里被打码的第一名没有写上页面。原来的 14 天总量不再展示。
+- 照片：`assets/cases/` 来自公司介绍，用户确认可公开；路人的脸已打码。信和已上线点位经用户确认为中港城、奥海城、朗壹中心、帝国中心。
+- 占位：`act-mall.webp` 是生成图；「像真人」的线框和灰模由 `avatar-relief.webp` 在浏览器里模拟，等 UE 素材 A8 到位后替换。UE 清单见 `Company_Project/UE素材/`。
+- `product-omni.html` 尚未创建，首页 Omni 暂时链到 `product-huanzhen.html`。
+- `service-scene.*`、`capabilities.*`、`backend.css`、`product-matrix.css`、`cases-showcase.css`、`spaces.css` 已于 2026-12-29 删除；`index.html` 内联的旧区块样式仍待清理。
+- 验证：3 种语言 × 3 种尺寸共 9 种组合无报错、无横向溢出；1920 宽各场景中位帧间隔 16.7 ms。
+
+### 2026-12-28 首页样板：开场、「听懂你」「办成事」两幕（已提交到 `redesign-2077`）
+
+- 用户确认的方向：全站以深色为主，后台与数据部分用浅色；动效可以放开，但每个特效都要服务于内容。工作分支 `redesign-2077`。
+- 首屏：新增 2026→2077 开场（每个浏览器会话只播一次，点击、按键或滚动可跳过，减少动态模式不播）和「问她一句试试」三个提问按钮。按钮通过 `hero-ask` 事件进入原有视频时钟，没有另加计时器。
+- `#actListen`、`#actServe` 是整屏滚动场景，替换原能力卡 01、02、03、06、07、08、09；04、05、10 暂时保留，等样板确认后再改。
+- 文件：`act-core.js`（滚动进度、可见性、共用函数）、`act-listen.js`、`act-serve.js`、`acts.css`、`hero-2077.js`、`hero-2077.css`；Three.js 0.179.1 放在 `vendor/`，接近场景时才加载。
+- 新的深色整屏区块加 `data-nav-dark`，导航会自动变为深色样式。
+- 滚动场景不依赖 GSAP。减少动态模式下仍跟随滚动，但不做自动漂移和镜头环绕。
+- 占位图：`assets/act-bistro.webp`、`act-bowl.webp`、`act-noodle.webp` 由 Codex 生成，待替换为真实素材。二维码是示意图形，不能扫描。
+- 数据：用户确认以日均 80.1 次为准，14 日总量由 1,147 改为 1,121（80.1 × 14）。
+- 待清理：样板确认后，删除 `capabilities.css` / `capabilities.js` 中已移除卡片的规则。
 
 ### 2026-12-28 · Codex：官网代码已提交并推送 main
 

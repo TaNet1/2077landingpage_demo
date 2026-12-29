@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>展厅导览解决方案 - 2077.AI</title>
-    <meta name="description" content="面向企业展厅、博物馆与展览空间的 AI 虚拟员工解决方案，提供导览、讲解与内容问答。">
+    <meta name="description" content="同一件展品，讲给孩子听，也讲给行家听。AI 虚拟员工让每位观众都能追问。">
     <meta property="og:title" content="展厅导览解决方案 - 2077.AI">
-    <meta property="og:description" content="让展项内容从单向陈列转化为可提问、可探索的互动讲解体验。">
-    <meta property="og:image" content="https://www.2077.ai/assets/space-enterprise.webp">
+    <meta property="og:description" content="同一件展品，讲给孩子听，也讲给行家听。AI 虚拟员工让每位观众都能追问。">
     <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,17 +17,24 @@
     <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="i18n.js"></script>
-    <link rel="stylesheet" href="page.css">
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="detail-page.css?v=20260827-3">
+    <script src="i18n.js?v=20261229-6"></script>
+    <link rel="stylesheet" href="site.css?v=20261229-6">
+    <link rel="stylesheet" href="sub.css?v=20261229-6">
+    <link rel="stylesheet" href="p-exhibit.css?v=20261229-6">
 </head>
-<body class="theme-dark detail-page" data-detail="solution-exhibit">
+<body class="sub theme-dark">
     <div id="site-nav"></div>
-    <main id="detail-root"></main>
+    <main>
+<section class="pc"><div class="pc-img"><img src="assets/piece-bronze.webp" alt=""><img src="assets/piece-porcelain.webp" alt=""><img src="assets/piece-headdress.webp" alt=""></div><div class="wrap pc-c"><h1>同一件展品，换个人听，就换个讲法。</h1><div class="seg" role="group" aria-label="讲给谁听"><button type="button">讲给孩子</button><button type="button">讲给我</button><button type="button">讲给行家</button></div><p class="pc-say" aria-live="polite" data-i18n-skip></p><div class="pc-ask" data-i18n-skip><button type="button"></button><button type="button"></button></div></div>
+            <div class="pc-nav" role="group" aria-label="选择展品"><button type="button"><img src="assets/piece-bronze.webp" alt=""><span>青铜面具</span></button><button type="button"><img src="assets/piece-porcelain.webp" alt=""><span>青花瓷瓶</span></button><button type="button"><img src="assets/piece-headdress.webp" alt=""><span>戏曲头饰</span></button></div><script type="application/json" id="pieces">[{"t": ["它像不像一个外星人？大大的眼睛伸出来，好像能看得很远很远。三千多年前的人，把心里最厉害的神做成了这个样子。", "这是一件青铜面具，距今三千多年。突出的眼睛和张开的耳朵，常被理解为“看得远、听得远”，可能和祭祀有关。", "注意眼柱与面部的连接。这类面具多用分铸再合范的方法，先铸部件，再与主体浇接。表面绿锈是长期埋藏形成的铜腐蚀产物。"], "q": [ ["它是怎么做出来的？", "先用泥做模子，再把一千度左右的铜水倒进去。眼睛和耳朵是分开铸，再接上去的。"], ["为什么眼睛突出来？", "目前没有定论。有人认为是在表现看得很远的神，也有人认为和祖先传说有关。"] ]}, {"t": ["找一找，瓶子上藏着一条龙！它在云里飞，下面还有大海浪。蓝色是用一种石头磨成粉画上去的。", "这是一件青花云龙纹瓶。先在泥坯上用钴料画画，再罩一层透明釉，入窑高温烧成，所以蓝色在釉下面，不会褪。", "看龙身鳞片的分水和线条浓淡，能判断画工。颈部缠枝莲、肩部如意云头、底部海水江崖，是层次分明的经典布局。"], "q": [ ["龙有几个爪子？", "数一数，每只脚上的爪子数量常常代表等级。在古代，五爪龙多用于皇家。"], ["蓝色为什么这么亮？", "颜料里的钴在一千三百度左右的窑火里变成蓝色，上面又有一层透明的釉。"] ]}, {"t": ["这是唱戏时戴在头上的，像不像一座小花园？上面有两只凤凰，还有会晃来晃去的红绒球！", "这是戏曲演员佩戴的头饰。绒球、珠串和凤凰会随着动作颤动，让台下最后一排也看得到人物的情绪。", "蓝色部分是仿点翠工艺。传统点翠使用翠鸟羽毛，现在多用染色鹅毛或丝绸替代，既保留光泽，也保护鸟类。"], "q": [ ["戴着重不重？", "很重，演员要练很久才能戴着它跑动、转身，还不掉。"], ["谁会戴这个？", "多是戏里身份高贵的女性角色，比如公主或后妃。"] ]}]</script></section>
+        <section class="wrap sec howx"><h2 class="h2">策展人定主线，观众随便问。</h2><dl><div><dt>内容由你审定</dt><dd>讲解词、图片和视频先经过馆方确认。没有依据的，她会说不确定。</dd></div><div><dt>画面跟着讲</dt><dd>说到哪个细节，屏幕就放大哪里，也能联动现场的灯光和投影。</dd></div><div><dt>还能带着走</dt><dd>换成会走的 Robo，就能带队讲解。 <a href="product-robo.html" style="text-decoration:underline;text-underline-offset:5px">看看 Robo</a></dd></div></dl></section>
+        <section class="lead2" aria-label="现场实拍"><figure><img src="assets/cases/wenbo.webp" alt="上海文博宫" loading="lazy"><figcaption>上海文博宫<span>参观前先问问她</span></figcaption></figure><figure><img src="assets/cases/handan.webp" alt="邯郸博物馆" loading="lazy"><figcaption>邯郸博物馆<span>在大屏上讲历史</span></figcaption></figure></section>
+        <div class="wrap end"><p>挑一件镇馆之宝，我们先做一段给你听。</p><a class="btn" href="contact.html">联系商务</a></div>
+    </main>
     <div id="site-footer"></div>
     <div id="site-fab"></div>
-    <script src="detail-page.js?v=20260827-2"></script>
-    <script src="site.js?v=20260827-2"></script>
+    <script src="site.js?v=20261229-6"></script>
+    <script src="sub.js?v=20261229-6"></script>
+    <script type="module" src="p-exhibit.js?v=20261229-6"></script>
 </body>
 </html>

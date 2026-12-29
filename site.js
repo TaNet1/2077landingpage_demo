@@ -26,21 +26,21 @@
                         <div class="mega-split">
                             <div class="mega-list">
                                 <div class="mega-section-label">软件</div>
-                                <a href="product-huanzhen.html" class="mega-link mega-option" data-preview="huanzhen"><span class="mega-icon"><i data-lucide="sparkles" class="w-5 h-5"></i></span><span><h5>幻真</h5><p>AI 虚拟员工软件，承接问答、导览、讲解和营销转化。</p></span></a>
-                                <a href="product-cms.html" class="mega-link mega-option" data-preview="cms"><span class="mega-icon"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></span><span><h5>幻真CMS</h5><p>统一管理知识库、话术、内容发布、设备和运营数据。</p></span></a>
-                                <a href="product-huanzhen.html" class="mega-link mega-option" data-preview="omni"><span class="mega-icon"><i data-lucide="panels-top-left" class="w-5 h-5"></i></span><span><h5>幻真Omni</h5><p>Web / H5 / 小程序 / APP 全渠道覆盖。</p></span></a>
+                                <a href="product-huanzhen.html" class="mega-link mega-option" data-preview="huanzhen"><span class="mega-icon"><i data-lucide="sparkles" class="w-5 h-5"></i></span><span><h5>幻真</h5><p>会听、会想、会说的 AI 虚拟员工。</p></span></a>
+                                <a href="product-cms.html" class="mega-link mega-option" data-preview="cms"><span class="mega-icon"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></span><span><h5>幻真CMS</h5><p>教她新知识，看大家都在问什么。</p></span></a>
+                                <a href="product-omni.html" class="mega-link mega-option" data-preview="omni"><span class="mega-icon"><i data-lucide="panels-top-left" class="w-5 h-5"></i></span><span><h5>幻真Omni</h5><p>同一个她，也在网页、小程序和 App 里。</p></span></a>
                                 <div class="mega-section-label">硬件</div>
-                                <a href="product-nano.html" class="mega-link mega-option" data-preview="nano"><span class="mega-icon"><i data-lucide="tablet-smartphone" class="w-5 h-5"></i></span><span><h5>幻真 Nano</h5><p>24 寸一体机，小空间快速部署的 AI 接待入口。</p></span></a>
-                                <a href="product-pro.html" class="mega-link mega-option" data-preview="pro"><span class="mega-icon"><i data-lucide="monitor" class="w-5 h-5"></i></span><span><h5>幻真 Pro</h5><p>75 寸 4K 大屏，面向大堂、展厅和旗舰点位。</p></span></a>
-                                <a href="product-robo.html" class="mega-link mega-option" data-preview="robo"><span class="mega-icon"><i data-lucide="bot" class="w-5 h-5"></i></span><span><h5>幻真 Robo</h5><p>透明 OLED 移动机器人，主动巡游讲解与迎宾。</p></span></a>
+                                <a href="product-nano.html" class="mega-link mega-option" data-preview="nano"><span class="mega-icon"><i data-lucide="tablet-smartphone" class="w-5 h-5"></i></span><span><h5>幻真 Nano</h5><p>24 寸，放在服务台边就能用。</p></span></a>
+                                <a href="product-pro.html" class="mega-link mega-option" data-preview="pro"><span class="mega-icon"><i data-lucide="monitor" class="w-5 h-5"></i></span><span><h5>幻真 Pro</h5><p>75 寸 4K 大屏，和真人一样高。</p></span></a>
+                                <a href="product-robo.html" class="mega-link mega-option" data-preview="robo"><span class="mega-icon"><i data-lucide="bot" class="w-5 h-5"></i></span><span><h5>幻真 Robo</h5><p>会自己走路的讲解员，屏幕是透明的。</p></span></a>
                             </div>
                             <div class="mega-preview">
-                                <div class="mega-preview-card preview-nano"><div class="mega-preview-visual is-product" style="background-image:url('assets/product-nano.png')"></div><div class="mega-preview-copy"><h4>轻量试点入口</h4><p>适合服务台、楼层入口和咨询点位，快速上线 AI 接待、问答和导览。</p></div></div>
-                                <div class="mega-preview-card preview-pro"><div class="mega-preview-visual is-product" style="background-image:url('assets/product-pro.png')"></div><div class="mega-preview-copy"><h4>旗舰视觉中心</h4><p>75 寸 4K 大屏承接大堂迎宾、展厅讲解和品牌内容展示。</p></div></div>
-                                <div class="mega-preview-card preview-robo"><div class="mega-preview-visual is-product" style="background-image:url('assets/product-robo.png')"></div><div class="mega-preview-copy"><h4>移动讲解员</h4><p>透明 OLED + 自主巡航，适合展馆、景区和大型活动的主动服务。</p></div></div>
-                                <div class="mega-preview-card active preview-huanzhen"><div class="mega-preview-visual" style="background-image:url('assets/avatar-1.png')"></div><div class="mega-preview-copy"><h4>虚拟员工软件</h4><p>把 Agent、数字人、语音交互和业务流程封装成可复用的软件能力，可部署到硬件和线上渠道。</p></div></div>
-                                <div class="mega-preview-card preview-cms"><div class="mega-preview-visual" style="background-image:url('assets/avatar-3.png')"></div><div class="mega-preview-copy"><h4>运营管理后台</h4><p>统一维护知识库、导览路线、营销内容、设备状态和服务数据，让虚拟员工可持续运营。</p></div></div>
-                                <div class="mega-preview-card preview-omni"><div class="mega-preview-visual" style="background-image:url('assets/product-omni.png')"></div><div class="mega-preview-copy"><h4>线上数字客服</h4><p>把同一套 Agent 与虚拟人能力部署到网页、小程序和 APP，线上线下共享知识与服务数据。</p></div></div>
+                                <div class="mega-preview-card preview-nano"><div class="mega-preview-visual is-product" style="background-image:url('assets/product-nano.png')"></div><div class="mega-preview-copy"><h4>小地方也放得下</h4><p>电梯口、服务台、走廊尽头，一层一台也不占地方。</p></div></div>
+                                <div class="mega-preview-card preview-pro"><div class="mega-preview-visual is-product" style="background-image:url('assets/product-pro.png')"></div><div class="mega-preview-copy"><h4>十米外就看见她</h4><p>适合大堂和正门。人走近，她就会主动打招呼。</p></div></div>
+                                <div class="mega-preview-card preview-robo"><div class="mega-preview-visual is-product" style="background-image:url('assets/product-robo.png')"></div><div class="mega-preview-copy"><h4>她带你走过去</h4><p>认得路，会避开人，没电了自己回去充。</p></div></div>
+                                <div class="mega-preview-card active preview-huanzhen"><div class="mega-preview-visual" style="background-image:url('assets/avatar-1.png')"></div><div class="mega-preview-copy"><h4>开口就能聊</h4><p>从一句话开始，看她怎么听懂、查到、说出来，再把画面调给你看。</p></div></div>
+                                <div class="mega-preview-card preview-cms"><div class="mega-preview-visual" style="background-image:url('assets/avatar-3.png')"></div><div class="mega-preview-copy"><h4>你来管，她来做</h4><p>改答案、换形象、看数据，一个网页就够。</p></div></div>
+                                <div class="mega-preview-card preview-omni"><div class="mega-preview-visual is-product" style="background-image:url('assets/product-omni.png')"></div><div class="mega-preview-copy"><h4>回到家也能接着问</h4><p>来之前问交通，走了以后问售后，她都记得你聊到哪里。</p></div></div>
                             </div>
                         </div>
                     </div>
@@ -50,20 +50,20 @@
                     <div class="mega-menu" style="min-width: 720px;">
                         <div class="mega-split">
                             <div class="mega-list">
-                                <a href="solution-mall.html" class="mega-link mega-option" data-preview="mall"><span class="mega-icon"><i data-lucide="building-2" class="w-5 h-5"></i></span><span><h5>商业综合体</h5><p>迎宾、导购、找店、活动推荐与会员转化。</p></span></a>
-                                <a href="solution-gov.html" class="mega-link mega-option" data-preview="gov"><span class="mega-icon"><i data-lucide="landmark" class="w-5 h-5"></i></span><span><h5>政务公共服务</h5><p>办事咨询、材料核验、窗口分流与数据合规。</p></span></a>
-                                <a href="solution-tourism.html" class="mega-link mega-option" data-preview="tourism"><span class="mega-icon"><i data-lucide="map" class="w-5 h-5"></i></span><span><h5>文旅景区</h5><p>金牌导游、路线规划、文化讲解与游客互动。</p></span></a>
-                                <a href="solution-exhibit.html" class="mega-link mega-option" data-preview="exhibit"><span class="mega-icon"><i data-lucide="presentation" class="w-5 h-5"></i></span><span><h5>展厅导览</h5><p>移动讲解员、多媒体联动和高频问题承接。</p></span></a>
-                                <a href="solution-hotel.html" class="mega-link mega-option" data-preview="hotel"><span class="mega-icon"><i data-lucide="plane" class="w-5 h-5"></i></span><span><h5>酒店机场</h5><p>多语接待、航班/入住咨询与夜间服务补位。</p></span></a>
-                                <a href="solution-finance.html" class="mega-link mega-option" data-preview="finance"><span class="mega-icon"><i data-lucide="badge-dollar-sign" class="w-5 h-5"></i></span><span><h5>银行金融</h5><p>VIP 接待、业务预审、知识库问答与合规部署。</p></span></a>
+                                <a href="solution-mall.html" class="mega-link mega-option" data-preview="mall"><span class="mega-icon"><i data-lucide="building-2" class="w-5 h-5"></i></span><span><h5>商业综合体</h5><p>找店、停车、吃饭，一问就知道。</p></span></a>
+                                <a href="solution-gov.html" class="mega-link mega-option" data-preview="gov"><span class="mega-icon"><i data-lucide="landmark" class="w-5 h-5"></i></span><span><h5>政务公共服务</h5><p>带什么材料，去哪个窗口。</p></span></a>
+                                <a href="solution-tourism.html" class="mega-link mega-option" data-preview="tourism"><span class="mega-icon"><i data-lucide="map" class="w-5 h-5"></i></span><span><h5>文旅景区</h5><p>路线、故事和下一场演出。</p></span></a>
+                                <a href="solution-exhibit.html" class="mega-link mega-option" data-preview="exhibit"><span class="mega-icon"><i data-lucide="presentation" class="w-5 h-5"></i></span><span><h5>展厅导览</h5><p>同一件展品，讲给孩子也讲给行家。</p></span></a>
+                                <a href="solution-hotel.html" class="mega-link mega-option" data-preview="hotel"><span class="mega-icon"><i data-lucide="plane" class="w-5 h-5"></i></span><span><h5>酒店机场</h5><p>凌晨两点，也用你的语言回答。</p></span></a>
+                                <a href="solution-finance.html" class="mega-link mega-option" data-preview="finance"><span class="mega-icon"><i data-lucide="badge-dollar-sign" class="w-5 h-5"></i></span><span><h5>银行金融</h5><p>该她答的她答，该人来的交给人。</p></span></a>
                             </div>
                             <div class="mega-preview">
-                                <div class="mega-preview-card active preview-mall"><div class="mega-preview-visual" style="background-image:url('assets/space-retail.webp')"></div><div class="mega-preview-copy"><h4>商业综合体优先场景</h4><p>从“找店问路”到活动推荐和会员转化，把商场前台变成可运营触点。</p></div></div>
-                                <div class="mega-preview-card preview-gov"><div class="mega-preview-visual" style="background-image:url('assets/space-public.webp')"></div><div class="mega-preview-copy"><h4>政务高频咨询分流</h4><p>私有化知识库、窗口分流、材料指引，降低人工重复答疑压力。</p></div></div>
-                                <div class="mega-preview-card preview-tourism"><div class="mega-preview-visual" style="background-image:url('assets/space-transport.webp')"></div><div class="mega-preview-copy"><h4>主题化金牌导游</h4><p>景区 IP 形象承接路线、讲解、票务和周边推荐。</p></div></div>
-                                <div class="mega-preview-card preview-exhibit"><div class="mega-preview-visual" style="background-image:url('assets/space-culture.webp')"></div><div class="mega-preview-copy"><h4>展厅移动讲解</h4><p>多媒体联动、定点讲解和高频问答，让展厅服务标准化。</p></div></div>
-                                <div class="mega-preview-card preview-hotel"><div class="mega-preview-visual" style="background-image:url('assets/space-transport.webp')"></div><div class="mega-preview-copy"><h4>多语接待补位</h4><p>机场、酒店和会展空间的国际客群咨询与夜间服务。</p></div></div>
-                                <div class="mega-preview-card preview-finance"><div class="mega-preview-visual" style="background-image:url('assets/space-enterprise.webp')"></div><div class="mega-preview-copy"><h4>金融合规接待</h4><p>VIP 接待、业务预审、知识问答和本地化安全部署。</p></div></div>
+                                <div class="mega-preview-card active preview-mall"><div class="mega-preview-visual" style="background-image:url('assets/act-mall.webp')"></div><div class="mega-preview-copy"><h4>跟着顾客坐一趟电梯</h4><p>从停车场到影院，每一层都有人问，每一层都有人答。</p></div></div>
+                                <div class="mega-preview-card preview-gov"><div class="mega-preview-visual" style="background-image:url('assets/space-public.webp')"></div><div class="mega-preview-copy"><h4>少跑一趟</h4><p>先问清楚再来，她还会打印一张清单给你。</p></div></div>
+                                <div class="mega-preview-card preview-tourism"><div class="mega-preview-visual" style="background-image:url('assets/scene-scenic.webp')"></div><div class="mega-preview-copy"><h4>一天都有导游陪着</h4><p>从进门到离开，走到哪里就讲哪里的故事。</p></div></div>
+                                <div class="mega-preview-card preview-exhibit"><div class="mega-preview-visual" style="background-image:url('assets/piece-bronze.webp')"></div><div class="mega-preview-copy"><h4>点一件展品，听她讲</h4><p>换个人听，就换个讲法，还能一直追问。</p></div></div>
+                                <div class="mega-preview-card preview-hotel"><div class="mega-preview-visual" style="background-image:url('assets/scene-hotel.webp')"></div><div class="mega-preview-copy"><h4>几点来都有人在</h4><p>夜里到店、赶早班机、找早餐，24 小时都能问。</p></div></div>
+                                <div class="mega-preview-card preview-finance"><div class="mega-preview-visual" style="background-image:url('assets/scene-bank.webp')"></div><div class="mega-preview-copy"><h4>她知道什么不能答</h4><p>涉及账户和风险的事，马上转给工作人员。</p></div></div>
                             </div>
                         </div>
                     </div>
@@ -73,12 +73,16 @@
                     <div class="mega-menu">
                         <div class="mega-split">
                             <div class="mega-list">
-                                <a href="case-sino.html" class="mega-link mega-option" data-preview="sino"><span class="mega-icon"><i data-lucide="sparkles" class="w-5 h-5"></i></span><span><h5>信和集团 · 中港城</h5><p>服务空间数字内容与 AI 接待统一入口。</p></span></a>
-                                <a href="case-fire-education.html" class="mega-link mega-option" data-preview="case-tourism"><span class="mega-icon"><i data-lucide="landmark" class="w-5 h-5"></i></span><span><h5>文旅与公共服务</h5><p>景区、消防教育基地、博物馆等多场景复制。</p></span></a>
+                                <a href="case-sino.html" class="mega-link mega-option" data-preview="sino"><span class="mega-icon"><i data-lucide="building-2" class="w-5 h-5"></i></span><span><h5>香港信和集团</h5><p>从一座商场，走到四个地方。</p></span></a>
+                                <a href="case-fire-education.html" class="mega-link mega-option" data-preview="fire"><span class="mega-icon"><i data-lucide="flame" class="w-5 h-5"></i></span><span><h5>天津应急消防研究所</h5><p>穿上消防服，带大家学急救。</p></span></a>
+                                <a href="case-museum-exhibit.html" class="mega-link mega-option" data-preview="museum"><span class="mega-icon"><i data-lucide="landmark" class="w-5 h-5"></i></span><span><h5>博物馆与文化馆</h5><p>从一块立屏，到一整面墙。</p></span></a>
+                                <a href="case-scenic-center.html" class="mega-link mega-option" data-preview="scenic"><span class="mega-icon"><i data-lucide="map" class="w-5 h-5"></i></span><span><h5>景区</h5><p>一天 230 位游客，一个个答。</p></span></a>
                             </div>
                             <div class="mega-preview">
-                                <div class="mega-preview-card active preview-sino"><div class="mega-preview-visual" style="background-image:url('assets/space-retail.webp')"></div><div class="mega-preview-copy"><h4>旗舰商业案例</h4><p>用 AI 虚拟员工统一商场服务、活动和导览入口。</p></div></div>
-                                <div class="mega-preview-card preview-case-tourism"><div class="mega-preview-visual" style="background-image:url('assets/space-culture.webp')"></div><div class="mega-preview-copy"><h4>多场景复制</h4><p>文旅、教育基地、展厅和公共服务的标准化落地。</p></div></div>
+                                <div class="mega-preview-card active preview-sino"><div class="mega-preview-visual" style="background-image:url('assets/cases/sino-crowd.webp')"></div><div class="mega-preview-copy"><h4>一周 561 个问题</h4><p>中港城、奥海城、朗壹中心、帝国中心，都有她。</p></div></div>
+                                <div class="mega-preview-card preview-fire"><div class="mega-preview-visual" style="background-image:url('assets/cases/fire.webp')"></div><div class="mega-preview-copy"><h4>跟着她学救人</h4><p>按一按，试试你能不能找到心肺复苏的节奏。</p></div></div>
+                                <div class="mega-preview-card preview-museum"><div class="mega-preview-visual" style="background-image:url('assets/cases/wenbo.webp')"></div><div class="mega-preview-copy"><h4>上海文博宫、邯郸博物馆</h4><p>屏幕有多大，她就能站多大。</p></div></div>
+                                <div class="mega-preview-card preview-scenic"><div class="mega-preview-visual" style="background-image:url('assets/scene-scenic.webp')"></div><div class="mega-preview-copy"><h4>听听游客都问什么</h4><p>点开任何一位游客，听他们的问题。</p></div></div>
                             </div>
                         </div>
                     </div>
@@ -88,14 +92,14 @@
                     <div class="mega-menu">
                         <div class="mega-split">
                             <div class="mega-list">
-                                <a href="about-background.html" class="mega-link mega-option" data-preview="about"><span class="mega-icon"><i data-lucide="info" class="w-5 h-5"></i></span><span><h5>团队</h5><p>新浪爱问前身背景，全栈自研 AI 虚拟员工团队。</p></span></a>
-                                <a href="news.html" class="mega-link mega-option" data-preview="news"><span class="mega-icon"><i data-lucide="newspaper" class="w-5 h-5"></i></span><span><h5>新闻动态</h5><p>品牌报道、产品更新、行业活动与公司里程碑。</p></span></a>
-                                <a href="${contactHref}" class="mega-link mega-option" data-preview="contact"><span class="mega-icon"><i data-lucide="phone" class="w-5 h-5"></i></span><span><h5>联系我们</h5><p>预约演示、商务合作和试点场景沟通。</p></span></a>
+                                <a href="about-background.html" class="mega-link mega-option" data-preview="about"><span class="mega-icon"><i data-lucide="info" class="w-5 h-5"></i></span><span><h5>关于我们</h5><p>从新浪爱问，到站在你面前的她。</p></span></a>
+                                <a href="news.html" class="mega-link mega-option" data-preview="news"><span class="mega-icon"><i data-lucide="newspaper" class="w-5 h-5"></i></span><span><h5>新闻动态</h5><p>报道、活动和新产品。</p></span></a>
+                                <a href="contact.html" class="mega-link mega-option" data-preview="contact"><span class="mega-icon"><i data-lucide="phone" class="w-5 h-5"></i></span><span><h5>联系我们</h5><p>说说你的现场，约一次真机演示。</p></span></a>
                             </div>
                             <div class="mega-preview">
-                                <div class="mega-preview-card active preview-about"><div class="mega-preview-visual" style="background-image:url('assets/hero-virtual-employee.webp')"></div><div class="mega-preview-copy"><h4>新浪爱问背景</h4><p>从知识问答到 AI Agent，把内容理解能力带入线下服务场景。</p></div></div>
-                                <div class="mega-preview-card preview-news"><div class="mega-preview-visual" style="background-image:url('assets/space-culture.webp')"></div><div class="mega-preview-copy"><h4>产品与公司动态</h4><p>媒体报道、产品发布、展会活动和客户上线新闻。</p></div></div>
-                                <div class="mega-preview-card preview-contact"><div class="mega-preview-visual" style="background-image:url('assets/space-enterprise.webp')"></div><div class="mega-preview-copy"><h4>预约一次场景沟通</h4><p>告诉我们你的空间、客流和业务目标，评估适合的终端组合。</p></div></div>
+                                <div class="mega-preview-card active preview-about"><div class="mega-preview-visual" style="background-image:url('assets/hero-virtual-employee.webp')"></div><div class="mega-preview-copy"><h4>我们一直在回答问题</h4><p>以前在网页上答，现在走到你面前答。</p></div></div>
+                                <div class="mega-preview-card preview-news"><div class="mega-preview-visual" style="background-image:url('assets/cases/sino-olympian.webp')"></div><div class="mega-preview-copy"><h4>走进香港信和集团</h4><p>看看最近发生了什么。</p></div></div>
+                                <div class="mega-preview-card preview-contact"><div class="mega-preview-visual" style="background-image:url('assets/cases/iflytek.webp')"></div><div class="mega-preview-copy"><h4>先认识一下？</h4><p>打电话、写邮件，或者来深圳前海坐坐。</p></div></div>
                             </div>
                         </div>
                     </div>
@@ -132,7 +136,7 @@
             <div class="flex flex-col xl:flex-row justify-between items-start gap-12 mb-16">
                 <div class="site-footer-brand">
                     <a href="index.html" class="site-footer-logo" aria-label="2077.AI"><img src="assets/logo.svg" alt="2077.AI"></a>
-                    <p class="text-sm leading-relaxed mb-6">2077.AI 致力于为世界"智"造一亿劳动力，专注高度拟人化 AI 虚拟人的研发与应用。</p>
+                    <p class="text-sm leading-relaxed mb-6">AI 虚拟员工，在真实的地方，回答真实的问题。</p>
                     <div class="flex gap-4">
                         <a href="https://www.2077.ai/" target="_blank" rel="noopener noreferrer" aria-label="2077.AI" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-purple-400 transition-all"><i data-lucide="globe" class="w-5 h-5" aria-hidden="true"></i></a>
                         <a href="news.html" aria-label="新闻动态" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-purple-400 transition-all"><i data-lucide="newspaper" class="w-5 h-5" aria-hidden="true"></i></a>
@@ -140,10 +144,10 @@
                     </div>
                 </div>
                 <div class="site-footer-grid">
-                    <div><h2 class="site-footer-heading"><a href="products.html">产品</a></h2><ul class="space-y-4 text-sm"><li><a href="product-huanzhen.html">幻真</a></li><li><a href="product-cms.html">幻真CMS</a></li><li><a href="product-nano.html">幻真 Nano</a></li><li><a href="product-pro.html">幻真 Pro</a></li><li><a href="product-robo.html">幻真 Robo</a></li></ul></div>
+                    <div><h2 class="site-footer-heading"><a href="products.html">产品</a></h2><ul class="space-y-4 text-sm"><li><a href="product-huanzhen.html">幻真</a></li><li><a href="product-cms.html">幻真CMS</a></li><li><a href="product-omni.html">幻真Omni</a></li><li><a href="product-nano.html">幻真 Nano</a></li><li><a href="product-pro.html">幻真 Pro</a></li><li><a href="product-robo.html">幻真 Robo</a></li></ul></div>
                     <div><h2 class="site-footer-heading"><a href="solutions.html">解决方案</a></h2><ul class="space-y-4 text-sm"><li><a href="solution-mall.html">商业综合体</a></li><li><a href="solution-gov.html">政务公共服务</a></li><li><a href="solution-tourism.html">文旅景区</a></li><li><a href="solution-exhibit.html">展厅导览</a></li><li><a href="solution-hotel.html">酒店机场</a></li><li><a href="solution-finance.html">银行金融</a></li></ul></div>
-                    <div><h2 class="site-footer-heading"><a href="cases.html">落地案例</a></h2><ul class="space-y-4 text-sm"><li><a href="case-sino.html">信和集团 · 中港城</a></li><li><a href="case-fire-education.html">文旅与公共服务</a></li></ul></div>
-                    <div><h2 class="site-footer-heading"><a href="about-background.html">关于</a></h2><ul class="space-y-4 text-sm"><li><a href="about-background.html">团队</a></li><li><a href="news.html">新闻动态</a></li><li><a href="${contactHref}">联系我们</a></li></ul></div>
+                    <div><h2 class="site-footer-heading"><a href="cases.html">落地案例</a></h2><ul class="space-y-4 text-sm"><li><a href="case-sino.html">香港信和集团</a></li><li><a href="case-fire-education.html">天津应急消防研究所</a></li><li><a href="case-museum-exhibit.html">博物馆与文化馆</a></li><li><a href="case-scenic-center.html">景区</a></li></ul></div>
+                    <div><h2 class="site-footer-heading"><a href="about-background.html">关于</a></h2><ul class="space-y-4 text-sm"><li><a href="about-background.html">关于我们</a></li><li><a href="news.html">新闻动态</a></li><li><a href="${contactHref}">联系我们</a></li></ul></div>
                 </div>
             </div>
             <div class="site-footer-contact">
@@ -217,6 +221,7 @@
                     const bg = s.querySelector(':scope > .grainient-bg');
                     if (bg && bg.getAttribute('data-grainient') === 'dark') darkZones.push(s);
                 });
+                document.querySelectorAll('[data-nav-dark]').forEach((s) => darkZones.push(s));
                 if (darkZones.length) {
                     const refY = 36;
                     let ticking = false;

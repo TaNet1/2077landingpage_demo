@@ -1,0 +1,2 @@
+const a = [...document.querySelectorAll('.fan article')], b = a.map(x => x.querySelector('button')), pick = i => a.forEach((x, n) => { x.classList.toggle('is-on', n === i); b[n].setAttribute('aria-expanded', String(n === i)); x.querySelector('.fan-i').toggleAttribute('inert', n !== i); });
+b.forEach((x, i) => { x.addEventListener('click', () => pick(i)); if (matchMedia('(hover: hover) and (min-width: 821px)').matches) x.addEventListener('pointerenter', () => pick(i)); }); pick(0);

@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>酒店机场解决方案 - 2077.AI</title>
-    <meta name="description" content="面向酒店、机场与交通枢纽的 AI 虚拟员工解决方案，提供多语迎宾、设施指引与服务咨询。">
+    <meta name="description" content="不分昼夜、不分语言，AI 虚拟员工在酒店大堂和航站楼里接待旅客。">
     <meta property="og:title" content="酒店机场解决方案 - 2077.AI">
-    <meta property="og:description" content="以持续在线的多语服务入口承接高频咨询、空间指引与旅客分流。">
-    <meta property="og:image" content="https://www.2077.ai/assets/space-transport.webp">
+    <meta property="og:description" content="不分昼夜、不分语言，AI 虚拟员工在酒店大堂和航站楼里接待旅客。">
     <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,17 +17,22 @@
     <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="i18n.js"></script>
-    <link rel="stylesheet" href="page.css">
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="detail-page.css?v=20260827-3">
+    <script src="i18n.js?v=20261229-6"></script>
+    <link rel="stylesheet" href="site.css?v=20261229-6">
+    <link rel="stylesheet" href="sub.css?v=20261229-6">
+    <link rel="stylesheet" href="p-hotel.css?v=20261229-6">
 </head>
-<body class="theme-dark detail-page" data-detail="solution-hotel">
+<body class="sub theme-dark">
     <div id="site-nav"></div>
-    <main id="detail-root"></main>
+    <main>
+<section class="day"><img src="assets/scene-hotel.webp" alt=""><div class="day-t"></div><div class="day-d"></div><div class="wrap"><h1 class="h1">几点来都有人在。</h1><div class="day-b"><time data-i18n-skip>02:00</time><p class="day-q" data-i18n-skip></p><p class="day-a" data-i18n-skip></p><div class="day-r"><input id="hr" type="range" min="0" max="23" value="0" aria-label="拖动查看不同时间"><div aria-hidden="true" data-i18n-skip><span>0:00</span><span>4:00</span><span>8:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>23:00</span></div></div></div></div><script type="application/json" id="hours">[ [0, "航班晚点，现在还能入住吗？", "可以。请把证件放在识别区，我请值班同事过来帮您办理。", ""], [2, "Is there a pharmacy open now?", "Yes, a 24-hour pharmacy is 300 metres away. I can show you the route.", "en"], [5, "早班机，几点有车去机场？", "第一班 5 点半，在正门上车。需要帮您登记两个座位吗？", ""], [7, "朝食は何階ですか？", "2階のレストランで、10時までご利用いただけます。", "ja"], [10, "退房以后，行李能放这里吗？", "可以，寄存到今晚 10 点，不收费。", ""], [13, "أين قاعة المؤتمرات؟", "في الطابق الثالث. سأعرض لك الطريق على الشاشة.", "ar"], [16, "带老人出去走走，附近哪里合适？", "出门右转 8 分钟有个湖边公园，路很平。", ""], [19, "Où puis-je dîner près d’ici ?", "Il y a un restaurant cantonais au 5e étage, avec des tables libres.", "fr"], [22, "房间空调不会调。", "面板上按住“模式”两秒就能切换。还不行的话，我请人上去。", ""] ]</script></section>
+        <section class="port sec" style="padding-bottom:0"><article><img src="assets/scene-hotel.webp" alt="" loading="lazy"><div><h2 class="h2">在酒店</h2><ul><li>入住高峰，先帮客人答掉一半问题</li><li>夜里只有一位值班，也不会没人应</li><li>周边吃喝玩乐，说得出还带得到</li></ul></div></article><article><img src="assets/space-transport.webp" alt="" loading="lazy"><div><h2 class="h2">在机场和车站</h2><ul><li>登机口、值机柜台、行李转盘，一问就知道</li><li>接上航班数据，晚点和改口马上更新</li><li>11 种语言，外国旅客不用找翻译</li></ul></div></article></section>
+        <div class="wrap end"><p>先从夜班开始，试一个月？</p><a class="btn" href="contact.html">联系商务</a></div>
+    </main>
     <div id="site-footer"></div>
     <div id="site-fab"></div>
-    <script src="detail-page.js?v=20260827-2"></script>
-    <script src="site.js?v=20260827-2"></script>
+    <script src="site.js?v=20261229-6"></script>
+    <script src="sub.js?v=20261229-6"></script>
+    <script type="module" src="p-hotel.js?v=20261229-6"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { createAct, show, seg, lerp, clamp, compact } from './act-core.js?v=3';
+import { createAct, show, seg, lerp, clamp, compact } from './act-core.js?v=4';
 /* 1. One question in three eras: search box -> chat -> a person in the room. */
 const era = document.getElementById('era'), T = [...era.querySelectorAll('.era-t > div')], box = era.querySelector('.era-b'), typed = era.querySelector('.era-in span'), res = era.querySelector('.era-r'), chat = era.querySelector('.era-c'), cq = chat.querySelector('.q'), ca = chat.querySelector('.a'), per = era.querySelector('.era-p'), dv = per.querySelector('.dv'), pq = per.querySelector('.q'), pa = per.querySelector('.a'), tr = s => window.__i18nTr ? window.__i18nTr(s) : s, zh = typed.dataset.q; let full = tr(zh), sh = 0, auto = 0;
 createAct(era, { resize() { full = tr(zh); sh = res.offsetHeight; }, frame(p, dt) { auto += dt; const n = Math.round(clamp(Math.max((p - .02) / .12, (auto - .7) / 1.6)) * full.length), s = full.slice(0, n) + (n < full.length ? '|' : ''); if (typed.textContent !== s) typed.textContent = s;

@@ -1,3 +1,4 @@
+import { actor } from './clip.js?v=1';
 /* Try-it console: every control changes the terminal beside it. A short demo plays until someone takes over. */
 (function () {
     const root = document.querySelector('.cm-app');
@@ -20,19 +21,21 @@
             if (d) { e.preventDefault(); open((i + d + tabs.length) % tabs.length, true); }
         });
     });
-    const group = (attr, fn) => $$(`[data-${attr}]`).forEach((b, _, all) => b.addEventListener('click', () => {
-        all.forEach(x => x.setAttribute('aria-pressed', String(x === b))); fn(b.dataset[attr], b); flash();
+    const group = (attr, fn) => $$(`[data-${attr}]`).forEach((b, _, all) => b.addEventListener('click', e => {
+        all.forEach(x => x.setAttribute('aria-pressed', String(x === b))); fn(b.dataset[attr], b, e); flash();
     }));
     function flash() { screen.classList.remove('is-new'); void screen.offsetWidth; screen.classList.add('is-new'); }
     function speak(text, question, lang) {
         ask.hidden = !question; if (question) ask.textContent = question;
         say.textContent = text; if (lang) say.lang = lang; else say.removeAttribute('lang');
     }
-    group('cmrole', v => { hero.style.opacity = 0; setTimeout(() => { hero.src = `assets/role-${v}.webp`; hero.style.opacity = 1; }, 170); });
+    const CLIP = { kiko: 'kiko-tech', shirt: 'kiko-shirt', suit: 'kiko-suit', mike: 'mike-idle' }, bodies = $$('.cm-role'), her = actor(hero), fur = actor(bodies[1]);
+    const role = v => { const n = v === 'panda' ? 1 : v === 'casual' ? 2 : 0; bodies.forEach((b, i) => { b.hidden = i !== n; }); if (!n) her.base(CLIP[v], v !== 'mike'); fur.live(n === 1); };
+    fur.live(false); group('cmrole', role);
     group('cmbg', v => { screen.dataset.scene = v; });
     group('cmpos', v => { screen.dataset.pos = v; });
     group('cmlogo', v => { logo.dataset.at = v; });
-    group('cmvoice', (v, b) => speak(b.dataset.line, '', v));
+    group('cmvoice', (v, b, e) => { speak(b.dataset.line, '', v); $$('[data-cmrole]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.cmrole === 'kiko'))); role('kiko'); her.play('kiko-' + v, { restart: true, sound: !!(e && e.isTrusted) }); }); // a real click is heard, the demo stays silent
     function publish() {
         const text = field.value.trim(); if (!text) { field.focus(); return; }
         speak(text, tr('你们几点关门？')); flash();

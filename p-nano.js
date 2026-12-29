@@ -1,3 +1,5 @@
+import { createAct, captions, show, seg, band, lerp, keys, soon, reduceMotion, compact } from './act-core.js?v=4';
+import { stage3d, pin } from './stage3d.js?v=1';
 /* An isometric building. Drag the slider to add Nanos; publish once and the news reaches every one of them. */
 const root = document.querySelector('.nb'), cv = root.querySelector('canvas'), c = cv.getContext('2d'), input = root.querySelector('input'), out = root.querySelector('output'), msg = root.querySelector('.nb-c p'), tr = s => window.__i18nTr ? window.__i18nTr(s) : s;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, FL = 6, SP = [[.2, .24], [.78, .22], [.24, .78], [.76, .76]], ORDER = [0, 23, 5, 14, 9, 18, 2, 21, 7, 12, 16, 3, 20, 10, 1, 15, 22, 6, 13, 19, 8, 17, 4, 11];
@@ -18,3 +20,20 @@ const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationF
 input.addEventListener('input', set); root.querySelector('button').addEventListener('click', () => { wave = performance.now() / 1000; msg.textContent = tr('已同步到全部终端') + ' · ' + n; });
 root.addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - .5) * 2; }); new ResizeObserver(() => { size(); go(); }).observe(cv); new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) go(); }).observe(cv); document.addEventListener('visibilitychange', go); size(); set(); go();
 if (!still) { let k = 1; const t = setInterval(() => { if (k >= 9 || input.dataset.used) return clearInterval(t); input.value = ++k; set(); }, 260); ['pointerdown', 'keydown'].forEach(e => input.addEventListener(e, () => { input.dataset.used = 1; })); }
+
+/* How much floor it takes: the camera climbs until it looks straight down at the paving, then comes back to eye level. */
+const foot = document.getElementById('foot'), pins = Object.fromEntries([...foot.querySelectorAll('.pin')].map(e => [e.dataset.k, e])), dims = Object.fromEntries([...foot.querySelectorAll('.dim')].map(e => [e.dataset.d, e])), drag = foot.querySelector('.s3-drag'), hint = foot.querySelector('.s3-hint');
+const say = captions(foot, [[0, .22], [.23, .6], [.61, 1]]); let S = null, tiles = null, NW = 0, NH = 0;
+const dim = (el, at, o) => { const q = S.at(at); show(el, o, `translate3d(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px,0) translate(-50%,-50%)`); };
+createAct(foot, { resize(w, h) { NW = w; NH = h; S && S.size(w, h); }, frame(p, dt) {
+    say(p); if (!S) return; const sm = compact.matches, top = band(p, .2, .36, .5, .66), free = p > .7, asp = NW / NH; drag.classList.toggle('is-on', free); show(hint, seg(p, .74, .78));
+    S.device.root.rotation.y = keys(p, [[0, -.55], [.2, -.3], [.34, 0], [.52, 0], [.72, .42], [1, .3]]) + S.spin(dt, !free);
+    const fov = lerp(24, 7, top), tan = 2 * Math.tan(fov * Math.PI / 360), fit = lerp(1.72 / (sm ? .5 : .76), .95 / (sm ? .42 : .74), top), wide = lerp(.6 / (sm ? .6 : .3), 1.05 / (sm ? .84 : .33), top) / asp, d = Math.max(fit, wide) / tan, pitch = lerp(.1, Math.PI / 2 - .002, top), y = lerp(.86, .1, top);
+    S.camera.fov = fov; S.camera.updateProjectionMatrix(); S.look(0, y + Math.sin(pitch) * d, Math.cos(pitch) * d, 0, y, 0); S.shift(sm ? 0 : -.17, sm ? -.17 : 0); tiles.material.opacity = lerp(.16, .55, top); tiles.userData.hot.material.opacity = .34 * top;
+    S.render(); const o = band(p, .34, .38, .5, .55), e = band(p, .74, .78, 2, 3); dim(dims.w, [0, 0, .255], o); dim(dims.d, [.262, 0, 0], o); dim(dims.t, [0, 0, .345], o); pin(pins.camera, S, 'camera', e); pin(pins.ring, S, 'ring', e);
+} });
+soon(foot, async () => { try {
+    S = await stage3d(foot.querySelector('canvas'), 'nano', { poster: 'assets/clips/real-phone.webp', exposure: 1.2 }); const T = S.T, v = []; S.size(NW, NH); S.drag(drag, { min: -1.15, max: .55 }); S.play('real-phone'); // the back is undocumented, so the turn stops short of it
+    for (let i = -1; i <= 2; i++) { const k = (i - .5) * .6; v.push(k, 0, -.9, k, 0, .9, -.9, 0, k, .9, 0, k); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); tiles = new T.LineSegments(g, new T.LineBasicMaterial({ color: 0xb58cff, transparent: true, opacity: .3 })); tiles.position.y = .001; S.scene.add(tiles);
+    const hot = new T.Mesh(new T.PlaneGeometry(.6, .6), new T.MeshBasicMaterial({ color: 0xc23cff, transparent: true, opacity: 0, depthWrite: false })); hot.rotation.x = -Math.PI / 2; hot.position.y = .0005; tiles.userData.hot = hot; S.scene.add(hot);
+    new IntersectionObserver(([e]) => S.live(e.isIntersecting && !reduceMotion.matches)).observe(foot); } catch { S = null; foot.classList.add('no-3d'); } });

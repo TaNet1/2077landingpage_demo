@@ -15,23 +15,24 @@
     <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="i18n.js?v=20261229-6"></script>
+    <script src="i18n.js?v=20261229-7"></script>
     <link rel="stylesheet" href="grainient.css">
 
     <link rel="stylesheet" href="hero-2077.css?v=1">
-    <link rel="stylesheet" href="acts.css?v=5">
+    <link rel="stylesheet" href="acts.css?v=20261229-7">
 
     <link rel="stylesheet" href="aftercare.css?v=20261207-6">
     <link rel="stylesheet" href="logo-cloud.css?v=20261207-5">
     <link rel="stylesheet" href="faq.css?v=20261209-1">
     <script type="module" src="grainient.js"></script>
-    <script type="module" src="act-listen.js?v=6"></script>
-    <script type="module" src="act-serve.js?v=6"></script>
-    <script type="module" src="act-arrive.js?v=2"></script>
-    <script type="module" src="act-human.js?v=3"></script>
-    <script type="module" src="act-insight.js?v=3"></script>
-    <script type="module" src="act-flow.js?v=3"></script>
-    <script defer src="cms-demo.js?v=1"></script>
+    <script type="module" src="act-listen.js?v=20261229-7"></script>
+    <script type="module" src="act-serve.js?v=20261229-7"></script>
+    <script type="module" src="act-arrive.js?v=20261229-7"></script>
+    <script type="module" src="act-human.js?v=20261229-7"></script>
+    <script type="module" src="real-demo.js?v=1"></script>
+    <script type="module" src="act-insight.js?v=20261229-7"></script>
+    <script type="module" src="act-flow.js?v=20261229-7"></script>
+    <script defer type="module" src="cms-demo.js?v=20261229-7"></script>
     <script defer src="hero-2077.js?v=1"></script>
     <script defer src="aftercare.js?v=20261203-1"></script>
     <script defer src="logo-cloud.js?v=20261203-1"></script>
@@ -2476,8 +2477,8 @@
         }
 
     </style>
-    <link rel="stylesheet" href="site.css?v=20261229-6">
-    <link rel="stylesheet" href="home.css?v=3">
+    <link rel="stylesheet" href="site.css?v=20261229-7">
+    <link rel="stylesheet" href="home.css?v=20261229-7">
 </head>
 
 <body class="w-full min-h-screen selection:bg-purple-100">
@@ -2616,7 +2617,7 @@
             <div class="tm" aria-hidden="true">
                 <i class="tm-ear l"></i><i class="tm-ear r"></i><div class="tm-foot"></div>
                 <div class="tm-case"><div class="tm-screen">
-                    <video data-src="assets/hero-female-tech.mp4" poster="assets/hero-female-tech.webp" muted playsinline loop preload="none" tabindex="-1" disablepictureinpicture></video>
+                    <canvas class="tm-her" data-clip="kiko-idle" data-manual="1"></canvas>
                     <div class="tm-bar"><span><b>25°C</b>18:42</span><span class="tm-lang" data-i18n-skip>简体中文</span></div>
                     <div class="tm-bubble tm-hello">您好，想找什么？</div>
                 </div></div>
@@ -2647,7 +2648,7 @@
             <div class="tm" aria-hidden="true">
                 <i class="tm-ear l"></i><i class="tm-ear r"></i><div class="tm-foot"></div>
                 <div class="tm-case"><div class="tm-screen">
-                    <video data-src="assets/hero-female-tech.mp4" poster="assets/hero-female-tech.webp" muted playsinline loop preload="none" tabindex="-1" disablepictureinpicture></video>
+                    <canvas class="tm-her" data-clip="kiko-idle" data-manual="1"></canvas>
                     <div class="tm-bar"><span><b>25°C</b>18:42</span><span class="tm-lang" data-i18n-skip>简体中文</span></div>
                     <div class="tm-listen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
                     <div class="tm-bubble tm-reply"><svg class="tm-mini" viewBox="0 0 260 120" preserveAspectRatio="xMidYMid slice"><rect width="260" height="120" fill="#e9e4f7"/><g fill="#cfc5ea"><rect x="10" y="10" width="70" height="36" rx="5"/><rect x="92" y="10" width="76" height="36" rx="5"/><rect x="10" y="74" width="70" height="36" rx="5"/><rect x="92" y="74" width="76" height="36" rx="5"/><rect x="180" y="74" width="70" height="36" rx="5"/></g><rect x="180" y="10" width="70" height="36" rx="5" fill="#ec00fa"/><path d="M30 60H215V50" fill="none" stroke="#7a00f5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="60" r="8" fill="#7a00f5" stroke="#fff" stroke-width="3"/></svg><p><small>2 楼 · 坐电梯</small><span class="tm-line" data-i18n-skip></span></p></div>
@@ -2666,10 +2667,10 @@
                 <div><h2>一开口，表情也跟着动。</h2><p>语音直接驱动口型和微表情，配合 500 多个动作，说什么就有什么神态。</p></div>
                 <div><h2>换个样子，就是你的品牌。</h2><p>形象、服装、发型、背景都能换，也可以做你专属的角色。点一下试试。</p></div>
             </div>
-            <div class="hu-panel" data-scene="steel" aria-hidden="true">
-                <div class="hu-cast"><img src="assets/role-kiko.webp" alt="" loading="lazy"><img src="assets/role-shirt.webp" alt="" loading="lazy"><img src="assets/role-suit.webp" alt="" loading="lazy"><img src="assets/role-mike.webp" alt="" loading="lazy"><img src="assets/role-casual.webp" alt="" loading="lazy"><img src="assets/role-panda.webp" alt="" loading="lazy"><svg class="hu-logo" viewBox="0 0 120 24"><text x="0" y="18" font-family="Sora,sans-serif" font-weight="800" font-size="17" fill="#fff">你的 Logo</text></svg></div>
-                <video data-src="assets/hero-female-tech.mp4" poster="assets/hero-female-tech.webp" muted playsinline loop preload="none" tabindex="-1" disablepictureinpicture></video>
-                <span class="hu-tag">UE 实际渲染画面</span>
+            <div class="hu-panel" data-scene="steel">
+                <div class="hu-cast"><canvas class="hu-live" data-clip="kiko-tech" data-manual="1"></canvas><canvas class="hu-fur" data-clip="panda-idle" data-crop=".04,.06,.92,.9" data-manual="1"></canvas><img src="assets/role-casual.webp" alt="" loading="lazy"><svg class="hu-logo" viewBox="0 0 120 24"><text x="0" y="18" font-family="Sora,sans-serif" font-weight="800" font-size="17" fill="#fff">你的 Logo</text></svg></div>
+                <canvas class="hu-close" data-clip="kiko-close" data-wide="1" data-crop=".25,.05,.5,.95" data-res="900" data-manual="1"></canvas>
+                <span class="hu-tag">UE 实际渲染画面</span><button type="button" class="hu-sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 8.500a5 5 0 0 1 0 7"/></svg><span>听她说</span></button>
                 <div class="hu-mouth"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
             <div class="hu-pick">
@@ -2693,7 +2694,7 @@
             <div class="tm" aria-hidden="true">
                 <i class="tm-ear l"></i><i class="tm-ear r"></i><div class="tm-foot"></div>
                 <div class="tm-case"><div class="tm-screen">
-                    <video data-src="assets/hero-female-tech.mp4" poster="assets/hero-female-tech.webp" muted playsinline loop preload="none" tabindex="-1" disablepictureinpicture></video>
+                    <canvas class="tm-her" data-clip="kiko-idle" data-manual="1"></canvas>
                     <div class="tm-bar"><span><b>25°C</b>18:42</span><span class="tm-lang" data-i18n-skip>简体中文</span></div>
                     <div class="tm-bubble tm-ask" data-q>这家店的电话是多少？</div>
                     <div class="tm-bubble tm-ask" data-q>停车有优惠吗？</div>
@@ -2716,6 +2717,16 @@
                 <div class="ph-foot"><i class="ph-shop"></i><div><b>优衣库</b>2 楼 · 全程可推婴儿车</div></div>
             </div></div>
             <div class="as-systems"><div class="as-sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7M18 14v6M15 17h6"/></svg><div><b>排队叫号</b><span>“请 A12 号到 3 号窗口”</span></div></div><div class="as-sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><div><b>会员系统</b><span>认出会员，送上专属问候</span></div></div><div class="as-sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><div><b>自助开票</b><span>屏幕弹出二维码，扫码就开</span></div></div><div class="as-sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.700 1-2.5A6 6 0 0 0 12 3z"/></svg><div><b>展项设备</b><span>讲到哪件，就点亮哪件</span></div></div></div>
+        </div>
+    </section>
+
+    <!-- 真机画面 -->
+    <section id="realDemo" class="rl" data-nav-dark data-clickspark-theme="dark" aria-label="真机画面">
+        <div class="rl-in">
+            <div class="rl-t"><h2>不是概念图，这是真机画面。</h2><p>奥海城正在用的内容，在客户端里现场录的。点一个问题，看她怎么答。</p>
+                <div class="rl-q" role="group" aria-label="选择问题"><button type="button" data-v="toilet" aria-pressed="false">最近的洗手间在哪里？</button><button type="button" data-v="route" aria-pressed="true">优衣库怎么走？</button><button type="button" data-v="phone" aria-pressed="false">优衣库的电话是多少？</button><button type="button" data-v="dining" aria-pressed="false">有什么好吃的？</button><button type="button" data-v="parking" aria-pressed="false">停车有优惠吗？</button><button type="button" data-v="bus" aria-pressed="false">附近有什么巴士？</button><button type="button" data-v="events" aria-pressed="false">最近有什么活动？</button><button type="button" data-v="hours" aria-pressed="false">优衣库几点关门？</button></div>
+                <button type="button" class="rl-s" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 8.500a5 5 0 0 1 0 7"/></svg><span>打开声音</span></button><small>录屏剪去了等待时间，活动和优惠以商场当天公布的为准。</small></div>
+            <div class="rl-d"><i class="rl-glow"></i><div class="dv dv-pro"><div class="dv-s"><video poster="assets/clips/real-route.webp" muted playsinline preload="none" disablepictureinpicture aria-label="客户端录屏"></video></div><img src="assets/frame-pro.webp" alt="" loading="lazy"></div><i class="rl-bar" aria-hidden="true"></i></div>
         </div>
     </section>
 
@@ -2783,12 +2794,12 @@
                     </div>
                     <div role="tabpanel" id="cmPane3" aria-labelledby="cmTab3" hidden>
                         <h3>她说什么语言</h3>
-                        <div class="cm-voices" role="group" aria-label="她说什么语言" data-i18n-skip><button type="button" data-cmvoice="zh" data-line="您好，我可以帮您找店铺、查路线、看活动。" aria-pressed="true">普通话</button><button type="button" data-cmvoice="yue" data-line="你好，我可以幫你搵舖頭、查路線、睇活動。" aria-pressed="false">粤语</button><button type="button" data-cmvoice="en" data-line="Hi! I can help you find shops, routes and events." aria-pressed="false">English</button><button type="button" data-cmvoice="ja" data-line="こんにちは。お店や道順、イベントをご案内します。" aria-pressed="false">日本語</button><button type="button" data-cmvoice="ar" data-line="مرحبًا! يمكنني مساعدتك في العثور على المتاجر والطرق والفعاليات." aria-pressed="false">العربية</button></div>
-                        <p class="cm-tip">支持 11 种语言，还可以按需要增加。</p>
+                        <div class="cm-voices" role="group" aria-label="她说什么语言" data-i18n-skip><button type="button" data-cmvoice="zh" data-line="您好，我可以帮您找店铺、查路线、看活动，请直接跟我说。" aria-pressed="true">普通话</button><button type="button" data-cmvoice="yue" data-line="你好，我可以幫你搵舖頭、查路線、睇活動，直接同我講就得喇。" aria-pressed="false">粤语</button><button type="button" data-cmvoice="en" data-line="Hi! I can help you find stores, get directions, and check out events. Just ask me." aria-pressed="false">English</button><button type="button" data-cmvoice="ja" data-line="こんにちは。お店や道順、イベントをご案内します。" aria-pressed="false">日本語</button><button type="button" data-cmvoice="ar" data-line="مرحبًا! يمكنني مساعدتك في العثور على المتاجر والطرق والفعاليات." aria-pressed="false">العربية</button></div>
+                        <p class="cm-tip">点一下，听她真的说出来。支持 11 种语言，还可以按需要增加。</p>
                     </div>
                 </div>
                 <div class="cm-live"><div class="cm-dev"><div class="cm-screen" data-scene="steel" data-pos="left">
-                    <img class="cm-role" src="assets/role-kiko.webp" alt="" loading="lazy">
+                    <canvas class="cm-role" data-clip="kiko-tech" data-manual="1"></canvas><canvas class="cm-role is-panda" data-clip="panda-idle" data-crop=".04,.06,.92,.9" data-manual="1" hidden></canvas><img class="cm-role" src="assets/role-casual.webp" alt="" loading="lazy" hidden>
                     <b class="cm-logo" data-at="tl">你的 Logo</b>
                     <div class="cm-talk" aria-live="polite"><p class="cm-ask" hidden></p><p class="cm-say" data-zh="您好，我可以帮您找店铺、查路线、看活动。"></p></div>
                 </div></div></div>
@@ -2804,9 +2815,9 @@
             <h2 class="bd-title">同一个她，四种出现的方式。</h2>
             <div class="bd-ghosts" aria-hidden="true" data-i18n-skip><span class="bd-ghost">Pro</span><span class="bd-ghost">Nano</span><span class="bd-ghost">Robo</span><span class="bd-ghost">Omni</span></div>
             <div class="bd-screen bd-s-pro" aria-hidden="true"></div><div class="bd-screen bd-s-nano" aria-hidden="true"></div><div class="bd-screen bd-s-robo" aria-hidden="true"></div><div class="bd-screen bd-s-omni" aria-hidden="true"></div>
-            <img class="bd-who" src="assets/role-kiko.webp" alt="幻真虚拟员工">
+            <canvas class="bd-who" data-clip="kiko-idle" role="img" aria-label="幻真虚拟员工"></canvas>
             <div class="bd-dev bd-d-pro" aria-hidden="true"><img src="assets/frame-pro.webp" alt="" loading="lazy"><span class="bd-ui"><i>25°C</i><em></em></span></div><div class="bd-dev bd-d-nano" aria-hidden="true"><img src="assets/frame-nano.webp" alt="" loading="lazy"><span class="bd-ui"><i>25°C</i><em></em></span></div><div class="bd-dev bd-d-robo" aria-hidden="true"><img src="assets/frame-robo.webp" alt="" loading="lazy"><span class="bd-ui"><i>25°C</i><em></em></span></div><div class="bd-dev bd-d-omni" aria-hidden="true"><span class="bd-phone"></span><span class="bd-chat"><i>明天几点开门？</i><i>早上 10 点，需要我帮您看看有什么活动吗？</i></span></div>
-            <article class="bd-info"><div><h3 data-i18n-skip>幻真 Pro</h3><p>75 寸 4K 大屏，和人差不多高。放在大堂和主入口，老远就看得见。</p><a href="product-pro.html">了解更多</a></div><dl><div><dt>屏幕规格</dt><dd>75 寸 4K</dd></div><div><dt>整机</dt><dd>1040 × 230 × 1996 mm</dd></div><div><dt>适合放在</dt><dd>大堂、主入口、接待中心</dd></div></dl></article><article class="bd-info"><div><h3 data-i18n-skip>幻真 Nano</h3><p>占地不到半平方米。电梯口、楼层转角、办事窗口，哪里有人问就放哪里。</p><a href="product-nano.html">了解更多</a></div><dl><div><dt>屏幕规格</dt><dd>24 寸触控</dd></div><div><dt>整机</dt><dd>450 × 400 × 1720 mm</dd></div><div><dt>适合放在</dt><dd>楼层、电梯厅、服务窗口</dd></div></dl></article><article class="bd-info"><div><h3 data-i18n-skip>幻真 Robo</h3><p>55 寸透明屏装在会走的底盘上。她带着你走，到了展品前停下来讲。</p><a href="product-robo.html">了解更多</a></div><dl><div><dt>屏幕规格</dt><dd>55 寸透明 OLED</dd></div><div><dt>整机</dt><dd>828 × 569 × 1862 mm</dd></div><div><dt>适合放在</dt><dd>展厅、景区、园区</dd></div></dl></article><article class="bd-info"><div><h3 data-i18n-skip>幻真 Omni</h3><p>不用任何设备，打开网页、小程序或 App 就能找到她。到店前、离店后都在。</p><a href="product-omni.html">了解更多</a></div><dl><div><dt>在哪里用</dt><dd>网页、H5、小程序、App</dd></div><div><dt>后台</dt><dd>和现场终端共用一套</dd></div><div><dt>什么时候用</dt><dd>到店前查询，离店后服务</dd></div></dl></article>
+            <article class="bd-info"><div><h3 data-i18n-skip>幻真 Pro</h3><p>75 寸 4K 大屏，和人差不多高。放在大堂和主入口，老远就看得见。</p><a href="product-pro.html">了解更多</a></div><dl><div><dt>屏幕规格</dt><dd>75 寸 4K</dd></div><div><dt>整机</dt><dd>1040 × 230 × 1996 mm</dd></div><div><dt>适合放在</dt><dd>大堂、主入口、接待中心</dd></div></dl></article><article class="bd-info"><div><h3 data-i18n-skip>幻真 Nano</h3><p>占地不到半平方米。电梯口、楼层转角、办事窗口，哪里有人问就放哪里。</p><a href="product-nano.html">了解更多</a></div><dl><div><dt>屏幕规格</dt><dd>24 寸触控</dd></div><div><dt>整机</dt><dd>450 × 400 × 1720 mm</dd></div><div><dt>适合放在</dt><dd>楼层、电梯厅、服务窗口</dd></div></dl></article><article class="bd-info"><div><h3 data-i18n-skip>幻真 Robo</h3><p>55 寸透明屏装在会走的底盘上。她带着你走，到了展品前停下来讲。</p><a href="product-robo.html">了解更多</a></div><dl><div><dt>屏幕规格</dt><dd>55 寸透明 OLED</dd></div><div><dt>整机</dt><dd>797 × 562 × 1820 mm</dd></div><div><dt>适合放在</dt><dd>展厅、景区、园区</dd></div></dl></article><article class="bd-info"><div><h3 data-i18n-skip>幻真 Omni</h3><p>不用任何设备，打开网页、小程序或 App 就能找到她。到店前、离店后都在。</p><a href="product-omni.html">了解更多</a></div><dl><div><dt>在哪里用</dt><dd>网页、H5、小程序、App</dd></div><div><dt>后台</dt><dd>和现场终端共用一套</dd></div><div><dt>什么时候用</dt><dd>到店前查询，离店后服务</dd></div></dl></article>
             <div class="bd-tabs" role="group" aria-label="选择产品" data-i18n-skip><button type="button" aria-pressed="false">Pro</button><button type="button" aria-pressed="false">Nano</button><button type="button" aria-pressed="false">Robo</button><button type="button" aria-pressed="false">Omni</button></div>
         </div>
     </section>
@@ -3516,7 +3527,7 @@
     </section>
     <div id="site-footer"></div>
     <div id="site-fab"></div>
-    <script src="site.js?v=20261229-6"></script>
+    <script src="site.js?v=20261229-7"></script>
     <script src="faq.js?v=20261208-3"></script>
 
     <script>

@@ -1,4 +1,4 @@
-import { createAct, captions, show, seg, lerp, easeOut } from './act-core.js?v=3';
+import { createAct, captions, show, seg, lerp, easeOut } from './act-core.js?v=4';
 const om = document.getElementById('day'), sky = [...om.querySelectorAll('.om-sky i')], pg = [...om.querySelectorAll('.om-p')], clock = om.querySelector('.om-clock');
 const B = [[0, .24], [.25, .49], [.5, .74], [.75, 1]], T = [[0, 545], [.2, 552], [.3, 610], [.45, 618], [.55, 845], [.7, 860], [.8, 1255], [1, 1270]], caption = captions(om, B); let last = '';
 createAct(om, { resize() {}, frame(p) { caption(p); sky.forEach((e, i) => { e.style.opacity = i ? seg(p, B[i][0] - .05, B[i][0] + .05).toFixed(3) : 1; });

@@ -23,8 +23,8 @@ html[data-lang="en"] .act-cap h2 { font-size: clamp(32px, 3.7vw, 58px); }
 .tm-ear::after { content: ""; position: absolute; inset: 38% 32%; border-radius: 50%; background: #16131f; }
 .tm-ear.l { left: -3%; } .tm-ear.r { right: -3%; }
 .tm-foot { position: absolute; left: 1%; right: 1%; bottom: 2.6%; height: 5%; border-radius: 1.4cqw; background: linear-gradient(#f4f2fb, #aaa5bd); }
-.tm-screen { position: relative; height: 100%; overflow: hidden; border-radius: .7cqw; background: #7e9cc0; border: .9cqw solid #0c0a12; }
-.tm-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 97% 50%; }
+.tm-screen { position: relative; height: 100%; overflow: hidden; border-radius: .7cqw; background: linear-gradient(180deg, #7d90b4, #8fa3c4 62%, #a9b6cd 62.200%, #94a3c0); border: .9cqw solid #0c0a12; }
+.tm-her { position: absolute; left: 33%; bottom: 1%; height: 91%; width: auto; transform: translateX(-50%); }
 .tm-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, .15), transparent 26%); }
 .tm-bar { position: absolute; z-index: 2; inset: 2.2% 4% auto; display: flex; align-items: center; justify-content: space-between; font-size: 2.9cqw; font-weight: 600; color: #fff; }
 .tm-bar b { font-size: 4cqw; margin-right: 2cqw; font-weight: 600; }

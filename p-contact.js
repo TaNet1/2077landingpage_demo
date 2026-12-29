@@ -1,4 +1,8 @@
+import { actor } from './clip.js?v=1';
 /* She reads the sentence back while it is being written. */
 const f = document.getElementById('contactForm'), her = document.querySelector('.her p'), tr = s => window.__i18nTr ? window.__i18nTr(s) : s, v = n => f.elements[n].value.trim();
 const talk = () => { const n = v('name'), c = v('company'), ph = v('phone'), s = !document.getElementById('contactSuccess').hidden ? '写好了！发给 Molly，工作日 24 小时内回复你。' : !n ? '你好！先告诉我怎么称呼你？' : !c ? '{n}，你好！你在哪里工作？' : !ph ? '{c}，记下了。留个电话，方便联系你。' : '都齐了，{n}。点下面的按钮就好。'; const t = tr(s).replace('{n}', n).replace('{c}', c); if (her.textContent !== t) her.textContent = t; };
 f.addEventListener('input', e => { e.target.classList.remove('is-invalid'); if (v('name') && v('phone')) document.getElementById('contactError').hidden = true; talk(); }); f.addEventListener('submit', () => setTimeout(() => { talk(); if (f.hidden) document.querySelector('.ct').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); })); document.getElementById('contactReset').addEventListener('click', () => setTimeout(talk)); window.addEventListener('site-language-change', talk); talk();
+
+/* she waves when the page opens, listens while you type, and waves again when it is done */
+const body = actor(document.querySelector('.her canvas')); setTimeout(() => body.play('kiko-hello'), 900); f.addEventListener('input', () => { if (body.clip === 'kiko-idle') body.play('kiko-listen'); }); f.addEventListener('submit', () => setTimeout(() => { if (f.hidden) body.play('kiko-hello', { restart: true }); }, 60));

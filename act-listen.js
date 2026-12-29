@@ -1,5 +1,6 @@
 /* Act 1 · 听懂你: noise -> one voice -> three needs -> one answer -> eleven languages */
-import { createAct, captions, show, boxIn, seg, band, lerp, clamp, easeOut, reduceMotion, compact } from './act-core.js?v=3';
+import { actor } from './clip.js?v=1';
+import { createAct, captions, show, boxIn, seg, band, lerp, clamp, easeOut, reduceMotion, compact } from './act-core.js?v=4';
 
 const section = document.getElementById('actListen');
 if (section) {
@@ -9,6 +10,7 @@ if (section) {
     const ambient = $$('.al-ambient span'), terminal = $('.tm'), reply = $('.tm-reply'), listening = $('.tm-listen');
     const drum = $('.al-drum'), langs = $$('.al-drum li'), langPick = $$('.al-pick button'), termLang = $('.tm-lang'), line = $('.tm-line');
     const caption = captions(section, [[0, .15], [.16, .34], [.35, .56], [.57, .73], [.74, 1]]);
+    const her = actor($('.tm-her')), SPOKEN = { 0: 'kiko-route', 1: 'kiko-yue', 2: 'kiko-en' };
     let W = 0, H = 0, D = 1, m = {}, drumPos = 0, chosen = -1;
 
     // Each line is one sound in the room. Fixed seeds keep the field stable between visits.
@@ -170,6 +172,7 @@ if (section) {
             line.textContent = langs[active].textContent; line.lang = langs[active].lang;
         }
         show($('.al-pick'), many);
+        if (p > .17 && p < .6) her.play('kiko-listen'); else if (p > .66 && p < .76) her.play('kiko-route'); else if (p >= .76) her.play(SPOKEN[active] || 'kiko-zh'); else her.rest();
         draw(p, t);
     }
     createAct(section, { frame, resize });

@@ -1,11 +1,13 @@
 /* Act 3 · 办成事: the screen follows the talk -> the building unfolds -> the route moves to
    the phone -> the same voice drives the venue's own systems. */
-import { createAct, captions, show, boxIn, seg, band, lerp, clamp, easeOut, reduceMotion, compact } from './act-core.js?v=3';
+import { actor } from './clip.js?v=1';
+import { createAct, captions, show, boxIn, seg, band, lerp, clamp, easeOut, reduceMotion, compact } from './act-core.js?v=4';
 
 const section = document.getElementById('actServe');
 if (section) {
     const $ = s => section.querySelector(s), $$ = s => [...section.querySelectorAll(s)];
     const canvas = $('.as-world'), terminal = $('.tm'), phone = $('.as-phone'), qr = $('.as-qr');
+    const her = actor(section.querySelector('.tm-her'));
     const asks = $$('[data-q]'), cards = $$('[data-a]'), mapHint = $('.tm-map'), done = $('.tm-done');
     const pins = $$('.as-pin'), systems = $$('.as-sys'), wires = $('.as-wires'), wirePaths = $$('.as-wires path');
     const route = $('.ph-route'), dot = $('.ph-dot'), steps = $$('.ph-step');
@@ -167,6 +169,8 @@ if (section) {
             show(el, v * (1 - out), `translate3d(${((1 - v) * 70).toFixed(1)}px,${(-out * 26).toFixed(1)}px,0) scale(${(lerp(.92, 1, v)).toFixed(3)})`);
         });
         show(mapHint, band(p, .21, .24, .7, .74));
+
+        if (p > .016 && p < .05) her.play('kiko-phone'); else if (p > .066 && p < .1) her.play('kiko-parking'); else if (p > .1 && p < .15) her.play('kiko-route'); else if (p > .2 && p < .3) her.play('kiko-right'); else if (p > .83) her.play('kiko-zh'); else her.rest();
 
         // the terminal hands the stage to the building, then comes back for the finale
         const away = seg(p, .225, .315), back = seg(p, .765, .835, easeOut), out = away * (1 - back);

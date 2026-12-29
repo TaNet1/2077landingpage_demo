@@ -81,3 +81,12 @@ export function show(el, o, transform) {
     el.style.visibility = o < .01 ? 'hidden' : 'visible';
     if (transform !== undefined) el.style.transform = transform;
 }
+
+/* Value along a list of [progress, value] keys, eased between neighbours. */
+export function keys(p, list) {
+    if (p <= list[0][0]) return list[0][1];
+    for (let i = 1; i < list.length; i++) if (p <= list[i][0]) return lerp(list[i - 1][1], list[i][1], ease(clamp((p - list[i - 1][0]) / (list[i][0] - list[i - 1][0]))));
+    return list[list.length - 1][1];
+}
+/* Runs once when an element is about a screen away. */
+export function soon(el, fn, margin = '110% 0px') { new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); fn(); } }, { rootMargin: margin }).observe(el); }

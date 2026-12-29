@@ -1,6 +1,7 @@
 /* Why on site: walk up to the terminal. Questions appear in the space, setup steps fall away,
    she answers, the screen explains, and every question is kept. */
-import { createAct, captions, show, boxIn, seg, band, lerp, clamp, easeOut, reduceMotion, compact } from './act-core.js?v=3';
+import { actor } from './clip.js?v=1';
+import { createAct, captions, show, boxIn, seg, band, lerp, clamp, easeOut, reduceMotion, compact } from './act-core.js?v=4';
 
 const section = document.getElementById('pain');
 if (section) {
@@ -8,6 +9,7 @@ if (section) {
     const stage = $('.act-stage'), bg = $('.ar-bg'), tm = $('.tm'), hello = $('.tm-hello');
     const asks = $$('.ar-ask'), olds = $$('.ar-old li'), cards = $$('.ar-card'), count = $('.ar-count'), num = $('.ar-count b');
     const caption = captions(section, [[0, .19], [.2, .4], [.41, .59], [.6, .79], [.8, 1]]);
+    const her = actor($('.tm-her'));
     let W = 0, H = 0, m = { asks: [], cards: [] }, last = -1;
     const VX = .5, VY = .53; // vanishing point of the concourse photo
 
@@ -15,6 +17,7 @@ if (section) {
         resize(w, h) { W = w; H = h; m = { tm: boxIn(stage, tm), asks: asks.map(e => boxIn(stage, e)), cards: cards.map(e => boxIn(stage, e)) }; },
         frame(p, dt, t) {
             caption(p);
+            if (p > .42 && p < .6) her.play('kiko-hello'); else if (p > .62 && p < .79) her.play('kiko-right'); else her.rest();
             const small = compact.matches, walk = seg(p, .02, .43, x => 1 - Math.pow(1 - x, 1.7)), zoom = lerp(1, 2.05, walk), bob = reduceMotion.matches ? 0 : Math.sin(walk * 34) * 3 * (1 - walk);
             bg.style.transform = `translate3d(0,${bob.toFixed(2)}px,0) scale(${zoom.toFixed(4)})`;
             bg.style.filter = `brightness(${lerp(.92, .34, seg(p, .2, .46)).toFixed(3)}) blur(${(seg(p, .3, .46) * (small ? 3 : 7)).toFixed(1)}px)`;

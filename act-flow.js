@@ -1,6 +1,6 @@
 /* Three pinned scenes that need no canvas: the system taken apart, one person in four bodies,
    and the walk past real sites. */
-import { createAct, captions, show, seg, band, lerp, clamp, ease, easeOut, reduceMotion, compact } from './act-core.js?v=3';
+import { createAct, captions, show, seg, band, lerp, clamp, ease, easeOut, reduceMotion, compact } from './act-core.js?v=4';
 
 /* ---------- the system, layer by layer ---------- */
 const system = document.getElementById('capabilities');
@@ -31,7 +31,7 @@ if (bodies) {
     const SPEC = [
         { k: 1, ar: .5609, s: [7.3, 5.86, 84.99, 83.11], fit: .9 },
         { k: .862, ar: .2429, s: [11.29, 3.03, 77.18, 33.89], fit: .9 },
-        { k: .931, ar: .4418, s: [14.55, 1.79, 79.37, 62.33], fit: .92 },
+        { k: .912, ar: .44, s: [12.09, 1.17, 84.58, 66.16], fit: .92 },
         { k: .74, ar: .485, s: [3.4, 1.7, 93.2, 96.6], fit: .8, lift: .07 }
     ];
     let W = 0, H = 0, box = [], shown = -1;

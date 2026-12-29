@@ -1,4 +1,4 @@
-import { createAct, show, seg, lerp, compact } from './act-core.js?v=3';
+import { createAct, show, seg, lerp, compact } from './act-core.js?v=4';
 /* Sizes are in metres, so the person keeps the right scale beside every screen. */
 const el = document.getElementById('grow'), f = el.querySelector('.gr-f'), im = [...f.querySelectorAll('img')], man = el.querySelector('.gr-m'), cs = [...el.querySelectorAll('.gr-c')], h = el.querySelector('.gr-h'); let W = 0, H = 0;
 const S = [{ w: 1.04, h: 1.95, v: 2.7 }, { w: 7.2, h: 3.9, v: 5.4 }, { w: 9.6, h: 5.6, v: 7.8 }], mix = (a, b, k) => ({ w: lerp(a.w, b.w, k), h: lerp(a.h, b.h, k), v: lerp(a.v, b.v, k) });

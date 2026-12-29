@@ -48,6 +48,8 @@ npx serve -l 4181 .
 | `sub.css` `sub.js` | 所有子页面的共用基础：版心、标题、按钮、设备外框；`sub.js` 处理标题换行，避免一行只剩一个标点 |
 | `act-core.js` `acts.css` | 滚动场景：`createAct()` 把滚动位置换成 0–1 的进度，首页和子页面共用 |
 | `p-*.css` `p-*.js` | 每个子页面自己的版式和交互，一页一套，互不复用（对应关系见「页面类型」） |
+| `clip.js` `assets/clips/` | 透明角色视频的播放器与素材；`real-*` 是客户端录屏 |
+| `device3d.js` `stage3d.js` `stage3d.css` | Pro、Nano、Robo 的三维模型、渲染、拖动和标注 |
 | `contact.js` | 联系表单的校验、整理内容、复制和邮件发送；`?topic=` 可预选意向 |
 
 ### 多语言
@@ -118,6 +120,7 @@ npx serve -l 4181 .
 | `#actListen` | 听懂你 | `act-listen.js` |
 | `#actHuman` | 像真人 | `act-human.js` |
 | `#actServe` | 办成事 | `act-serve.js` |
+| `#realDemo` | 真机录屏：八个问题 | `real-demo.js` |
 | `#capabilities` | 一套系统 | `act-flow.js` |
 | `#insight` | 越用越懂：一周 561 个问题 | `act-insight.js` |
 | `#backend` | 可操作的 CMS 演示（浅色） | `cms-demo.js` |

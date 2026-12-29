@@ -17,10 +17,12 @@
     <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="i18n.js?v=20261229-6"></script>
-    <link rel="stylesheet" href="site.css?v=20261229-6">
-    <link rel="stylesheet" href="sub.css?v=20261229-6">
-    <link rel="stylesheet" href="p-nano.css?v=20261229-6">
+    <script src="i18n.js?v=20261229-7"></script>
+    <link rel="stylesheet" href="site.css?v=20261229-7">
+    <link rel="stylesheet" href="sub.css?v=20261229-7">
+    <link rel="stylesheet" href="acts.css?v=20261229-7">
+    <link rel="stylesheet" href="stage3d.css?v=20261229-7">
+    <link rel="stylesheet" href="p-nano.css?v=20261229-7">
 </head>
 <body class="sub theme-dark">
     <div id="site-nav"></div>
@@ -28,15 +30,18 @@
 <section class="nb" data-nav-dark><canvas role="img" aria-label="一栋楼里的 Nano 点位示意"></canvas>
             <div class="nb-t"><h1 class="h1">从一台，到一整栋。</h1><p class="lead">先在一个地方试好，再复制到每一层。哪里有人问，哪里就有她。</p></div>
             <div class="nb-c"><label for="nbN"><output for="nbN">1</output><span>台 Nano，拖动试试</span></label><input id="nbN" type="range" min="1" max="24" value="1"><button type="button" class="btn">发布一条新通知</button><p role="status" data-i18n-skip></p></div></section>
-        <section class="wrap sec tile"><div><h2 class="h2">占地不到 0.2 平方米。</h2><p class="lead">比一块常见的地砖还小。不挡路，不用改装修，插上电、连上网就能站岗。</p><dl><div><dt>屏幕规格</dt><dd>24 寸触控</dd></div><div><dt>整机尺寸</dt><dd>450 × 400 × 1720 mm</dd></div></dl></div>
-            <svg viewBox="0 0 720 480" role="img" aria-label="Nano 底座和地砖的大小对比"><rect width="720" height="480" fill="#1a1036"/><g fill="none" stroke="#4b3a80" stroke-width="2"><path d="M0 0V480"/><path d="M240 0V480"/><path d="M480 0V480"/><path d="M720 0V480"/><path d="M0 0H720M0 240H720M0 480H720"/></g><rect x="270" y="280" width="180" height="160" rx="10" fill="#d13cff"/><text x="360" y="368" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700" font-size="24" fill="#fff">Nano</text><g fill="#c7b2f5" font-family="Sora,sans-serif" font-size="17" font-weight="600"><text x="360" y="466" text-anchor="middle">450 mm</text><text x="470" y="366">400 mm</text><text x="120" y="36" text-anchor="middle">600 × 600 mm</text></g></svg></section>
+        <section id="foot" class="act s3 foot" aria-label="Nano 占多大地方"><div class="act-stage"><canvas role="img" aria-label="幻真 Nano 三维模型"></canvas><div class="s3-drag" role="group" aria-label="左右拖动，转动机器"></div>
+            <div class="act-cap"><div><h2>一个人站得下的地方，就放得下它。</h2><p>不用改装修，插上电、连上网就能站岗。</p></div><div><h2>占地不到 0.2 平方米。</h2><p>比一块常见的地砖还小，不挡路。</p></div><div><h2>走到面前，抬手就能点。</h2><p>屏幕里播的是真实客户端的画面。</p><dl class="s3-spec"><dt>屏幕规格</dt><dd>24 寸触控</dd><dt>整机尺寸</dt><dd>450 × 400 × 1720 mm</dd></dl></div></div>
+            <div aria-hidden="true"><span class="dim" data-d="w">450 mm</span><span class="dim" data-d="d">400 mm</span><span class="dim" data-d="t">600 × 600 mm</span><div class="pin l" data-k="camera"><span>双目摄像头</span></div><div class="pin" data-k="ring"><span>氛围灯环</span></div></div>
+            <p class="s3-hint">左右拖动，转着看</p>
+        </div></section>
         <section class="wrap sec"><h2 class="h2" style="margin-bottom:56px">放在哪里，就回答哪里的问题。</h2><div class="spot"><div><h3>电梯厅</h3><b>“童装在几楼？”</b><p>直接给出楼层和电梯，顺便说一声今天哪层有活动。</p></div><div><h3>服务窗口</h3><b>“我要先取号吗？”</b><p>先告诉要带什么、去哪个窗口，排队的人少跑一趟。</p></div><div><h3>门店入口</h3><b>“这款有我的尺码吗？”</b><p>接上门店系统就能查库存，查不到就叫店员。</p></div><div><h3>楼层转角</h3><b>“洗手间在哪边？”</b><p>最常见的一句话，也是最值得放一台的地方。</p></div></div></section>
         <div class="wrap end"><p>先从问得最多的那个角落开始。</p><a class="btn" href="contact.html">联系商务</a></div>
     </main>
     <div id="site-footer"></div>
     <div id="site-fab"></div>
-    <script src="site.js?v=20261229-6"></script>
-    <script src="sub.js?v=20261229-6"></script>
-    <script type="module" src="p-nano.js?v=20261229-6"></script>
+    <script src="site.js?v=20261229-7"></script>
+    <script src="sub.js?v=20261229-7"></script>
+    <script type="module" src="p-nano.js?v=20261229-7"></script>
 </body>
 </html>

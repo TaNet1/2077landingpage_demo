@@ -1,4 +1,4 @@
-import { createAct, show, seg, lerp, compact, easeOut } from './act-core.js?v=3';
+import { createAct, show, seg, lerp, compact, easeOut } from './act-core.js?v=4';
 const el = document.getElementById('four'), st = [...el.querySelectorAll('.st')], im = st.map(s => s.querySelector('img')), tx = st.map(s => s.querySelector('div')), head = el.querySelector('.four-h'), endc = el.querySelector('.four-e'); let W = 0, H = 0;
 const IN = [0, .15, .34, .53];
 createAct(el, { resize(w, h) { W = w; H = h; }, frame(p) { const small = compact.matches, end = seg(p, .84, .92);

@@ -1,3 +1,4 @@
+import { actor } from './clip.js?v=1';
 const con = document.querySelector('.con'), $ = s => con.querySelector(s), $$ = s => [...con.querySelectorAll(s)], tr = s => window.__i18nTr ? window.__i18nTr(s) : s;
 const press = (all, b) => all.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
 const tabs = $$('[role=tab]'), panes = $$('[role=tabpanel]'), open = (i, f) => { tabs.forEach((t, n) => { t.setAttribute('aria-selected', String(n === i)); t.tabIndex = n === i ? 0 : -1; }); panes.forEach((p, n) => { p.hidden = n !== i; }); if (f) tabs[i].focus(); };
@@ -16,7 +17,9 @@ const more = [['可以带宠物进来吗？', '可以，请全程抱着或使用
 $('#import').addEventListener('click', e => { if (done) return; done = true; more.forEach((m, i) => setTimeout(() => row(tr(m[0]), tr(m[1])), i * 240)); e.currentTarget.textContent = tr('已导入 3 条'); });
 body.querySelectorAll('input').forEach(i => { i.value = tr(i.dataset.zh); }); addEventListener('site-language-change', () => body.querySelectorAll('input[data-zh]').forEach(i => { i.value = tr(i.dataset.zh); }));
 /* character */
-const face = $('.fc .dv-s img'); $$('.fc-r button').forEach((b, _, all) => b.addEventListener('click', () => { press(all, b); face.src = `assets/role-${b.dataset.r}.webp`; face.style.height = b.dataset.r === 'panda' ? '60%' : ''; }));
+const body3 = $$('.fc .dv-s > canvas, .fc .dv-s > img'), her = actor(body3[0]), fur = actor(body3[1]), CLIP = { kiko: 'kiko-tech', shirt: 'kiko-shirt', suit: 'kiko-suit', mike: 'mike-idle' };
+$$('.fc-r button').forEach((b, _, all) => b.addEventListener('click', () => { press(all, b); const k = b.dataset.r, n = k === 'panda' ? 1 : k === 'casual' ? 2 : 0; body3.forEach((e, i) => { e.hidden = i !== n; }); if (!n) her.base(CLIP[k], k !== 'mike'); }));
+const cut = document.querySelector('.chg video'); new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!cut.src) cut.src = cut.dataset.src; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) cut.play().catch(() => {}); } else cut.pause(); }, { threshold: .2 }).observe(cut);
 $$('.fc [data-bg-swatch]').forEach((b, _, all) => b.addEventListener('click', () => { press(all, b); $('.fc .dv-s').dataset.scene = b.dataset.bgSwatch; }));
 /* tour order */
 const ol = $('.tour ol'), pathEl = $('.tour path'), dots = $$('.tour g[data-stop]'), P = { a: [70, 250], b: [150, 80], c: [300, 130], d: [330, 260] };

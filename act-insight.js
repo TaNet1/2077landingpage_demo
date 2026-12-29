@@ -1,5 +1,5 @@
 /* Learning: 561 real questions, one dot each, settle into the hours they were asked. */
-import { createAct, captions, show, seg, lerp, clamp, easeOut, reduceMotion, compact } from './act-core.js?v=3';
+import { createAct, captions, show, seg, lerp, clamp, easeOut, reduceMotion, compact } from './act-core.js?v=4';
 
 const section = document.getElementById('insight');
 if (section) {

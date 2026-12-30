@@ -4,9 +4,15 @@
    <canvas> receives a copy, which keeps the page at one GL context however many people are on it.
 
    <canvas data-clip="kiko-idle"></canvas>            loops by itself while on screen
-   const her = actor(canvas); her.play('kiko-route')  plays once, then returns to the idle clip                    */
-const V = '1', still = matchMedia('(prefers-reduced-motion: reduce)');
-export const clipURL = n => `assets/clips/${n}.mp4?v=${V}`;
+   const her = actor(canvas); her.play('kiko-route')  plays once, then returns to the idle clip
+
+   The site is silent: the files have no sound track.
+   Clips with words exist once per language: kiko-route (Mandarin), kiko-route-hk (Cantonese), kiko-route-en. Pages always use the
+   plain name; the file follows the language of the page, also when the visitor changes it while the clip is on.          */
+const V = '3', still = matchMedia('(prefers-reduced-motion: reduce)');
+const SPOKEN = new Set(['kiko-route', 'kiko-phone', 'kiko-parking', 'kiko-close', 'hero-kiko', 'mike-gov', 'mike-bank']);
+export const langTail = () => ({ 'zh-HK': '-hk', en: '-en' })[document.documentElement.dataset.lang] || '';
+export const clipURL = n => `assets/clips/${n}${SPOKEN.has(n) ? langTail() : ''}.mp4?v=${V}`;
 const CROP = [.1, .07, .8, .885]; // the figure's box inside the 9:16 frame, so the canvas is as tall as the person
 let G;
 
@@ -35,12 +41,15 @@ export function makeVideo(src, loop) {
     const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.loop = !!loop; v.preload = 'auto'; v.disablePictureInPicture = true; v.src = src; return v;
 }
 
-export function actor(canvas, { idle = canvas.dataset.clip || 'kiko-idle', crop = canvas.dataset.crop ? canvas.dataset.crop.split(',').map(Number) : CROP, res = +canvas.dataset.res || 1360, auto = true } = {}) {
-    const ctx = canvas.getContext('2d'), store = new Map(); let now = null, old = null, mix = 1, on = false, live = true, raf = 0, last = 0, seen = -1, near = false, want = idle, done = null;
-    canvas.height = res; canvas.width = Math.round(res * crop[2] / crop[3] * (canvas.dataset.wide ? 16 / 9 : 9 / 16));
+export function actor(canvas, { idle = canvas.dataset.clip || 'kiko-idle', crop = canvas.dataset.crop ? canvas.dataset.crop.split(',').map(Number) : CROP, res = +canvas.dataset.res || 0, auto = true } = {}) {
+    const ctx = canvas.getContext('2d'), store = new Map(); let now = null, old = null, mix = 1, on = false, live = true, raf = 0, last = 0, seen = -1, near = false, want = idle, done = null, asked = false; // asked: started by a click, so it moves even with reduced motion
+    const over = () => { const f = done; done = null; if (f) f(); };
+    // data-ar: width / height of the picture in the file; the drawing size follows the size on screen, up to the 1360 lines of the source
+    const ratio = +canvas.dataset.ar || (canvas.dataset.wide ? 16 / 9 : 9 / 16); if (!res) { const h = canvas.clientHeight * Math.min(2, devicePixelRatio || 1); res = h > 60 ? Math.round(Math.min(1360, Math.max(480, h * 1.1))) : 1360; }
+    canvas.height = res; canvas.width = Math.round(res * crop[2] / crop[3] * ratio);
     const poster = new Image(); poster.decoding = 'async';
     const showPoster = n => { poster.onload = () => { if (seen < 0) { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(poster, crop[0] * poster.width, crop[1] * poster.height, crop[2] * poster.width, crop[3] * poster.height, 0, 0, canvas.width, canvas.height); canvas.classList.add('is-ready'); } }; poster.src = `assets/clips/${n}.webp?v=${V}`; };
-    const get = n => { if (!store.has(n)) { const v = makeVideo(clipURL(n), n === idle); v.addEventListener('ended', () => { if (now && now.v === v) { const f = done; done = null; swap(idle); f && f(); } }); store.set(n, { n, v }); } return store.get(n); };
+    const get = n => { if (!store.has(n)) { const v = makeVideo(clipURL(n), n === idle); v.addEventListener('ended', () => { if (now && now.v === v) { swap(idle); over(); } }); store.set(n, { n, v }); } return store.get(n); };
     const upload = (i, v) => { const { gl, t } = G; gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); };
     const draw = () => {
         const g = shared(), a = now && now.v; if (!g || !a || a.readyState < 2) return;
@@ -50,11 +59,11 @@ export function actor(canvas, { idle = canvas.dataset.clip || 'kiko-idle', crop 
         ctx.clearRect(0, 0, w, h); ctx.drawImage(c, 0, 0); canvas.classList.add('is-ready');
     };
     const tick = t => { raf = 0; if (!on || !live || document.hidden) return; const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (old) { mix = Math.min(1, mix + dt / .24); if (mix >= 1) { old.v.pause(); old = null; } } draw(); raf = requestAnimationFrame(tick); };
-    const run = () => { if (!on || !live || document.hidden || still.matches || !now) return; now.v.play().catch(() => {}); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    const run = () => { if (!on || !live || document.hidden || still.matches && !asked || !now) return; if (!now.v.ended) now.v.play().catch(() => {}); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
     const halt = () => { if (now) now.v.pause(); };
-    function swap(n, { sound = false, from = 0 } = {}) {
-        want = n; const c = get(n); if (now === c) { if (n !== idle || from) c.v.currentTime = from; c.v.muted = !sound; run(); return c; }
-        if (now) { now.v.muted = true; old = now; mix = now.v.readyState > 1 ? 0 : 1; } now = c; c.v.muted = !sound; try { c.v.currentTime = from; } catch { /* metadata not loaded yet */ } if (c.v.readyState < 2 && old) { const keep = old; now = keep; old = null; c.v.addEventListener('loadeddata', () => { if (want === n) { old = now; mix = 0; now = c; run(); } }, { once: true }); c.v.load(); }
+    function swap(n, { asked: click = false, from = 0 } = {}) {
+        want = n; asked = click; const c = get(n); if (now === c) { if (n !== idle || from) c.v.currentTime = from; run(); return c; }
+        if (now) { if (old && old !== c && old !== now) old.v.pause(); old = now; mix = now.v.readyState > 1 ? 0 : 1; } now = c; try { c.v.currentTime = from; } catch { /* metadata not loaded yet */ } if (c.v.readyState < 2 && old) { /* still loading, or on its way back to the start: the old clip stays until there is a picture */ now = old; old = null; const go = () => { c.v.removeEventListener('loadeddata', go); c.v.removeEventListener('seeked', go); if (want === n && now !== c) { old = now; mix = 0; now = c; run(); } }; c.v.addEventListener('loadeddata', go); c.v.addEventListener('seeked', go); if (!c.v.readyState) c.v.load(); }
         run(); return c;
     }
     showPoster(idle);
@@ -63,14 +72,14 @@ export function actor(canvas, { idle = canvas.dataset.clip || 'kiko-idle', crop 
         new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) run(); else halt(); }).observe(canvas);
         document.addEventListener('visibilitychange', () => document.hidden ? halt() : run());
     }
+    addEventListener('site-language-change', () => store.forEach(c => { const u = clipURL(c.n); if (c.v.getAttribute('src') === u) return; c.v.src = u; if (now === c) { seen = -1; run(); } }));
     return {
         canvas,
-        /* play once and come back to idle; calling again with the same name while it plays does nothing */
-        play(n, o = {}) { if (still.matches && !o.sound) return; if (want === n && !o.restart) return; done = o.onend || null; if (o.sound && still.matches) near = true; swap(n, o); },
-        rest() { if (want !== idle) { done = null; swap(idle); } },
-        get clip() { return want; }, get time() { return now ? now.v.currentTime : 0; }, get video() { return now && now.v; },
-        /* unmute the clip on screen from its first word; must be called from a click */
-        sound(v) { if (!now) return; now.v.muted = !v; if (v) { now.v.currentTime = 0; now.v.play().catch(() => {}); } },
+        /* play once and come back to idle; calling again with the same name while it plays does nothing. onend runs when it has finished or something else takes over; asked: a click started it */
+        play(n, o = {}) { if (still.matches && !o.asked) return; if (want === n && !o.restart) return; over(); get(idle); /* ready for the way back */ done = o.onend || null; if (o.asked && still.matches) near = true; swap(n, o); },
+        rest() { if (want !== idle) { over(); swap(idle); } },
+        /* clip: what was asked for; playing: what is on screen, which is still the old clip while the new one loads */
+        get clip() { return want; }, get playing() { return now ? now.n : ''; }, get time() { return now ? now.v.currentTime : 0; }, get video() { return now && now.v; },
         warm(...names) { names.forEach(get); },
         live(v) { if (live === v) return; live = v; v ? run() : halt(); },
         base(n, sync) { const t = sync && now ? now.v.currentTime : 0; idle = n; get(n).v.loop = true; if (near) swap(n, { from: t }); else { want = n; showPoster(n); } }

@@ -1,8 +1,9 @@
 /* One terminal on a transparent canvas: renderer, light, live screen, drag to turn. Pages decide the camera moves. */
-import { createDevice, studio } from './device3d.js?v=1';
-import { clipURL, makeVideo } from './clip.js?v=1';
+import { createDevice, studio } from './device3d.js?v=2';
+import { clipURL, makeVideo } from './clip.js?v=5';
+import { realURL } from './real.js?v=4';
 
-export async function stage3d(canvas, name, { fov = 24, shadow = .5, exposure = 1.08, poster } = {}) {
+export async function stage3d(canvas, name, { fov = 24, shadow = .22, exposure = 1.16, poster } = {}) {
     const T = await import('./vendor/three.module.min.js');
     const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(innerWidth < 821 ? 2 : 1.75, devicePixelRatio || 1)); renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = exposure; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -16,18 +17,20 @@ export async function stage3d(canvas, name, { fov = 24, shadow = .5, exposure = 
     const device = createDevice(T, name, { screen: screenMat }); scene.add(device.root);
     const key = new T.DirectionalLight(0xffffff, 1.5); key.position.set(-2.2, 4.2, 3.2); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -1.6, right: 1.6, top: 2.4, bottom: -1.2 }); key.shadow.bias = -.0005; key.shadow.normalBias = .012; key.shadow.radius = 6; scene.add(key);
     const floor = new T.Mesh(new T.PlaneGeometry(9, 9), new T.ShadowMaterial({ opacity: shadow })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+    const url = n => n.startsWith('real-') ? realURL(n.slice(5)) : clipURL(n);
     let W = 1, H = 1, video = null, src = '', turn = 0, vel = 0, held = false, live = false; const v = new T.Vector3(), vids = new Map();
     const setMap = t => { if (clear) screenMat.uniforms.map.value = t; else { screenMat.map = t; screenMat.needsUpdate = true; } };
     if (poster && !clear) new T.TextureLoader().load(poster, t => { t.colorSpace = T.SRGBColorSpace; if (!video || video.readyState < 2) setMap(t); });
+    addEventListener('site-language-change', () => vids.forEach((o, n) => { const u = url(n); if (o.el.getAttribute('src') === u) return; o.el.src = u; if (live && video === o.el) o.el.play().catch(() => {}); }));
     const S = {
         T, scene, camera, device, renderer, key, floor,
         size(w, h) { W = w; H = h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); },
         /* recordings are plain video; the clear screen takes a character clip */
-        play(n, { loop = true } = {}) {
+        play(n, { loop = true, from = 0 } = {}) {
             if (n === src) return; src = n; let o = vids.get(n);
-            if (!o) { const el = makeVideo(clear ? clipURL(n) : `assets/clips/${n}.mp4?v=1`, loop), t = new T.VideoTexture(el); t.colorSpace = clear ? T.NoColorSpace : T.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = T.LinearFilter; vids.set(n, o = { el, t }); }
+            if (!o) { const el = makeVideo(url(n), loop), t = new T.VideoTexture(el); t.colorSpace = clear ? T.NoColorSpace : T.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = T.LinearFilter; vids.set(n, o = { el, t }); }
             const go = () => { if (src !== n) return; if (video && video !== o.el) video.pause(); video = o.el; setMap(o.t); if (live) video.play().catch(() => {}); };
-            o.el.currentTime = 0; if (o.el.readyState > 1) go(); else o.el.addEventListener('loadeddata', go, { once: true });
+            o.el.currentTime = from; if (o.el.readyState > 1) go(); else o.el.addEventListener('loadeddata', go, { once: true });
         },
         live(on) { live = on; if (video) on ? video.play().catch(() => {}) : video.pause(); },
         get video() { return video; },

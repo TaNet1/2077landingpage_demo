@@ -82,7 +82,7 @@
 
         const selectedTopics = chips
             .filter((c) => c.getAttribute('aria-pressed') === 'true')
-            .map((c) => c.textContent.trim());
+            .map((c) => c.textContent.replace(/\u2060/g, '').trim());
 
         const lines = [
             `【2077.AI 官网商务咨询】`,

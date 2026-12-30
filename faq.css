@@ -1,35 +1,35 @@
 /* Original FAQ appearance with continuous, synchronized accordion motion. */
 #faq.faq-section {
     position: relative;
-    padding: clamp(56px, 5vw, 84px) 40px clamp(68px, 6vw, 100px);
+    padding: clamp(3.5rem, 5vw, 5.25rem) 2.5rem clamp(4.25rem, 6vw, 6.25rem);
     color: #1d1b27;
     font-family: var(--font-main), sans-serif;
-    scroll-margin-top: 120px;
+    scroll-margin-top: 7.5rem;
 }
 #faq *, #faq *::before, #faq *::after { box-sizing: border-box; }
-#faq .faq-wrap { width: 100%; max-width: 1760px; margin: 0 auto; }
+#faq .faq-wrap { width: 100%; max-width: 110rem; margin: 0 auto; }
 #faq .faq-heading {
-    margin: 0 0 80px;
+    margin: 0 0 5rem;
     font-family: 'Sora', var(--font-main), sans-serif;
-    font-size: clamp(28px, 2.8vw, 44px);
+    font-size: clamp(1.75rem, 2.8vw, 2.75rem);
     font-weight: 720;
     line-height: 1.16;
     letter-spacing: 0;
 }
-#faq .faq-catalogue { display: flex; flex-direction: column; gap: 32px; }
+#faq .faq-catalogue { display: flex; flex-direction: column; gap: 2rem; }
 #faq .faq-group {
     display: grid;
     grid-template-columns: 46% 46%;
     column-gap: 2%;
     align-items: start;
     min-height: 0;
-    padding-top: 8px;
+    padding-top: .5rem;
 }
-#faq .faq-group-meta { min-width: 0; padding-top: 8px; }
+#faq .faq-group-meta { min-width: 0; padding-top: .5rem; }
 #faq .faq-group-name {
     margin: 0;
     font-family: inherit;
-    font-size: 40px;
+    font-size: 2.5rem;
     line-height: 1.24;
     font-weight: 720;
     letter-spacing: 0;
@@ -40,18 +40,18 @@
 #faq .faq-question-heading { margin: 0; font: inherit; }
 #faq .faq-question {
     display: grid;
-    grid-template-columns: minmax(0,1fr) 28px;
+    grid-template-columns: minmax(0,1fr) 1.75rem;
     align-items: center;
-    gap: 24px;
+    gap: 1.5rem;
     width: 100%;
-    min-height: 72px;
+    min-height: 4.5rem;
     margin: 0;
-    padding: 20px 0;
+    padding: 1.25rem 0;
     border: 0;
     color: #292631;
     background: transparent;
     font-family: inherit;
-    font-size: 17px;
+    font-size: 1.0625rem;
     font-weight: 700;
     line-height: 1.5;
     text-align: left;
@@ -62,8 +62,8 @@
 #faq .faq-toggle {
     position: relative;
     display: block;
-    width: 24px;
-    height: 24px;
+    width: 1.5rem;
+    height: 1.5rem;
     border-radius: 50%;
     background: rgba(29,27,39,.045);
     transition: background .25s ease, transform .35s cubic-bezier(.2,.8,.2,1);
@@ -72,9 +72,9 @@
 #faq .faq-toggle::after {
     content: '';
     position: absolute;
-    left: 7px;
-    top: 11px;
-    width: 10px;
+    left: .4375rem;
+    top: .6875rem;
+    width: .625rem;
     height: 1px;
     background: #77727d;
     transition: transform .3s ease, opacity .3s ease;
@@ -85,19 +85,19 @@
 #faq .faq-answer-shell { display: grid; grid-template-rows: 1fr; opacity: 1; }
 #faq .faq-answer-inner { min-height: 0; overflow: hidden; }
 #faq .faq-answer {
-    max-width: 900px;
-    padding: 0 62px 26px 0;
+    max-width: 56.25rem;
+    padding: 0 3.875rem 1.625rem 0;
     color: #6e6974;
-    font-size: 15px;
+    font-size: .9375rem;
     line-height: 1.85;
     font-weight: 400;
 }
 #faq .faq-answer p { margin: 0; overflow-wrap: break-word; }
 #faq .faq-answer > p + p,
 #faq .faq-answer > ul + p,
-#faq .faq-answer > p + ul { margin-top: 14px; }
-#faq .faq-answer-list { padding-left: 20px; list-style: disc; }
-#faq .faq-answer-list li + li { margin-top: 10px; }
+#faq .faq-answer > p + ul { margin-top: .875rem; }
+#faq .faq-answer-list { padding-left: 1.25rem; list-style: disc; }
+#faq .faq-answer-list li + li { margin-top: .625rem; }
 /* One height clock for both directions and for sibling answers. The group
    follows its content without a minimum-height threshold stopping it early. */
 #faq[data-faq-ready] .faq-answer-shell {
@@ -113,23 +113,23 @@
 @media (hover: hover) and (pointer: fine) {
     #faq .faq-question:hover { color: #790eac; }
 }
-#faq .faq-question:focus-visible { outline: 2px solid #790eac; outline-offset: 3px; border-radius: 4px; color: #790eac; }
+#faq .faq-question:focus-visible { outline: 2px solid #790eac; outline-offset: 3px; border-radius: .25rem; color: #790eac; }
 @media (max-width:1500px) {
-    #faq .faq-group-name { font-size: 36px; }
+    #faq .faq-group-name { font-size: 2.25rem; }
 }
 @media (max-width:1100px) {
-    #faq.faq-section { padding-left: 28px; padding-right: 28px; }
-    #faq .faq-group-name { font-size: 29px; }
+    #faq.faq-section { padding-left: 1.75rem; padding-right: 1.75rem; }
+    #faq .faq-group-name { font-size: 1.8125rem; }
 }
 @media (max-width:760px) {
-    body > #faq.faq-section { padding: 52px 20px 64px; }
-    #faq .faq-heading { margin-bottom: 32px; font-size: 34px; }
-    #faq .faq-group { grid-template-columns: minmax(0,1fr); row-gap: 24px; min-height: auto; padding-top: 16px; }
-    #faq .faq-group-name { font-size: 25px; }
+    body > #faq.faq-section { padding: 3.25rem 1.25rem 4rem; }
+    #faq .faq-heading { margin-bottom: 2rem; font-size: 2.125rem; }
+    #faq .faq-group { grid-template-columns: minmax(0,1fr); row-gap: 1.5rem; min-height: auto; padding-top: 1rem; }
+    #faq .faq-group-name { font-size: 1.5625rem; }
 }
 @media (max-width:520px) {
-    #faq .faq-question { min-height: 68px; gap: 16px; padding: 18px 0; font-size: 14px; }
-    #faq .faq-answer { padding: 0 36px 22px 0; font-size: 13px; }
+    #faq .faq-question { min-height: 4.25rem; gap: 1rem; padding: 1.125rem 0; font-size: .875rem; }
+    #faq .faq-answer { padding: 0 2.25rem 1.375rem 0; font-size: .8125rem; }
 }
 @media (prefers-reduced-motion:reduce) {
     /* Keep brief, functional resize continuity in reduced motion as requested.
@@ -140,3 +140,19 @@
     #faq .faq-toggle { transition: background-color 100ms ease; }
     #faq .faq-toggle::before, #faq .faq-toggle::after { transition: opacity 100ms ease; }
 }
+
+/* Wide screens: topics on the left, the chosen topic on the right, all in one view. */
+#faq .faq-tabs { display: none; }
+@media (min-width: 821px) {
+    #faq.faq-section { padding: clamp(5rem, 12svh, 9rem) clamp(1.25rem, 3.6vw, 3.75rem); }
+    #faq .faq-wrap { display: grid; grid-template-columns: minmax(16rem, 30%) minmax(0, 1fr); column-gap: 7vw; align-items: start; min-height: 40rem; grid-template-rows: auto 1fr; }
+    #faq .faq-heading { margin: 0 0 2.75rem; font-size: clamp(2.125rem, 4.3vw, 4.25rem); font-weight: 800; }
+    html[data-lang="en"] #faq .faq-heading { font-size: clamp(1.875rem, 3.3vw, 3.375rem); }
+    #faq[data-faq-ready] .faq-tabs { grid-column: 1; display: grid; justify-items: start; gap: .25rem; }
+    #faq .faq-tabs button { position: relative; padding: .8125rem 0 .8125rem 1.375rem; border: 0; background: none; font: inherit; font-size: clamp(1.0625rem, 1.35vw, 1.4375rem); font-weight: 600; text-align: left; color: #6a6180; cursor: pointer; transition: color .25s; } #faq .faq-tabs button::before { content: ""; position: absolute; left: 0; top: .875rem; bottom: .875rem; width: .25rem; border-radius: .25rem; background: linear-gradient(#ea00ff, #9353ff); transform: scaleY(0); transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+    #faq .faq-tabs button:hover { color: #1a1230; } #faq .faq-tabs button[aria-selected="true"] { color: #1a1230; font-weight: 800; } #faq .faq-tabs button[aria-selected="true"]::before { transform: none; } #faq .faq-tabs button:focus-visible { outline: 3px solid #7a10e8; outline-offset: 2px; border-radius: .25rem; }
+    #faq .faq-catalogue { grid-column: 2; grid-row: 1 / span 2; } #faq[data-faq-ready] .faq-group { display: block; padding: 0; } #faq[data-faq-ready] .faq-group[hidden] { display: none; } #faq[data-faq-ready] .faq-group-meta { display: none; }
+    #faq .faq-question { min-height: 5.25rem; font-size: 1.25rem; } #faq .faq-answer { font-size: 1.0625rem; } #faq[data-faq-ready] .faq-group:not([hidden]) .faq-item { animation: faqIn .5s cubic-bezier(.16, 1, .3, 1) both; } #faq .faq-item:nth-child(2) { animation-delay: .04s !important; } #faq .faq-item:nth-child(3) { animation-delay: .08s !important; } #faq .faq-item:nth-child(4) { animation-delay: .12s !important; } #faq .faq-item:nth-child(5) { animation-delay: .16s !important; }
+}
+@keyframes faqIn { from { opacity: 0; transform: translate3d(0, 1.25rem, 0); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #faq .faq-item { animation: none !important; } }

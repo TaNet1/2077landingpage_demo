@@ -1,5 +1,5 @@
-import { actor } from './clip.js?v=1';
-import { createAct, captions, show, seg, band, clamp, easeOut } from './act-core.js?v=4';
+import { actor } from './clip.js?v=5';
+import { createAct, captions, show, seg, band, clamp, easeOut } from './act-core.js?v=5';
 const ed = document.getElementById('editor'), $$ = s => [...ed.querySelectorAll(s)];
 const lane = ed.querySelector('.ed-lane'), head = ed.querySelector('.ed-head'), clips = $$('.ed-clip'), b1 = ed.querySelector('.b1'), b2 = ed.querySelector('.b2');
 const caption = captions(ed, [[0, .25], [.26, .47], [.48, .69], [.7, 1]]); let w = 1;
@@ -10,16 +10,18 @@ createAct(ed, { resize() { w = lane.offsetWidth; }, frame(p) {
     clips.forEach(c => { const a = +c.dataset.a, b = +c.dataset.b, k = clamp((x - a) / (b - a)); c.style.clipPath = `inset(0 ${(100 - k * 100).toFixed(2)}% 0 0 round 9px)`; c.classList.toggle('is-hot', x > a && x < b); });
     show(b1, band(x, .04, .09, .5, .56), ''); show(b2, seg(x, .6, .66, easeOut), '');
 } });
-const face = actor(document.querySelector('.hz-face')), snd = document.querySelector('.hz-hero .snd'), quiet = v => { face.sound(v); snd.setAttribute('aria-pressed', String(v)); }; let loud = false;
-snd.addEventListener('click', () => quiet(loud = !loud)); new IntersectionObserver(([e]) => { if (!e.isIntersecting && loud) quiet(loud = false); }).observe(face.canvas);
-const her = actor(document.querySelector('.ask-out canvas')), TALK = ['kiko-right', 'kiko-parking', 'kiko-phone', 'kiko-route', 'kiko-hello', 'kiko-yue', 'kiko-listen', 'kiko-zh']; let first = true;
+actor(document.querySelector('.hz-face'));
+const her = actor(document.querySelector('.ask-out canvas')), TALK = ['kiko-route', 'kiko-phone', 'kiko-parking', 'kiko-yue', 'kiko-right', 'kiko-hello', 'kiko-right', 'kiko-listen']; let first = true; // the first four clips say exactly the line on show
 const out = document.querySelector('.ask-out p'), tag = document.querySelector('.ask-out small'), asks = [...document.querySelectorAll('.ask-list button')], tr = s => window.__i18nTr ? window.__i18nTr(s) : s; let now = 0;
-const pick = i => { now = i; if (!first) her.play(TALK[i], { restart: true }); first = false; asks.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i))); out.textContent = tr(asks[i].dataset.a); tag.textContent = tr(asks[i].dataset.t); out.animate?.([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' }); };
+const pick = i => { now = i; if (!first) her.play(TALK[i], { asked: true, restart: true }); first = false; asks.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i))); out.textContent = tr(asks[i].dataset.a); window.__typeset?.(out); tag.textContent = tr(asks[i].dataset.t); out.animate?.([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' }); };
 asks.forEach((b, i) => b.addEventListener('click', () => pick(i))); addEventListener('site-language-change', () => { first = true; pick(now); }); pick(0);
 
-/* Three languages, each with its own lip sync. Sound only after a click. */
-const vo = document.querySelector('.vo'), voice = actor(vo.querySelector('canvas')), sub = vo.querySelector('.vo-s'), vb = [...vo.querySelectorAll('[data-l]')].filter(b => b.tagName === 'BUTTON');
-const LINE = { zh: '您好，我可以帮您找店铺、查路线、看活动，请直接跟我说。', yue: '你好，我可以幫你搵舖頭、查路線、睇活動，直接同我講就得喇。', en: 'Hi! I can help you find stores, get directions, and check out events. Just ask me.' };
-const speak = (l, sound) => { vo.dataset.l = l; vb.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l))); sub.textContent = LINE[l]; sub.lang = { zh: 'zh-CN' }[l] || l; if (sound) voice.play('kiko-' + l, { sound: true, restart: true }); };
-vb.forEach(b => b.addEventListener('click', () => speak(b.dataset.l, true))); speak({ 'zh-HK': 'yue', en: 'en' }[document.documentElement.dataset.lang] || 'zh', false);
-new IntersectionObserver(([e]) => { if (!e.isIntersecting) voice.rest(); }).observe(vo);
+/* Three languages, each with its own lip sync. They take turns until someone picks one. */
+const vo = document.querySelector('.vo'), voice = actor(vo.querySelector('canvas')), sub = vo.querySelector('.vo-s'), vb = [...vo.querySelectorAll('button[data-l]')], calm = matchMedia('(prefers-reduced-motion: reduce)');
+const LINE = { zh: '您好，我可以帮您找店铺、查路线、看活动，请直接跟我说。', yue: '你好，我可以幫你搵舖頭、查路線、睇活動，直接同我講就得喇。', en: 'Hi! I can help you find stores, get directions, and check out events. Just ask me.' }, NEXT = { zh: 'yue', yue: 'en', en: 'zh' };
+let said = '', mine = false, seen = false, turn = 0;
+const show3 = l => { said = l; vo.dataset.l = l; vb.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l))); sub.textContent = LINE[l]; sub.lang = { zh: 'zh-CN' }[l] || l; window.__typeset?.(sub); };
+const speak = (l, click) => { clearTimeout(turn); show3(l); voice.play('kiko-' + l, { asked: click, restart: true, onend: () => { if (!mine && seen) turn = setTimeout(() => { if (!mine && seen) speak(NEXT[said]); }, 1500); } }); };
+const home = () => ({ 'zh-HK': 'yue', en: 'en' })[document.documentElement.dataset.lang] || 'zh';
+vb.forEach(b => b.addEventListener('click', () => { mine = true; speak(b.dataset.l, true); })); show3(home()); addEventListener('site-language-change', () => { if (!mine) seen && !calm.matches ? speak(home()) : show3(home()); });
+new IntersectionObserver(([e]) => { if (e.intersectionRatio > .4 && !seen) { seen = true; if (!mine && !calm.matches) speak(said); } else if (!e.isIntersecting && seen) { seen = false; clearTimeout(turn); voice.rest(); } }, { threshold: [0, .42] }).observe(vo);

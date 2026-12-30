@@ -35,12 +35,12 @@
                                 <a href="product-robo.html" class="mega-link mega-option" data-preview="robo"><span class="mega-icon"><i data-lucide="bot" class="w-5 h-5"></i></span><span><h5>幻真 Robo</h5><p>会自己走路的讲解员，屏幕是透明的。</p></span></a>
                             </div>
                             <div class="mega-preview">
-                                <div class="mega-preview-card preview-nano"><div class="mega-preview-visual is-product" style="background-image:url('assets/product-nano.png')"></div><div class="mega-preview-copy"><h4>小地方也放得下</h4><p>电梯口、服务台、走廊尽头，一层一台也不占地方。</p></div></div>
-                                <div class="mega-preview-card preview-pro"><div class="mega-preview-visual is-product" style="background-image:url('assets/product-pro.png')"></div><div class="mega-preview-copy"><h4>十米外就看见她</h4><p>适合大堂和正门。人走近，她就会主动打招呼。</p></div></div>
-                                <div class="mega-preview-card preview-robo"><div class="mega-preview-visual is-product" style="background-image:url('assets/product-robo.png')"></div><div class="mega-preview-copy"><h4>她带你走过去</h4><p>认得路，会避开人，没电了自己回去充。</p></div></div>
-                                <div class="mega-preview-card active preview-huanzhen"><div class="mega-preview-visual" style="background-image:url('assets/avatar-1.png')"></div><div class="mega-preview-copy"><h4>开口就能聊</h4><p>从一句话开始，看她怎么听懂、查到、说出来，再把画面调给你看。</p></div></div>
-                                <div class="mega-preview-card preview-cms"><div class="mega-preview-visual" style="background-image:url('assets/avatar-3.png')"></div><div class="mega-preview-copy"><h4>你来管，她来做</h4><p>改答案、换形象、看数据，一个网页就够。</p></div></div>
-                                <div class="mega-preview-card preview-omni"><div class="mega-preview-visual is-product" style="background-image:url('assets/product-omni.png')"></div><div class="mega-preview-copy"><h4>回到家也能接着问</h4><p>来之前问交通，走了以后问售后，她都记得你聊到哪里。</p></div></div>
+                                <div class="mega-preview-card preview-nano"><div class="mega-preview-visual is-product" style="background-image:url('assets/cut-nano.webp')"></div><div class="mega-preview-copy"><h4>小地方也放得下</h4><p>电梯口、服务台、走廊尽头，一层一台也不占地方。</p></div></div>
+                                <div class="mega-preview-card preview-pro"><div class="mega-preview-visual is-product" style="background-image:url('assets/cut-pro.webp')"></div><div class="mega-preview-copy"><h4>十米外就看见她</h4><p>适合大堂和正门。人走近，她就会主动打招呼。</p></div></div>
+                                <div class="mega-preview-card preview-robo"><div class="mega-preview-visual is-product" style="background-image:url('assets/cut-robo.webp')"></div><div class="mega-preview-copy"><h4>她带你走过去</h4><p>认得路，会避开人，没电了自己回去充。</p></div></div>
+                                <div class="mega-preview-card active preview-huanzhen"><div class="mega-preview-visual" style="background-image:url('assets/clips/kiko-close.webp')"></div><div class="mega-preview-copy"><h4>开口就能聊</h4><p>从一句话开始，看她怎么听懂、查到、说出来，再把画面调给你看。</p></div></div>
+                                <div class="mega-preview-card preview-cms"><div class="mega-preview-visual" style="background-image:var(--console)"></div><div class="mega-preview-copy"><h4>你来管，她来做</h4><p>改答案、换形象、看数据，一个网页就够。</p></div></div>
+                                <div class="mega-preview-card preview-omni"><div class="mega-preview-visual is-product" style="background-image:url('assets/cut-omni.webp')"></div><div class="mega-preview-copy"><h4>回到家也能接着问</h4><p>来之前问交通，走了以后问售后，她都记得你聊到哪里。</p></div></div>
                             </div>
                         </div>
                     </div>
@@ -58,12 +58,12 @@
                                 <a href="solution-finance.html" class="mega-link mega-option" data-preview="finance"><span class="mega-icon"><i data-lucide="badge-dollar-sign" class="w-5 h-5"></i></span><span><h5>银行金融</h5><p>该她答的她答，该人来的交给人。</p></span></a>
                             </div>
                             <div class="mega-preview">
-                                <div class="mega-preview-card active preview-mall"><div class="mega-preview-visual" style="background-image:url('assets/act-mall.webp')"></div><div class="mega-preview-copy"><h4>跟着顾客坐一趟电梯</h4><p>从停车场到影院，每一层都有人问，每一层都有人答。</p></div></div>
-                                <div class="mega-preview-card preview-gov"><div class="mega-preview-visual" style="background-image:url('assets/space-public.webp')"></div><div class="mega-preview-copy"><h4>少跑一趟</h4><p>先问清楚再来，她还会打印一张清单给你。</p></div></div>
+                                <div class="mega-preview-card active preview-mall"><div class="mega-preview-visual" style="background-image:url('assets/set/mall.webp')"></div><div class="mega-preview-copy"><h4>跟着顾客坐一趟电梯</h4><p>从停车场到影院，每一层都有人问，每一层都有人答。</p></div></div>
+                                <div class="mega-preview-card preview-gov"><div class="mega-preview-visual" style="background-image:url('assets/set/public.webp')"></div><div class="mega-preview-copy"><h4>少跑一趟</h4><p>先问清楚再来，她还会打印一张清单给你。</p></div></div>
                                 <div class="mega-preview-card preview-tourism"><div class="mega-preview-visual" style="background-image:url('assets/scene-scenic.webp')"></div><div class="mega-preview-copy"><h4>一天都有导游陪着</h4><p>从进门到离开，走到哪里就讲哪里的故事。</p></div></div>
-                                <div class="mega-preview-card preview-exhibit"><div class="mega-preview-visual" style="background-image:url('assets/piece-bronze.webp')"></div><div class="mega-preview-copy"><h4>点一件展品，听她讲</h4><p>换个人听，就换个讲法，还能一直追问。</p></div></div>
-                                <div class="mega-preview-card preview-hotel"><div class="mega-preview-visual" style="background-image:url('assets/scene-hotel.webp')"></div><div class="mega-preview-copy"><h4>几点来都有人在</h4><p>夜里到店、赶早班机、找早餐，24 小时都能问。</p></div></div>
-                                <div class="mega-preview-card preview-finance"><div class="mega-preview-visual" style="background-image:url('assets/scene-bank.webp')"></div><div class="mega-preview-copy"><h4>她知道什么不能答</h4><p>涉及账户和风险的事，马上转给工作人员。</p></div></div>
+                                <div class="mega-preview-card preview-exhibit"><div class="mega-preview-visual" style="background-image:url('assets/piece-bronze.webp')"></div><div class="mega-preview-copy"><h4>点一件展品，看她怎么讲</h4><p>换个人听，就换个讲法，还能一直追问。</p></div></div>
+                                <div class="mega-preview-card preview-hotel"><div class="mega-preview-visual" style="background-image:url('assets/set/hotel.webp')"></div><div class="mega-preview-copy"><h4>几点来都有人在</h4><p>夜里到店、赶早班机、找早餐，24 小时都能问。</p></div></div>
+                                <div class="mega-preview-card preview-finance"><div class="mega-preview-visual" style="background-image:url('assets/set/bank.webp')"></div><div class="mega-preview-copy"><h4>她知道什么不能答</h4><p>涉及账户和风险的事，马上转给工作人员。</p></div></div>
                             </div>
                         </div>
                     </div>
@@ -82,7 +82,7 @@
                                 <div class="mega-preview-card active preview-sino"><div class="mega-preview-visual" style="background-image:url('assets/cases/sino-crowd.webp')"></div><div class="mega-preview-copy"><h4>一周 561 个问题</h4><p>中港城、奥海城、朗壹中心、帝国中心，都有她。</p></div></div>
                                 <div class="mega-preview-card preview-fire"><div class="mega-preview-visual" style="background-image:url('assets/cases/fire.webp')"></div><div class="mega-preview-copy"><h4>跟着她学救人</h4><p>按一按，试试你能不能找到心肺复苏的节奏。</p></div></div>
                                 <div class="mega-preview-card preview-museum"><div class="mega-preview-visual" style="background-image:url('assets/cases/wenbo.webp')"></div><div class="mega-preview-copy"><h4>上海文博宫、邯郸博物馆</h4><p>屏幕有多大，她就能站多大。</p></div></div>
-                                <div class="mega-preview-card preview-scenic"><div class="mega-preview-visual" style="background-image:url('assets/scene-scenic.webp')"></div><div class="mega-preview-copy"><h4>听听游客都问什么</h4><p>点开任何一位游客，听他们的问题。</p></div></div>
+                                <div class="mega-preview-card preview-scenic"><div class="mega-preview-visual" style="background-image:url('assets/scene-scenic.webp')"></div><div class="mega-preview-copy"><h4>看看游客都问什么</h4><p>点开任何一位游客，看看他们的问题。</p></div></div>
                             </div>
                         </div>
                     </div>
@@ -97,7 +97,7 @@
                                 <a href="contact.html" class="mega-link mega-option" data-preview="contact"><span class="mega-icon"><i data-lucide="phone" class="w-5 h-5"></i></span><span><h5>联系我们</h5><p>说说你的现场，约一次真机演示。</p></span></a>
                             </div>
                             <div class="mega-preview">
-                                <div class="mega-preview-card active preview-about"><div class="mega-preview-visual" style="background-image:url('assets/hero-virtual-employee.webp')"></div><div class="mega-preview-copy"><h4>我们一直在回答问题</h4><p>以前在网页上答，现在走到你面前答。</p></div></div>
+                                <div class="mega-preview-card active preview-about"><div class="mega-preview-visual" style="background-image:url('assets/set/about.webp')"></div><div class="mega-preview-copy"><h4>我们一直在回答问题</h4><p>以前在网页上答，现在走到你面前答。</p></div></div>
                                 <div class="mega-preview-card preview-news"><div class="mega-preview-visual" style="background-image:url('assets/cases/sino-olympian.webp')"></div><div class="mega-preview-copy"><h4>走进香港信和集团</h4><p>看看最近发生了什么。</p></div></div>
                                 <div class="mega-preview-card preview-contact"><div class="mega-preview-visual" style="background-image:url('assets/cases/iflytek.webp')"></div><div class="mega-preview-copy"><h4>先认识一下？</h4><p>打电话、写邮件，或者来深圳前海坐坐。</p></div></div>
                             </div>
@@ -135,7 +135,7 @@
         <div class="site-footer-inner">
             <div class="flex flex-col xl:flex-row justify-between items-start gap-12 mb-16">
                 <div class="site-footer-brand">
-                    <a href="index.html" class="site-footer-logo" aria-label="2077.AI"><img src="assets/logo.svg" alt="2077.AI"></a>
+                    <a href="index.html" class="site-footer-logo" aria-label="2077.AI"><img src="assets/logo-dark.svg" alt="2077.AI"></a>
                     <p class="text-sm leading-relaxed mb-6">AI 虚拟员工，在真实的地方，回答真实的问题。</p>
                     <div class="flex gap-4">
                         <a href="https://www.2077.ai/" target="_blank" rel="noopener noreferrer" aria-label="2077.AI" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-purple-400 transition-all"><i data-lucide="globe" class="w-5 h-5" aria-hidden="true"></i></a>
@@ -190,6 +190,11 @@
 
     const navMount = document.getElementById('site-nav');
     if (navMount) navMount.innerHTML = NAV;
+    if (navMount) { // menu pictures load when the menu is first used, not with the page
+        const pics = [...navMount.querySelectorAll('.mega-preview-visual')].filter(e => e.style.backgroundImage).map(e => { const src = e.style.backgroundImage; e.style.backgroundImage = 'none'; return [e, src]; });
+        const show = () => { pics.splice(0).forEach(([e, src]) => { e.style.backgroundImage = src; }); };
+        ['pointerover', 'focusin', 'touchstart'].forEach(n => navMount.addEventListener(n, show, { once: true, passive: true }));
+    }
     const footerMount = document.getElementById('site-footer');
     if (footerMount) footerMount.innerHTML = FOOTER;
     const fabMount = document.getElementById('site-fab');
@@ -216,7 +221,7 @@
             } else {
                 const darkZones = [];
                 const heroEl = document.getElementById('hero');
-                if (heroEl) darkZones.push(heroEl);
+                
                 document.querySelectorAll('.has-grainient').forEach((s) => {
                     const bg = s.querySelector(':scope > .grainient-bg');
                     if (bg && bg.getAttribute('data-grainient') === 'dark') darkZones.push(s);
@@ -250,6 +255,10 @@
                     document.addEventListener('visibilitychange', () => { if (!document.hidden) apply(); });
                 } else {
                     inner.classList.add('nav-light');
+                    if (heroEl) { // homepage: no bar while the hero is at rest
+                        const atTop = () => inner.classList.toggle('is-top', window.scrollY < 24);
+                        atTop(); window.addEventListener('scroll', atTop, { passive: true }); window.addEventListener('pageshow', atTop);
+                    }
                 }
             }
         }
@@ -345,7 +354,7 @@
             const explicit = el.closest('[data-clickspark-theme]');
             if (explicit) return explicit.getAttribute('data-clickspark-theme') === 'dark';
 
-            const zone = el.closest('#hero, .site-footer, .has-grainient, .section.dark, body.theme-dark');
+            const zone = el.closest('.has-grainient, .section.dark, body.theme-dark');
             if (zone) {
                 if (zone.id === 'hero' || zone.classList.contains('site-footer') || zone.classList.contains('dark') || zone.classList.contains('theme-dark')) return true;
                 const bg = zone.querySelector(':scope > .grainient-bg');
@@ -387,6 +396,40 @@
             const color = isDarkClickContext(target, event.clientX, event.clientY) ? '#ffffff' : '#000000';
             emitSpark(event.clientX, event.clientY, color);
         }, { passive: true });
+    }
+
+    /* Line breaks. Invisible word joiners keep Chinese words whole and punctuation with its clause, a number stays with its unit,
+       and a paragraph never ends on one or two characters. In headings a clause that fits the column is never split. */
+    const WJ = '\u2060', HAN = /[\u3400-\u9fff]/, MARK = /[，。！？：；、”’）》」…,.!?:;)]/;
+    const words = {};
+    const width = s => { let w = 0; for (const c of s) w += HAN.test(c) || /[\u3000-\u303f\uff00-\uffef\u2014\u2026\u201c\u201d]/.test(c) ? 1 : .58; return w; }; // in characters of the current size
+    function glue(s, lang, limit, tail, head) {
+        s = s.replace(/(^|[^A-Za-z])([A-Z]) (?=[\u3400-\u9fff])/g, '$1$2\u00a0').replace(/(\d) ([×·~–-]) (?=\d)/g, '$1\u00a0$2\u00a0').replace(/(\d) (?=[\u3400-\u9fff%])/g, '$1\u00a0').replace(/([\u3400-\u9fff]) (?=\d{1,4}\s*$)/, '$1\u00a0');
+        const n = s.length, keep = new Uint8Array(n + 1); // keep[i]: no line break before character i
+        if (window.Intl && Intl.Segmenter) {
+            const cut = words[lang] || (words[lang] = new Intl.Segmenter(lang === 'zh-HK' ? 'zh-Hant-HK' : 'zh-Hans-CN', { granularity: 'word' }));
+            for (const w of cut.segment(s)) if (HAN.test(w.segment)) for (let i = 1; i < w.segment.length; i++) keep[w.index + i] = 1;
+        }
+        for (let a = 0, i = 0; i <= n; i++) if (i === n || (MARK.test(s[i - 1] || '') && !MARK.test(s[i]) && !(s[i - 1] === '.' && /\d/.test(s[i])))) {
+            const part = s.slice(a, i); if (limit && width(part) + (/[a-z0-9]/i.test(part) ? .25 : 0) <= limit) for (let k = a + 1; k < i; k++) keep[k] = 1;
+            a = i;
+        }
+        if (tail) for (let i = n - 1, c = 0; i > 0 && c < tail && (s[i - 1] !== ' ' || (c < 3 && /^[\dA-Za-z.%+]{1,5}(?![A-Za-z\d])/.test(s.slice(i)))) && !(MARK.test(s[i - 1]) && HAN.test(s[i]) && (head || c > 3)); i--) { keep[i] = 1; c += HAN.test(s[i]) ? 1 : /[\dA-Za-z]/.test(s[i]) ? .6 : 0; }
+        let out = ''; for (let i = 0; i < n; i++) out += s[i] === ' ' && i && i < n - 1 && keep[i] && keep[i + 1] ? '\u00a0' : (i && keep[i] && s[i - 1] !== ' ' && (HAN.test(s[i]) || HAN.test(s[i - 1])) ? WJ : '') + s[i];
+        return out;
+    }
+    function typeset(nodes, lang) {
+        const jobs = [];
+        nodes.forEach(node => {
+            const el = node.parentElement; if (!el || el.closest('svg, option, textarea, .sr-only')) return;
+            const s = node.nodeValue.replace(/\u2060/g, '').replace(/\u00a0/g, ' '); if (s.trim().length < 5) { if (s !== node.nodeValue) node.nodeValue = s; return; }
+            const block = el.closest('h1, h2, h3, h4, p, li, dd, dt, summary, figcaption, blockquote, td, button, a, b, span, div') || el;
+            const head = el.closest('h1, h2, h3, .end p, [data-clause]'), last = !node.nextSibling || !/\S/.test(node.nextSibling.textContent);
+            if (lang === 'en') { jobs.push([node, last ? s.replace(/(\S+) (\S{1,11})(\s*)$/, (m, a, b, z) => s.trim().length > 16 ? a + '\u00a0' + b + z : m) : s]); return; }
+            const wide = head && head.clientWidth ? head.clientWidth / parseFloat(getComputedStyle(head).fontSize) - .15 : 8;
+            jobs.push([node, glue(s, lang, head ? Math.min(12, wide) : 0, last ? Math.min(head ? 3 : 5, Math.floor(s.length / 3)) : 0, !!head)]);
+        });
+        jobs.forEach(([node, s]) => { if (node.nodeValue !== s) node.nodeValue = s; });
     }
 
     function initI18n() {
@@ -432,6 +475,7 @@
             const t = (I18N[lang] || {})[key];
             return t == null ? zh : zh.replace(key, t);
         }
+        window.__typeset = (el) => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), list = []; while (w.nextNode()) list.push(w.currentNode); typeset(list, CUR); }; // for text a script has just written
         window.__i18nTr = (s) => CUR === 'zh-CN' ? s : ((I18N[CUR] || {})[s] || s);
         window.__dumpI18n = () => [...new Set([...snap.map(s => s.zh.trim()), ...attrSnap.map(s => s.zh.trim()), ...headSnap.map(s => s.zh.trim())])].filter(Boolean);
 
@@ -439,16 +483,19 @@
         function setLang(lang, persist) {
             if (!VALID.includes(lang)) lang = 'zh-CN';
             CUR = lang;
+            const el = document.documentElement; // first, because it decides which parts are on show and so how wide the texts are
+            el.lang = lang === 'en' ? 'en' : (lang === 'zh-HK' ? 'zh-Hant-HK' : 'zh-Hans');
+            el.setAttribute('data-lang', lang);
             snap.forEach(({ node, zh }) => { node.nodeValue = tr(zh, lang); });
+            typeset(snap.map(s => s.node), lang);
             attrSnap.forEach(({ el, attr, zh }) => { el.setAttribute(attr, tr(zh, lang)); });
             headSnap.forEach(({ el, attr, zh }) => {
                 const value = tr(zh, lang);
                 if (attr) el.setAttribute(attr, value);
                 else el.textContent = value;
             });
-            const el = document.documentElement;
-            el.lang = lang === 'en' ? 'en' : (lang === 'zh-HK' ? 'zh-Hant-HK' : 'zh-Hans');
-            el.setAttribute('data-lang', lang);
+            // screenshots that exist once per language
+            document.querySelectorAll('img[data-lang-src]').forEach(im => { const src = `${im.dataset.langSrc}-${{ 'zh-HK': 'hk', en: 'en' }[lang] || 'zh'}.webp?v=1`; if (im.getAttribute('src') !== src) im.setAttribute('src', src); });
             document.querySelectorAll('.lang-opt').forEach(o => o.classList.toggle('active', o.dataset.lang === lang));
             if (window.__renderChips) window.__renderChips();
             if (persist) { try { localStorage.setItem('site-lang', lang); } catch (e) {} }
@@ -479,6 +526,12 @@
             }
             return 'zh-CN';
         };
+
+        // headings are measured again when the column width or the font changes
+        let width = innerWidth, wait = 0;
+        const again = () => typeset(snap.filter(s => s.node.parentElement && s.node.parentElement.closest('h1, h2, h3, .end p, [data-clause]')).map(s => s.node), CUR);
+        addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; clearTimeout(wait); wait = setTimeout(again, 160); });
+        if (document.fonts) document.fonts.ready.then(again);
 
         let saved = null;
         try { saved = localStorage.getItem('site-lang'); } catch (e) {}

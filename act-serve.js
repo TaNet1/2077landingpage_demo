@@ -1,208 +1,80 @@
-/* Act 3 · 办成事: the screen follows the talk -> the building unfolds -> the route moves to
-   the phone -> the same voice drives the venue's own systems. */
-import { actor } from './clip.js?v=1';
-import { createAct, captions, show, boxIn, seg, band, lerp, clamp, easeOut, reduceMotion, compact } from './act-core.js?v=4';
+/* Getting things done, all with real material: recordings of the client in Olympian City answer eight questions (three in Cantonese and
+   English, where the others are not recorded yet) while the page on her screen is
+   enlarged beside her -> the same route on the real floor map -> the same route on the phone -> the venue's own systems. */
+import { reel, film, pageOf } from './real.js?v=4';
+import { createAct, captions, show, boxIn, seg, band, lerp, clamp, easeOut, keys, reduceMotion, compact } from './act-core.js?v=5';
 
 const section = document.getElementById('actServe');
 if (section) {
-    const $ = s => section.querySelector(s), $$ = s => [...section.querySelectorAll(s)];
-    const canvas = $('.as-world'), terminal = $('.tm'), phone = $('.as-phone'), qr = $('.as-qr');
-    const her = actor(section.querySelector('.tm-her'));
-    const asks = $$('[data-q]'), cards = $$('[data-a]'), mapHint = $('.tm-map'), done = $('.tm-done');
-    const pins = $$('.as-pin'), systems = $$('.as-sys'), wires = $('.as-wires'), wirePaths = $$('.as-wires path');
-    const route = $('.ph-route'), dot = $('.ph-dot'), steps = $$('.ph-step');
-    const routeLen = route.getTotalLength();
-    route.style.strokeDasharray = routeLen;
-    const caption = captions(section, [[0, .21], [.22, .53], [.54, .77], [.78, 1]]);
-    // The first beat carries four questions, so it gets more scroll than its share of the timeline.
-    const FIRST = .3, retime = p => p < FIRST ? p / FIRST * .205 : .205 + (p - FIRST) / (1 - FIRST) * .795;
-    let W = 0, H = 0, world = null, loading = false;
+    const $ = s => section.querySelector(s), $$ = s => [...section.querySelectorAll(s)], stage = $('.act-stage');
+    const pro = $('.sv-pro'), screen = reel($('.sv-pro .pro-s')), scan = $('.sv-scan'), lens = $('.sv-lens'), glass = lens.firstElementChild, g2 = glass.getContext('2d', { alpha: false }), beam = $('.sv-beam'), ray = $('.sv-beam polygon');
+    const mapBox = $('.sv-map'), mapFilm = film(mapBox, 1680, 1120), map = mapFilm.video, credit = $('.sv-credit'), phone = $('.sv-phone'), navFilm = film(phone, 592, 1280), nav = navFilm.video, ask = $('.sv-ask'), note = $('.sv-note'), asks = $$('[data-v]');
+    const steps = $$('.sv-steps li'), stepBox = $('.sv-steps'), facts = $$('.sv-facts li'), systems = $$('.sv-s'), wires = $('.sv-wires'), wirePaths = $$('.sv-wires path');
+    const code = () => ({ 'zh-HK': 'hk', en: 'en' })[document.documentElement.dataset.lang] || 'zh';
+    const A = .4, B = .64, C = .84, caption = captions(section, [[0, A - .005], [A + .005, B - .005], [B + .005, C - .005], [C + .005, 1]]);
+    const asked = () => asks.filter(b => b.dataset.only !== 'zh' || code() === 'zh'), order = () => asked().map(b => b.dataset.v), story = () => code() === 'zh' ? ['phone', 'parking', 'bus'] : ['toilet', 'parking', 'route'], STEP = [.8, 1.7, 2.6, 3.3, 6.4];
+    let W = 0, H = 0, pw = 0, ph = 0, top = 0, low = 0, zone = -1, sig = '', wired = '';
 
-    /* ---------- the building ---------- */
-    async function build() {
-        if (world || loading) return;
-        loading = true;
-        const T = await import('./vendor/three.module.min.js');
-        const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-        renderer.setPixelRatio(Math.min(1.75, devicePixelRatio || 1));
-        const scene = new T.Scene(), camera = new T.PerspectiveCamera(34, 1, .1, 200), root = new T.Group();
-        scene.add(root, new T.HemisphereLight(0xbfaeff, 0x140a24, 1.5));
-        const key = new T.DirectionalLight(0xffffff, 1.7); key.position.set(6, 14, 8); scene.add(key);
-        const rim = new T.DirectionalLight(0x7a5cff, .9); rim.position.set(-10, 5, -8); scene.add(rim);
+    /* ---------- which recording is on ---------- */
+    const pick = (n, again) => { screen.show(n, { ask: true, again }); asks.forEach(b => { const on = b.dataset.v === n; b.setAttribute('aria-pressed', String(on)); if (on && compact.matches) ask.scrollTo({ left: b.offsetLeft - Math.min(...asked().map(a => a.offsetLeft)), behavior: reduceMotion.matches ? 'auto' : 'smooth' }); }); };
+    asks.forEach(b => b.addEventListener('click', () => pick(b.dataset.v, true)));
 
-        const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(77);
-        const R = a => 1 + .07 * Math.sin(a * 2 + .6) + .045 * Math.sin(a * 3 + 1.9); // soft, non-circular footprint
-        const at = (a, r, y = 0) => new T.Vector3(Math.cos(a) * r * 1.42 * R(a), y, Math.sin(a) * r * R(a));
-        const ring = (a0, a1, r0, r1, n) => {
-            const s = new T.Shape();
-            for (let i = 0; i <= n; i++) { const v = at(lerp(a0, a1, i / n), r1); i ? s.lineTo(v.x, -v.z) : s.moveTo(v.x, -v.z); }
-            for (let i = n; i >= 0; i--) { const v = at(lerp(a0, a1, i / n), r0); s.lineTo(v.x, -v.z); }
-            return s;
-        };
-        const slab = (shape, h) => new T.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false, curveSegments: 4 }).rotateX(-Math.PI / 2);
-        const OUT = 5, IN = 1.75, WALK = 2.55, GAP = 3.1, TARGET = 16;
-        const floors = [0, 1, 2].map(k => {
-            const g = new T.Group(), mats = [];
-            const own = m => { m.userData.o = m.opacity; mats.push(m); return m; };
-            const plate = own(new T.MeshStandardMaterial({ color: 0x241a3d, roughness: .55, metalness: .25, transparent: true, opacity: .93 }));
-            const edge = own(new T.LineBasicMaterial({ color: 0x9a6bff, transparent: true, opacity: .55 }));
-            const base = slab(ring(0, Math.PI * 2, IN, OUT + .16, 110), .1);
-            g.add(new T.Mesh(base, plate));
-            [IN, OUT + .16].forEach(r => {
-                const pts = Array.from({ length: 161 }, (_, i) => at(i / 160 * Math.PI * 2, r, .11));
-                g.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), edge));
+    /* ---------- the map and the phone exist in each language ---------- */
+    const local = (v, base) => (v === map ? mapFilm : navFilm).load(`assets/clips/${base}-${code()}.mp4?v=1`);
+    const play = (v, base, on) => { if (on && !v.dataset.on) { v.dataset.on = 1; local(v, base); if (reduceMotion.matches) return; try { v.currentTime = 0; } catch { /* not loaded yet */ } v.play().catch(() => {}); } else if (!on && v.dataset.on) { delete v.dataset.on; v.pause(); } };
+    const rest = (v, from) => v.addEventListener('ended', () => { v.currentTime = Math.max(0, v.duration - from); v.play().catch(() => {}); }); // arrive, then keep the arrows moving
+    rest(map, 3); rest(nav, 3.6);
+    window.addEventListener('site-language-change', () => { for (const [v, b] of [[map, 'map'], [nav, 'nav']]) if (v.getAttribute('src')) { local(v, b); if (v.dataset.on && !reduceMotion.matches) v.play().catch(() => {}); } wired = ''; zone = -1; });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) { local(map, 'map'); local(nav, 'nav'); } }, { rootMargin: '30% 0px' }).observe(stage);
+    new IntersectionObserver(([e]) => { screen.live(e.isIntersecting); if (!e.isIntersecting) { for (const v of [map, nav]) { v.pause(); delete v.dataset.on; } } }).observe(stage);
+
+    function wire(cx) { // from every system card to the terminal
+        const s = systems.map(el => boxIn(stage, el)), k = [W, H, cx | 0, s[0].w].join(); if (k === wired) return; wired = k; wires.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        s.forEach((b, i) => { const x = b.x + b.w, y = b.cy, tx = cx - pw / 2 + pw * .04, ty = H * (.38 + i * .1); wirePaths[i].setAttribute('d', `M${x} ${y} C${lerp(x, tx, .5)} ${y} ${lerp(x, tx, .5)} ${ty} ${tx} ${ty}`); const l = wirePaths[i].getTotalLength(); wirePaths[i].dataset.len = l; wirePaths[i].style.strokeDasharray = l; });
+    }
+
+    createAct(section, {
+        resize(w, h) { W = w; H = h; pw = pro.offsetWidth; ph = pro.offsetHeight; sig = ''; wired = ''; /* phones: text, then the questions, then the terminal, whatever the length of the text */ const cap = $('.act-cap'), rows = [ask, stepBox, $('.sv-facts'), $('.sv-sys')]; rows.forEach((el, i) => { el.style.top = compact.matches ? cap.offsetTop + cap.children[i].offsetHeight + 16 + 'px' : ''; }); top = ask.offsetTop + ask.offsetHeight + 6; low = rows[3].offsetTop + rows[3].offsetHeight + 14; pro.style.setProperty('--cut', H - top + 'px'); beam.setAttribute('viewBox', `0 0 ${W} ${H}`); },
+        frame(p) {
+            caption(p); const small = compact.matches;
+            /* 1 · eight questions */
+            const z = p < A - .02 ? Math.min(2, Math.floor(p / (A - .02) * 3)) : p < C - .03 ? 3 : 4;
+            if (z !== zone) { zone = z; if (z < 3) pick(story()[z]); else if (z === 3) screen.show('route', { ask: true, hold: true }); else screen.show('idle'); }
+            else if (z < 3 && screen.ready && pageOf(screen.name) && screen.time > pageOf(screen.name).off + 1) { const all = order(); pick(all[(all.indexOf(screen.name) + 1) % all.length]); }
+            const first = 1 - seg(p, A - .035, A + .005); show(ask, first); note.style.opacity = first.toFixed(3); ask.style.pointerEvents = first > .6 ? '' : 'none';
+
+            /* the terminal */
+            const whole = small && p > B; /* phones: large and cut off at the bottom, later small and complete */ const cx = small ? W * .5 : W * keys(p, [[0, .858], [A - .02, .858], [A + .05, .89], [C - .03, .89], [C + .05, .7]]), tall = Math.min(H * .52, H - low - 26), cy = whole ? low + tall / 2 : small ? top + ph / 2 : H * .535, sc = whole ? tall / ph : small ? 1 : keys(p, [[0, 1], [A - .02, 1], [A + .05, .88], [C - .03, .88], [C + .05, 1]]);
+            pro.classList.toggle('is-cut', small && !whole); show(pro, small ? 1 - band(p, A - .02, A + .03, C - .04, C + .01) : 1, `translate3d(${(cx - pw / 2).toFixed(1)}px,${(cy - ph / 2).toFixed(1)}px,0) scale(${sc.toFixed(4)})`);
+
+            /* the page on her screen, enlarged and in step with it */
+            const info = pageOf(screen.name), { box, on, off } = info || pageOf('route'), t = screen.time, open = !screen.ready || !info ? 0 : first * Math.min(easeOut(clamp((t - on) / .55)), 1 - clamp((t - off + .3) / .3));
+            const v = screen.video, ar = box[2] * 1080 / (box[3] * 1920), lt = top + (.0649 + .8305 * box[1]) * ph - 4, lh = small ? Math.min((W - 32) / ar, H - 48 - lt) : Math.min(H * .74, W * .315 / ar), lw = small ? W - 32 : lh * ar, lx = small ? W / 2 : W * .565, ly = small ? lt + lh / 2 : cy, bh = lw / lh > ar + .01 ? box[2] * 1080 * lh / lw / 1920 : box[3]; /* phones show the top of a long page */ const key = lw.toFixed(0) + lh.toFixed(0);
+            if (key !== sig) { sig = key; const d = Math.min(1.5, devicePixelRatio || 1); glass.width = lw * d; glass.height = lh * d; lens.style.width = lw + 'px'; lens.style.height = lh + 'px'; }
+            const gx = cx + (.0861 + .8267 * (box[0] + box[2] / 2) - .5) * pw * sc, gy = cy + (.0649 + .8305 * (box[1] + bh / 2) - .5) * ph * sc, gs = .8267 * box[2] * pw * sc / lw; // where the page sits on the terminal
+            if (open > .001) g2.drawImage(v, box[0] * v.videoWidth, box[1] * v.videoHeight, box[2] * v.videoWidth, bh * v.videoHeight, 0, 0, glass.width, glass.height);
+            const qx = lerp(gx, lx, open), qy = lerp(gy, ly, open), qs = lerp(gs, 1, open);
+            show(lens, clamp(open * 3), `translate3d(${(qx - lw / 2).toFixed(1)}px,${(qy - lh / 2).toFixed(1)}px,0) scale(${qs.toFixed(4)})`);
+            const px = gx - .8267 * box[2] * pw * sc / 2, py = .8305 * bh * ph * sc / 2; beam.style.opacity = open.toFixed(3);
+            if (open > .001) ray.setAttribute('points', `${qx + lw * qs / 2 - 8},${qy - lh * qs / 2 + 10} ${px},${gy - py} ${px},${gy + py} ${qx + lw * qs / 2 - 8},${qy + lh * qs / 2 - 10}`);
+
+            if (map.dataset.on) mapFilm.draw(); if (nav.dataset.on) navFilm.draw();
+            /* 2 · the whole floor */
+            const m = band(p, A - .01, A + .05, B - .005, B + .045); show(mapBox, m, `translate3d(${((1 - seg(p, A - .01, A + .06, easeOut)) * W * .05).toFixed(1)}px,-50%,0) scale(${lerp(.94, 1, m).toFixed(4)})`); credit.style.opacity = m.toFixed(2); play(map, 'map', p > A + .005 && p < B + .05);
+            const mt = map.dataset.on ? (reduceMotion.matches ? 99 : map.currentTime) : p > B ? 99 : 0; show(stepBox, band(p, A + .015, A + .05, B - .025, B + .005)); steps.forEach((el, i) => { const o = mt >= STEP[i]; el.classList.toggle('is-on', o); el.classList.toggle('is-now', o && !(mt >= (STEP[i + 1] || 1e9))); });
+
+            /* 3 · scanned, and on the phone */
+            const code3 = band(p, B - .01, B + .02, C - .06, C - .03); scan.style.opacity = code3.toFixed(3);
+            const up = seg(p, B + .01, B + .075, easeOut), gone = seg(p, C - .035, C + .015); play(nav, 'nav', p > B + .03 && p < C + .02);
+            show(phone, clamp(up * 4) * (1 - gone), small ? `translate3d(-50%,${((1 - up) * H * .7 + gone * 60).toFixed(1)}px,0)` : `translate3d(-50%,${((1 - up) * H * .9 - gone * 70).toFixed(1)}px,0) rotate(${lerp(5, 0, up).toFixed(2)}deg)`);
+            facts.forEach((el, i) => { const f = band(p, B + .04 + i * .012, B + .075 + i * .012, C - .03, C); show(el, f, `translate3d(0,${((1 - f) * 26).toFixed(1)}px,0)`); });
+
+            /* 4 · one voice, every system in the venue */
+            const live = clamp((p - C - .055) / .09) * systems.length; if (!small && p > C - .02) wire(W * .7);
+            systems.forEach((el, i) => {
+                const s = seg(p, C + .01 + i * .012, C + .05 + i * .012, easeOut), hot = clamp(live - i); show(el, s, `translate3d(${small ? 0 : ((1 - s) * -50).toFixed(1)}px,${small ? ((1 - s) * 20).toFixed(1) : 0}px,0)`); el.classList.toggle('is-live', hot > .5);
+                const l = +wirePaths[i].dataset.len || 1; wirePaths[i].style.strokeDashoffset = (-l * (1 - clamp(hot * 1.6))).toFixed(1); wirePaths[i].style.opacity = hot > 0 ? 1 : 0;
             });
-            const shopMat = own(new T.MeshStandardMaterial({ color: 0x4a3c74, roughness: .5, metalness: .15, transparent: true, opacity: .94 }));
-            const shopAlt = own(new T.MeshStandardMaterial({ color: 0x6b58a4, emissive: 0x5a2fb8, emissiveIntensity: .38, roughness: .45, metalness: .15, transparent: true, opacity: .94 }));
-            const line = own(new T.LineBasicMaterial({ color: 0xc3a6ff, transparent: true, opacity: .26 }));
-            const N = 21; let target = null;
-            for (let i = 0; i < N; i++) {
-                if (i === 5 || i === 14) continue; // corridors to the outside
-                const a0 = i / N * Math.PI * 2 + .018, a1 = (i + 1) / N * Math.PI * 2 - .018, hit = k === 2 && i === TARGET;
-                const h = hit ? .74 : .34 + rnd() * .34, inner = 3.12 + rnd() * .28;
-                const geo = slab(ring(a0, a1, inner, OUT, 7), h);
-                const mat = hit ? own(new T.MeshStandardMaterial({ color: 0xec00fa, emissive: 0xd400ff, emissiveIntensity: .1, roughness: .35, transparent: true, opacity: .97 })) : (rnd() > .7 ? shopAlt : shopMat);
-                const mesh = new T.Mesh(geo, mat); mesh.position.y = .1; g.add(mesh);
-                const e = new T.LineSegments(new T.EdgesGeometry(geo, 30), line); e.position.y = .1; g.add(e);
-                if (hit) target = mat;
-            }
-            root.add(g);
-            return { g, mats, target };
-        });
-        const link = new T.MeshStandardMaterial({ color: 0xa98bff, roughness: .3, metalness: .5, transparent: true, opacity: 0 });
-        const LIFT = .62, shaft = at(LIFT, 1.98), glass = new T.MeshStandardMaterial({ color: 0xc9b4ff, roughness: .15, metalness: .1, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false });
-        const tube = new T.Mesh(new T.CylinderGeometry(.46, .46, GAP * 2 + 1.2, 28, 1, true), glass); tube.position.set(shaft.x, GAP + .7, shaft.z); root.add(tube);
-        [.12, GAP + .12, GAP * 2 + .12, GAP * 2 + 1.3].forEach(y => { const r = new T.Mesh(new T.TorusGeometry(.46, .025, 8, 40), link); r.rotation.x = Math.PI / 2; r.position.set(shaft.x, y, shaft.z); root.add(r); });
-
-        // start in front of the terminal, walk to the lift, ride up, walk, arrive
-        const Y = k => k * GAP + .24, pts = [];
-        const walk = (a0, a1, k) => { const n = Math.max(3, Math.ceil(Math.abs(a1 - a0) * 7)); for (let i = 0; i <= n; i++) pts.push(at(lerp(a0, a1, i / n), WALK, Y(k))); };
-        const mark = {}, stamp = n => { mark[n] = pts.length - 1; };
-        walk(1.78, LIFT + .12, 0); pts.push(new T.Vector3(shaft.x, Y(0), shaft.z)); stamp('up1');
-        for (let i = 1; i <= 8; i++) pts.push(new T.Vector3(shaft.x, lerp(Y(0), Y(2), i / 8), shaft.z));
-        const goal = ((TARGET + .5) / 21 - 1) * Math.PI * 2;
-        walk(LIFT - .14, goal, 2); pts.push(at(goal, 3.25, Y(2)));
-        const curve = new T.CatmullRomCurve3(pts, false, 'centripetal', .2);
-        const SEG = 420, solid = new T.TubeGeometry(curve, SEG, .062, 8), halo = new T.TubeGeometry(curve, SEG, .17, 8);
-        const solidMat = new T.MeshBasicMaterial({ color: 0xff7bf5, transparent: true, depthTest: false });
-        const haloMat = new T.MeshBasicMaterial({ color: 0xd400ff, transparent: true, opacity: .26, blending: T.AdditiveBlending, depthWrite: false, depthTest: false });
-        const path = new T.Mesh(solid, solidMat), aura = new T.Mesh(halo, haloMat); path.renderOrder = 5; aura.renderOrder = 4; root.add(aura, path);
-        const you = new T.Mesh(new T.SphereGeometry(.17, 24, 16), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthTest: false })); you.renderOrder = 6;
-        const lamp = new T.PointLight(0xff5cf4, 16, 5, 1.6); root.add(you, lamp);
-
-        world = { T, renderer, scene, camera, root, floors, link, glass, curve, solid, halo, solidMat, haloMat, you, lamp, SEG, GAP,
-            anchors: [pts[0].clone(), pts[mark.up1].clone(), pts[pts.length - 1].clone()], marks: [0, mark.up1 / (pts.length - 1), 1],
-            v: new T.Vector3(), look: new T.Vector3(0, 3, 0) };
-        size();
-    }
-    function size() {
-        if (!world || !W) return;
-        world.renderer.setSize(W, H, false);
-        world.camera.aspect = W / H; world.camera.updateProjectionMatrix();
-    }
-    function drawWorld(p, dt, t) {
-        const on = band(p, .2, .27, .63, .67);
-        canvas.style.opacity = on.toFixed(3);
-        if (!world) return;
-        if (on < .005) { pins.forEach(e => show(e, 0)); return; }
-        const small = compact.matches, w = world, { camera, root } = w;
-        const open = seg(p, .21, .34, easeOut), go = seg(p, .32, .53, x => x), fly = seg(p, .575, .665);
-        w.floors.forEach((f, k) => {
-            f.g.position.y = k * w.GAP * open;
-            const o = clamp(open * 2.2 - k * .45);
-            f.mats.forEach(m => { m.opacity = m.userData.o * o; });
-            if (f.target) f.target.emissiveIntensity = lerp(.08, 1.25 + (reduceMotion.matches ? 0 : Math.sin(t * 3.4) * .25), seg(go, .86, 1));
-        });
-        w.link.opacity = seg(open, .8, 1) * .9; w.glass.opacity = seg(open, .8, 1) * .2;
-        const n = Math.floor(go * w.SEG) * 48; // 8 radial segments x 6 indices
-        w.solid.setDrawRange(0, n); w.halo.setDrawRange(0, n);
-        const alive = seg(p, .3, .33); w.solidMat.opacity = alive; w.haloMat.opacity = .26 * alive; w.you.material.opacity = alive;
-        w.curve.getPointAt(clamp(go, .001, .999), w.v);
-        w.you.position.copy(w.v); w.lamp.position.copy(w.v).y += .5; w.lamp.intensity = 16 * alive;
-        const pulse = reduceMotion.matches ? 1 : 1 + Math.sin(t * 5) * .12; w.you.scale.setScalar(pulse);
-
-        // the camera climbs with her
-        const ang = reduceMotion.matches ? .5 : lerp(1.62, -.62, seg(p, .22, .56, x => x)), dist = small ? 37 : 26.5;
-        const focusY = lerp(.6, 3.4, open), lookY = lerp(focusY, w.v.y + .8, go * .45);
-        camera.position.set(Math.cos(ang) * dist, lerp(16, 10.5, open) + go * 2.6, Math.sin(ang) * dist);
-        w.look.set(0, lookY, 0); camera.lookAt(w.look);
-        root.scale.setScalar(lerp(1, .16, fly));
-        // keep the building on the right on wide screens, lower on phones; finally drop it into the phone
-        const ox = small ? 0 : lerp(-W * .205, phoneX(), fly), oy = small ? lerp(-H * .12, -H * .13, fly) : 0;
-        camera.setViewOffset(W, H, ox, oy, W, H);
-        w.renderer.render(w.scene, camera);
-
-        pins.forEach((el, i) => {
-            const q = w.anchors[i], floor = Math.round(q.y / w.GAP - .05);
-            w.v.set(q.x, q.y - floor * w.GAP + floor * w.GAP * open, q.z).multiplyScalar(root.scale.x).project(camera);
-            const o = (i ? seg(go, w.marks[i] - .05, w.marks[i] + .01) : seg(p, .29, .33)) * (1 - seg(p, .555, .58)) * (i === 1 ? 1 - seg(go, w.marks[i] + .28, w.marks[i] + .36) : 1);
-            show(el, o, `translate3d(${((w.v.x + 1) / 2 * W).toFixed(1)}px,${((1 - w.v.y) / 2 * H).toFixed(1)}px,0)`);
-        });
-    }
-    const phoneX = () => W * .5 - (phone.offsetLeft + phone.offsetWidth / 2);
-
-    const termLang = $('.tm-lang'), nameLang = () => { termLang.textContent = { 'zh-HK': '繁體中文', en: 'English' }[document.documentElement.dataset.lang] || '简体中文'; };
-    window.addEventListener('site-language-change', nameLang); nameLang();
-
-    function resize(w, h) {
-        W = w; H = h; size();
-        wires.setAttribute('viewBox', `0 0 ${W} ${H}`);
-        const s = compact.matches, tm = boxIn($('.act-stage'), terminal), tx = tm.cx, ty = tm.y + tm.h * .42;
-        systems.forEach((el, i) => {
-            const b = boxIn($('.act-stage'), el), x = s ? b.cx : b.x + b.w, y = s ? b.y + b.h : b.cy;
-            wirePaths[i].setAttribute('d', s ? `M${x} ${y} C${x} ${y + 40} ${tx} ${tm.y - 30} ${tx} ${tm.y}` : `M${x} ${y} C${x + 120} ${y} ${tm.x - 130} ${ty} ${tm.x + 6} ${ty}`);
-            const len = wirePaths[i].getTotalLength(); wirePaths[i].dataset.len = len; wirePaths[i].style.strokeDasharray = len;
-        });
-    }
-
-    function frame(raw, dt, t) {
-        const p = retime(raw);
-        caption(p);
-        const small = compact.matches;
-        // 1 · the screen keeps up with the conversation
-        asks.forEach((el, i) => { // each question swaps in, then its answer follows
-            const a = .006 + i * .05, v = seg(p, a, a + .01, easeOut), out = i < 3 ? seg(p, a + .042, a + .05) : seg(p, .27, .3);
-            show(el, v * (1 - out), `translate3d(0,${((1 - v) * 18 - out * 14).toFixed(1)}px,0)`);
-        });
-        cards.forEach((el, i) => {
-            const a = .017 + i * .05, v = seg(p, a, a + .013, easeOut), out = seg(p, a + .031, a + .04);
-            show(el, v * (1 - out), `translate3d(${((1 - v) * 70).toFixed(1)}px,${(-out * 26).toFixed(1)}px,0) scale(${(lerp(.92, 1, v)).toFixed(3)})`);
-        });
-        show(mapHint, band(p, .21, .24, .7, .74));
-
-        if (p > .016 && p < .05) her.play('kiko-phone'); else if (p > .066 && p < .1) her.play('kiko-parking'); else if (p > .1 && p < .15) her.play('kiko-route'); else if (p > .2 && p < .3) her.play('kiko-right'); else if (p > .83) her.play('kiko-zh'); else her.rest();
-
-        // the terminal hands the stage to the building, then comes back for the finale
-        const away = seg(p, .225, .315), back = seg(p, .765, .835, easeOut), out = away * (1 - back);
-        show(terminal, 1 - out, small
-            ? `translate3d(0,${(out * 70).toFixed(1)}px,0) scale(${(1 - out * .3).toFixed(3)})`
-            : `perspective(1600px) translate3d(${(out * 60).toFixed(1)}px,${(out * 120).toFixed(1)}px,${(-out * 500).toFixed(0)}px) rotateY(-9deg) rotateX(${(out * 48).toFixed(1)}deg)`);
-
-        drawWorld(p, dt, t);
-
-        // 3 · the route leaves with you
-        const code = seg(p, .535, .565, easeOut) * (1 - seg(p, .635, .665));
-        show(qr, code, `translate3d(0,${((1 - code) * 20).toFixed(1)}px,0)`);
-        const up = seg(p, .575, .65, easeOut), gone = seg(p, .765, .81);
-        show(phone, clamp(up * 5) * (1 - gone), `perspective(1400px) translate3d(0,${((1 - up) * H * .95 - gone * 90).toFixed(1)}px,0) rotateY(${lerp(26, -7, up).toFixed(1)}deg) rotateZ(${lerp(7, 1.5, up).toFixed(1)}deg)`);
-        const lead = seg(p, .665, .755, x => x), pt = route.getPointAtLength(routeLen * lead);
-        route.style.strokeDashoffset = (routeLen * (1 - lead)).toFixed(1);
-        dot.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
-        const at = lead < .34 ? 0 : lead < .72 ? 1 : lead < .985 ? 2 : 3;
-        steps.forEach((s, i) => s.classList.toggle('is-on', i === at));
-
-        // 4 · one voice, every system in the venue
-        const live = clamp((p - .865) / .11) * systems.length;
-        systems.forEach((el, i) => {
-            const v = seg(p, .8 + i * .014, .845 + i * .014, easeOut), hot = clamp(live - i);
-            show(el, v, `translate3d(${small ? 0 : ((1 - v) * -50).toFixed(1)}px,${small ? ((1 - v) * 20).toFixed(1) : 0}px,0)`);
-            el.classList.toggle('is-live', hot > .55);
-            const len = +wirePaths[i].dataset.len || 1;
-            wirePaths[i].style.strokeDashoffset = (-len * (1 - clamp(hot * 1.8))).toFixed(1); // drawn from the terminal outwards
-            wirePaths[i].style.opacity = hot > 0 ? 1 : 0;
-        });
-        show(done, seg(p, .86, .89, easeOut));
-    }
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) build().catch(() => section.classList.add('no-3d')); }, { rootMargin: '150% 0px' }).observe(section);
-    createAct(section, { frame, resize });
+        }
+    });
 }

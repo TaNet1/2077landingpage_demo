@@ -81,7 +81,7 @@
                 board.classList.add('is-visible');
                 playProgressiveSweep();
                 observer.disconnect();
-            }, { threshold: 0.16 });
+            }, { rootMargin: '0px 0px -12% 0px' });
             observer.observe(board);
             window.addEventListener('pagehide', () => { clearIntro(); observer.disconnect(); }, { once: true });
         }
